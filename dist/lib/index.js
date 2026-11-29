@@ -3295,6 +3295,7 @@ const _NVIM = "NextVersionIdMarker";
 const _NVT = "NoncurrentVersionTransitions";
 const _NVTL = "NoncurrentVersionTransitionList";
 const _NVTo = "NoncurrentVersionTransition";
+const _No = "Not";
 const _O = "Owner";
 const _OA = "ObjectAttributes";
 const _OAIATE = "ObjectAlreadyInActiveTierError";
@@ -3335,6 +3336,7 @@ const _OVI = "ObjectVersionId";
 const _OVL = "ObjectVersionList";
 const _Ob = "Objects";
 const _Obj = "Object";
+const _Or = "Or";
 const _P = "Prefix";
 const _PABC = "PublicAccessBlockConfiguration";
 const _PBA = "PutBucketAbac";
@@ -3416,6 +3418,7 @@ const _Payl = "Payload";
 const _Pe = "Permission";
 const _Po = "Policy";
 const _Pr = "Progress";
+const _Pre = "Prefixes";
 const _Pri = "Priority";
 const _Pro = "Protocol";
 const _Q = "Quiet";
@@ -3455,10 +3458,13 @@ const _ROe = "RestoreObject";
 const _RP = "RequestPayer";
 const _RPB = "RestrictPublicBuckets";
 const _RPC = "RequestPaymentConfiguration";
+const _RPL = "ReplicationPrefixList";
 const _RPe = "RequestProgress";
 const _RR = "RoutingRules";
 const _RRAO = "ReplicationRuleAndOperator";
 const _RRF = "ReplicationRuleFilter";
+const _RRNO = "ReplicationRuleNotOperator";
+const _RROO = "ReplicationRuleOrOperator";
 const _RRe = "ReplicationRule";
 const _RRep = "ReplicationRules";
 const _RReq = "RequestRoute";
@@ -3590,6 +3596,7 @@ const _UPCR = "UploadPartCopyRequest";
 const _UPO = "UploadPartOutput";
 const _UPR = "UploadPartRequest";
 const _URI = "URI";
+const _USMRK = "UseSourceMultiRegionKey";
 const _Up = "Upload";
 const _V = "Value";
 const _VC = "VersioningConfiguration";
@@ -3952,8 +3959,8 @@ var AbortIncompleteMultipartUpload$ = [3, n0, _AIMU,
 ];
 var AbortMultipartUploadOutput$ = [3, n0, _AMUO,
     0,
-    [_RC],
-    [[0, { [_hH]: _xarc }]]
+    [_RC, _VI],
+    [[0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var AbortMultipartUploadRequest$ = [3, n0, _AMUR,
     0,
@@ -4137,8 +4144,8 @@ var CreateBucketRequest$ = [3, n0, _CBR,
 ];
 var CreateMultipartUploadOutput$ = [3, n0, _CMUOr,
     { [_xN]: _IMUR },
-    [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT],
-    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }]]
+    [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT, _VI],
+    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }], [0, { [_hH]: _xavi }]]
 ];
 var CreateMultipartUploadRequest$ = [3, n0, _CMURr,
     0,
@@ -4327,8 +4334,8 @@ var Encryption$ = [3, n0, _En,
 ];
 var EncryptionConfiguration$ = [3, n0, _EC,
     0,
-    [_RKKID],
-    [0]
+    [_RKKID, _USMRK],
+    [0, () => UseSourceMultiRegionKey$]
 ];
 var EndEvent$ = [3, n0, _EE,
     0,
@@ -4982,8 +4989,8 @@ var ListObjectVersionsRequest$ = [3, n0, _LOVRi,
 ];
 var ListPartsOutput$ = [3, n0, _LPO,
     { [_xN]: _LPR },
-    [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT],
-    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0]
+    [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT, _VI],
+    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0, [0, { [_hH]: _xavi }]]
 ];
 var ListPartsRequest$ = [3, n0, _LPRi,
     0,
@@ -5047,8 +5054,8 @@ var MetricsConfiguration$ = [3, n0, _MCe,
 ];
 var MultipartUpload$ = [3, n0, _MU,
     0,
-    [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT],
-    [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0]
+    [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT, _VI],
+    [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0, 0]
 ];
 var NoncurrentVersionExpiration$ = [3, n0, _NVE,
     0,
@@ -5397,13 +5404,23 @@ var ReplicationRule$ = [3, n0, _RRe,
 ];
 var ReplicationRuleAndOperator$ = [3, n0, _RRAO,
     0,
-    [_P, _T],
-    [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
+    [_P, _T, _No],
+    [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }], [() => ReplicationRuleNotOperator$, 0]]
 ];
 var ReplicationRuleFilter$ = [3, n0, _RRF,
     0,
-    [_P, _Ta, _An],
-    [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0]]
+    [_P, _Ta, _An, _No],
+    [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0], [() => ReplicationRuleNotOperator$, 0]]
+];
+var ReplicationRuleNotOperator$ = [3, n0, _RRNO,
+    0,
+    [_P, _Ta, _Or],
+    [0, () => Tag$, [() => ReplicationRuleOrOperator$, 0]]
+];
+var ReplicationRuleOrOperator$ = [3, n0, _RROO,
+    0,
+    [_Pre, _T],
+    [[() => ReplicationPrefixList, { [_xF]: 1, [_xN]: _P }], [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
 ];
 var ReplicationTime$ = [3, n0, _RT,
     0,
@@ -5622,8 +5639,8 @@ var UpdateObjectEncryptionResponse$ = [3, n0, _UOERp,
 ];
 var UploadPartCopyOutput$ = [3, n0, _UPCO,
     0,
-    [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-    [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+    [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+    [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var UploadPartCopyRequest$ = [3, n0, _UPCR,
     0,
@@ -5632,13 +5649,18 @@ var UploadPartCopyRequest$ = [3, n0, _UPCR,
 ];
 var UploadPartOutput$ = [3, n0, _UPO,
     0,
-    [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-    [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+    [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+    [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var UploadPartRequest$ = [3, n0, _UPR,
     0,
     [_B, _K, _PN, _UI, _Bo, _CLo, _CMDo, _CA, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECK, _SSECKMD, _RP, _EBO],
     [[0, 1], [0, 1], [1, { [_hQ]: _pN }], [0, { [_hQ]: _uI }], [() => StreamingBlob, 16], [1, { [_hH]: _CL__ }], [0, { [_hH]: _CM }], [0, { [_hH]: _xasca }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [() => SSECustomerKey, { [_hH]: _xasseck }], [0, { [_hH]: _xasseckM }], [0, { [_hH]: _xarp }], [0, { [_hH]: _xaebo }]], 4
+];
+var UseSourceMultiRegionKey$ = [3, n0, _USMRK,
+    0,
+    [_S],
+    [0], 1
 ];
 var VersioningConfiguration$ = [3, n0, _VC,
     0,
@@ -5751,6 +5773,10 @@ var PartsList = [1, n0, _PL,
 var QueueConfigurationList = [1, n0, _QCL,
     0, [() => QueueConfiguration$,
         0]
+];
+var ReplicationPrefixList = [1, n0, _RPL,
+    0, [0,
+        { [_xN]: _P }]
 ];
 var ReplicationRules = [1, n0, _RRep,
     0, [() => ReplicationRule$,
@@ -6146,7 +6172,7 @@ var WriteGetObjectResponse$ = [9, n0, _WGOR,
 class CreateSessionCommand extends command(_ep4, _mw0, "CreateSession", CreateSession$) {
 }
 
-var version = "3.1168.0";
+var version = "3.1174.0";
 var packageInfo = {
 	version: version};
 
@@ -7207,6 +7233,10 @@ const DeleteMarkerReplicationStatus = {
     Disabled: "Disabled",
     Enabled: "Enabled",
 };
+const UseSourceMultiRegionKeyStatus = {
+    Disabled: "Disabled",
+    Enabled: "Enabled",
+};
 const MetricsStatus = {
     Disabled: "Disabled",
     Enabled: "Enabled",
@@ -7931,6 +7961,8 @@ exports.ReplicationConfiguration$ = ReplicationConfiguration$;
 exports.ReplicationRule$ = ReplicationRule$;
 exports.ReplicationRuleAndOperator$ = ReplicationRuleAndOperator$;
 exports.ReplicationRuleFilter$ = ReplicationRuleFilter$;
+exports.ReplicationRuleNotOperator$ = ReplicationRuleNotOperator$;
+exports.ReplicationRuleOrOperator$ = ReplicationRuleOrOperator$;
 exports.ReplicationRuleStatus = ReplicationRuleStatus;
 exports.ReplicationStatus = ReplicationStatus;
 exports.ReplicationTime$ = ReplicationTime$;
@@ -8021,6 +8053,8 @@ exports.UploadPartCopyOutput$ = UploadPartCopyOutput$;
 exports.UploadPartCopyRequest$ = UploadPartCopyRequest$;
 exports.UploadPartOutput$ = UploadPartOutput$;
 exports.UploadPartRequest$ = UploadPartRequest$;
+exports.UseSourceMultiRegionKey$ = UseSourceMultiRegionKey$;
+exports.UseSourceMultiRegionKeyStatus = UseSourceMultiRegionKeyStatus;
 exports.VersioningConfiguration$ = VersioningConfiguration$;
 exports.WebsiteConfiguration$ = WebsiteConfiguration$;
 exports.WriteGetObjectResponse$ = WriteGetObjectResponse$;
@@ -8050,6 +8084,7 @@ exports.waitUntilObjectNotExists = waitUntilObjectNotExists;
 /***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
 
 const { HttpRequest, parseUrl } = __nccwpck_require__(3422);
+const { NoOpLogger } = __nccwpck_require__(2658);
 const { InvokeStore } = __nccwpck_require__(9320);
 const { normalizeProvider } = __nccwpck_require__(402);
 const { RETRY_MODES } = __nccwpck_require__(3609);
@@ -8186,18 +8221,22 @@ const getHostHeaderPlugin = (options) => ({
 const loggerMiddleware = () => (next, context) => async (args) => {
     try {
         const response = await next(args);
-        const { clientName, commandName, logger, dynamoDbDocumentClientOptions = {} } = context;
-        const { overrideInputFilterSensitiveLog, overrideOutputFilterSensitiveLog } = dynamoDbDocumentClientOptions;
-        const inputFilterSensitiveLog = overrideInputFilterSensitiveLog ?? context.inputFilterSensitiveLog;
-        const outputFilterSensitiveLog = overrideOutputFilterSensitiveLog ?? context.outputFilterSensitiveLog;
-        const { $metadata, ...outputWithoutMetadata } = response.output;
-        logger?.info?.({
-            clientName,
-            commandName,
-            input: inputFilterSensitiveLog(args.input),
-            output: outputFilterSensitiveLog(outputWithoutMetadata),
-            metadata: $metadata,
-        });
+        const { logger } = context;
+        const isNoOpLogger = logger instanceof NoOpLogger;
+        if (logger && !isNoOpLogger) {
+            const { clientName, commandName, dynamoDbDocumentClientOptions = {} } = context;
+            const { overrideInputFilterSensitiveLog, overrideOutputFilterSensitiveLog } = dynamoDbDocumentClientOptions;
+            const inputFilterSensitiveLog = overrideInputFilterSensitiveLog ?? context.inputFilterSensitiveLog;
+            const outputFilterSensitiveLog = overrideOutputFilterSensitiveLog ?? context.outputFilterSensitiveLog;
+            const { $metadata, ...outputWithoutMetadata } = response.output;
+            logger.info?.({
+                clientName,
+                commandName,
+                input: inputFilterSensitiveLog(args.input),
+                output: outputFilterSensitiveLog(outputWithoutMetadata),
+                metadata: $metadata,
+            });
+        }
         return response;
     }
     catch (error) {
@@ -12725,6 +12764,7 @@ class Upload extends EventEmitter {
                 ETag: partResult.ETag,
                 ...(partResult.ChecksumCRC32 && { ChecksumCRC32: partResult.ChecksumCRC32 }),
                 ...(partResult.ChecksumCRC32C && { ChecksumCRC32C: partResult.ChecksumCRC32C }),
+                ...(partResult.ChecksumCRC64NVME && { ChecksumCRC64NVME: partResult.ChecksumCRC64NVME }),
                 ...(partResult.ChecksumSHA1 && { ChecksumSHA1: partResult.ChecksumSHA1 }),
                 ...(partResult.ChecksumSHA256 && { ChecksumSHA256: partResult.ChecksumSHA256 }),
             });
@@ -14007,7 +14047,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -14617,7 +14657,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -15311,7 +15351,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -15972,7 +16012,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -62001,88 +62041,6 @@ const Defaults = {
 
 /***/ }),
 
-/***/ 8742:
-/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
-
-/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
-/* harmony export */   J: () => (/* binding */ isCacheWritable),
-/* harmony export */   My: () => (/* binding */ gitHubCacheServiceProblem),
-/* harmony export */   as: () => (/* binding */ getCacheMode),
-/* harmony export */   bv: () => (/* binding */ isCacheReadable),
-/* harmony export */   oH: () => (/* binding */ GitHubCacheUnavailableError)
-/* harmony export */ });
-/* unused harmony export isGitHubCacheServiceAvailable */
-/**
- * The runner exports ACTIONS_CACHE_MODE to tell a job what it may do with a cache. @actions/cache
- * 6.3.0 reads it for the GitHub tier. These functions copy its parsing (internal/config.js), so
- * the S3 tier obeys the same value in the same way.
- */
-/** The cache-mode lattice: readable = {read, write}, writable = {write, write-only}. */
-const KNOWN_CACHE_MODES = ['none', 'read', 'write', 'write-only'];
-/** The effective cache mode, trimmed and in lower case, or '' when the variable is not set. */
-function getCacheMode(env = process.env) {
-    return (env.ACTIONS_CACHE_MODE || '').trim().toLowerCase();
-}
-/** An unset or unknown mode permits reads, as in @actions/cache. */
-function isCacheReadable(mode) {
-    if (!KNOWN_CACHE_MODES.includes(mode)) {
-        return true;
-    }
-    return mode === 'read' || mode === 'write';
-}
-/** An unset or unknown mode permits writes, as in @actions/cache. */
-function isCacheWritable(mode) {
-    if (!KNOWN_CACHE_MODES.includes(mode)) {
-        return true;
-    }
-    return mode === 'write' || mode === 'write-only';
-}
-/**
- * Why the GitHub Actions cache service is not available to this process, or undefined when it is.
- * A copy of isFeatureAvailable and getCacheServiceVersion in @actions/cache 6.3.0
- * (cache.js, internal/config.js). The copy keeps @actions/cache out of S3-only runs. The service
- * version is v2 when ACTIONS_CACHE_SERVICE_V2 is set, except on GHES, which always uses v1. The
- * runner sets the service URLs for JavaScript and container actions only. A `run:` step and every
- * CI system other than GitHub Actions have neither.
- */
-function gitHubCacheServiceProblem(env = process.env) {
-    const v2 = Boolean(env.ACTIONS_CACHE_SERVICE_V2) && !isGhes(env);
-    const name = v2 ? 'ACTIONS_RESULTS_URL' : 'ACTIONS_CACHE_URL';
-    if (env[name]) {
-        return undefined;
-    }
-    return (`GitHub Actions Cache is not available: ${name} is not set (cache service ${v2 ? 'v2' : 'v1'}). ` +
-        'The runner sets it only for JavaScript and container actions. A run: step and other CI ' +
-        'systems do not have it.');
-}
-/** True when the runner gives the GitHub Actions cache service to this process. */
-function isGitHubCacheServiceAvailable(env = process.env) {
-    return gitHubCacheServiceProblem(env) === undefined;
-}
-/** A copy of isGhes in @actions/cache 6.3.0 (internal/config.js). */
-function isGhes(env) {
-    let hostname;
-    try {
-        hostname = new URL(env.GITHUB_SERVER_URL || 'https://github.com').hostname
-            .trimEnd()
-            .toUpperCase();
-    }
-    catch {
-        // @actions/cache throws here. Report v1, so the message names ACTIONS_CACHE_URL.
-        return true;
-    }
-    return !(hostname === 'GITHUB.COM' ||
-        hostname.endsWith('.GHE.COM') ||
-        hostname.endsWith('.LOCALHOST'));
-}
-/** The GitHub tier fails at once with this error when the service is not available. */
-class GitHubCacheUnavailableError extends Error {
-    name = 'GitHubCacheUnavailableError';
-}
-
-
-/***/ }),
-
 /***/ 9570:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
@@ -62151,7 +62109,6 @@ class NullStateProvider {
 /* harmony export */   q3: () => (/* binding */ getInputAsArray),
 /* harmony export */   q8: () => (/* binding */ getInputAsEnum)
 /* harmony export */ });
-/* unused harmony export TRUE_VALUES */
 /* harmony import */ var _ci_host__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6068);
 /* harmony import */ var _ci_log__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(9098);
 
@@ -62163,7 +62120,6 @@ function getInputAsArray(name, options) {
         .map((s) => s.trim())
         .filter((x) => x !== '');
 }
-/** The values that getInputAsBool reads as true. */
 const TRUE_VALUES = ['true', 'True', 'TRUE'];
 const FALSE_VALUES = ['false', 'False', 'FALSE'];
 function getInputAsBool(name, defaultValue = false, options) {
@@ -70336,6 +70292,8 @@ function getArchiveSize(archivePath) {
 // EXTERNAL MODULE: ./node_modules/@aws-sdk/client-s3/dist-cjs/index.js
 var dist_cjs = __nccwpck_require__(3711);
 ;// CONCATENATED MODULE: ./src/storage/providers.ts
+/** The AWS Emulator answers HTTP 413 to a PutObject or UploadPart body above 16 MiB (1.0.322). */
+const AWS_EMULATOR_MAX_PART_SIZE = 16 * 1024 * 1024;
 const KNOWN_PROVIDERS = [
     'aws',
     's3',
@@ -70351,6 +70309,7 @@ const KNOWN_PROVIDERS = [
     'seaweed',
     'minio',
     'rustfs',
+    'aws-emulator',
 ];
 function isKnownProvider(name) {
     return KNOWN_PROVIDERS.includes(name.toLowerCase().trim());
@@ -70382,6 +70341,8 @@ function detectProvider(endpointInput, explicitProvider) {
                 return 'minio';
             case 'rustfs':
                 return 'rustfs';
+            case 'aws-emulator':
+                return 'aws-emulator';
             default:
                 return 'generic-s3';
         }
@@ -70410,6 +70371,10 @@ function detectProvider(endpointInput, explicitProvider) {
     }
     if (ep.includes(':8333')) {
         return 'seaweedfs';
+    }
+    // The AWS Emulator serves every AWS API, S3 included, on https://127.0.0.1:9297 by default.
+    if (ep.includes(':9297')) {
+        return 'aws-emulator';
     }
     // RustFS serves S3 on the same default port as MinIO, so the port alone cannot tell them
     // apart; both take the same defaults here. Set `provider: rustfs` to name it in the log.
@@ -70477,6 +70442,13 @@ function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput
             if (forcePathStyle === undefined)
                 forcePathStyle = true;
             break;
+        case 'aws-emulator':
+            // The emulator accepts any region but keeps no separate state per region, and it rejects a
+            // bucket name in the host name, so path-style addressing is required.
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
         case 'minio':
         case 'rustfs':
         case 'generic-s3':
@@ -70491,6 +70463,7 @@ function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput
         endpoint,
         region,
         forcePathStyle: Boolean(forcePathStyle),
+        ...(provider === 'aws-emulator' ? { maxPartSize: AWS_EMULATOR_MAX_PART_SIZE } : {}),
     };
 }
 
@@ -71863,18 +71836,35 @@ const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
 /** S3 accepts at most this many parts in one multipart upload. */
 const MAX_UPLOAD_PARTS = 10_000;
-/** The input limits for `upload-chunk-size` and `download-chunk-size`. */
-const MAX_PART_SIZE = 128 * MiB;
+/** S3 accepts at most this many bytes in one upload part. */
+const MAX_S3_PART_SIZE = 5 * GiB;
 /** At most this many bytes in flight, whatever the free memory. */
 const MAX_BUFFERED_BYTES = 1 * GiB;
 /**
  * Downloads: 16 MiB parts, 16 at a time. Every provider reached its top group with 128 MiB or
- * more in flight; the 8 x 8 MiB default was the slowest or close to it at every size.
+ * more in flight; the 8 x 8 MiB default was the slowest or close to it at every size. The
+ * concurrency is at most the part count, from `partSize` when the workflow set it.
  */
-function downloadRule(sizeBytes) {
-    const partSize = 16 * MiB;
+function downloadRule(sizeBytes, partSize = 16 * MiB) {
     const parts = Math.max(1, Math.ceil(sizeBytes / partSize));
     return { concurrency: Math.min(16, parts), partSize };
+}
+/**
+ * The smallest part size, in whole MiB, that uploads `sizeBytes` in at most 10,000 parts. The
+ * result can be above the 5 GiB part limit of S3; the caller checks that.
+ */
+function minUploadPartSize(sizeBytes) {
+    return Math.ceil(sizeBytes / MAX_UPLOAD_PARTS / MiB) * MiB;
+}
+/** The upload rule before the 10,000-part raise. */
+function baseUploadRule(sizeBytes, provider) {
+    return provider === 'r2' && sizeBytes >= GiB
+        ? { concurrency: 32, partSize: 16 * MiB }
+        : { concurrency: 16, partSize: sizeBytes <= 256 * MiB ? 16 * MiB : 32 * MiB };
+}
+/** The part size of the `auto` upload rule before the 10,000-part raise. */
+function baseUploadPartSize(sizeBytes, provider) {
+    return baseUploadRule(sizeBytes, provider).partSize;
 }
 /**
  * Uploads: 16 at a time, with 16 MiB parts up to 256 MiB and 32 MiB parts above, so a small
@@ -71883,12 +71873,10 @@ function downloadRule(sizeBytes) {
  * need more than 10,000 parts.
  */
 function uploadRule(sizeBytes, provider) {
-    let settings = provider === 'r2' && sizeBytes >= GiB
-        ? { concurrency: 32, partSize: 16 * MiB }
-        : { concurrency: 16, partSize: sizeBytes <= 256 * MiB ? 16 * MiB : 32 * MiB };
-    const minPartSize = Math.ceil(sizeBytes / MAX_UPLOAD_PARTS / MiB) * MiB;
+    let settings = baseUploadRule(sizeBytes, provider);
+    const minPartSize = minUploadPartSize(sizeBytes);
     if (minPartSize > settings.partSize) {
-        settings = { ...settings, partSize: Math.min(minPartSize, MAX_PART_SIZE) };
+        settings = { ...settings, partSize: minPartSize };
     }
     return settings;
 }
@@ -71902,26 +71890,58 @@ function uploadRule(sizeBytes, provider) {
  */
 function tuneTransfer(input) {
     const rule = input.direction === 'download'
-        ? downloadRule(input.sizeBytes)
+        ? downloadRule(input.sizeBytes, input.fixed?.partSize)
         : uploadRule(input.sizeBytes, input.provider);
-    const partSize = input.fixed?.partSize ?? rule.partSize;
+    const partSize = input.direction === 'upload'
+        ? Math.max(input.fixed?.partSize ?? rule.partSize, minUploadPartSize(input.sizeBytes))
+        : (input.fixed?.partSize ?? rule.partSize);
     if (input.fixed?.concurrency !== undefined) {
-        return { concurrency: input.fixed.concurrency, partSize };
+        // A set concurrency stays, except when the 10,000-part limit raised the part size: then the
+        // memory budget lowers it, so that the memory does not grow with the archive.
+        const base = input.fixed.partSize ?? baseUploadPartSize(input.sizeBytes, input.provider);
+        const raised = input.direction === 'upload' && minUploadPartSize(input.sizeBytes) > base;
+        return {
+            concurrency: raised
+                ? Math.min(input.fixed.concurrency, budgetConcurrency(partSize, input.freeMemoryBytes))
+                : input.fixed.concurrency,
+            partSize,
+        };
     }
-    const budget = Math.min(MAX_BUFFERED_BYTES, Math.floor(input.freeMemoryBytes / 4));
-    const fits = Math.max(1, Math.floor(budget / partSize) - 1);
+    const fits = budgetConcurrency(partSize, input.freeMemoryBytes);
     return { concurrency: Math.min(rule.concurrency, fits), partSize };
+}
+/** The memory budget for the parts in flight: a quarter of the free memory, at most 1 GiB. */
+function memoryBudget(freeMemoryBytes) {
+    return Math.min(MAX_BUFFERED_BYTES, Math.floor(freeMemoryBytes / 4));
+}
+/**
+ * The highest concurrency for parts of `partSize` within the memory budget. The code that reads
+ * the parts holds one part more than the concurrency. The result is at least 1.
+ */
+function budgetConcurrency(partSize, freeMemoryBytes) {
+    return Math.max(1, Math.floor(memoryBudget(freeMemoryBytes) / partSize) - 1);
 }
 /**
  * `Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB`. A value that the
- * workflow set is marked `(set)`.
+ * workflow set is marked `(set)`. A set part size that the 10,000-part limit raised is marked
+ * `(raised from the set 5 MiB)`.
  */
 function formatTuning(direction, settings, sizeBytes, fixed = {}) {
     const size = sizeBytes >= GiB
         ? `${(sizeBytes / GiB).toFixed(1)} GiB`
         : `${(sizeBytes / MiB).toFixed(0)} MiB`;
-    const concurrency = `${settings.concurrency}${fixed.concurrency === undefined ? '' : ' (set)'}`;
-    const partSize = `${settings.partSize / MiB} MiB${fixed.partSize === undefined ? '' : ' (set)'}`;
+    const concurrencyMark = fixed.concurrency === undefined
+        ? ''
+        : settings.concurrency === fixed.concurrency
+            ? ' (set)'
+            : ` (lowered from the set ${fixed.concurrency})`;
+    const concurrency = `${settings.concurrency}${concurrencyMark}`;
+    const mark = fixed.partSize === undefined
+        ? ''
+        : settings.partSize === fixed.partSize
+            ? ' (set)'
+            : ` (raised from the set ${fixed.partSize / MiB} MiB)`;
+    const partSize = `${settings.partSize / MiB} MiB${mark}`;
     return `Transfer tuning: auto selected ${concurrency} x ${partSize} for the ${direction} of ${size}`;
 }
 
@@ -72404,13 +72424,29 @@ async function buildS3Tier(config, env, options = {}) {
         download: { concurrency: config.downloadConcurrency, partSize: config.downloadChunkSize },
         upload: {
             concurrency: config.uploadConcurrency,
-            partSize: config.uploadChunkSize ?? constants/* Defaults */.Hw.DefaultUploadChunkSize,
+            partSize: capUploadPartSize(config.uploadChunkSize ?? constants/* Defaults */.Hw.DefaultUploadChunkSize, storage.providerConfig, config.explicitTransfer.uploadChunkSize && options.uploads === true),
         },
         metadata: config.metadata,
         tags: config.tags,
         compressionLevel,
         tuning: config.transferTuning === 'auto' ? config.explicitTransfer : undefined,
+        uploadChunkSizeSet: config.explicitTransfer.uploadChunkSize,
     };
+}
+/**
+ * Caps an upload part at the largest request body the provider accepts. With one part per
+ * request, the cap also limits a single-request upload. A part size the workflow set gets a
+ * warning when the cap changes it.
+ */
+function capUploadPartSize(partSize, provider, explicit = false) {
+    const max = provider.maxPartSize;
+    if (max === undefined || partSize <= max) {
+        return partSize;
+    }
+    if (explicit) {
+        log/* log */.R.warning(`Input "upload-chunk-size" is ${(0,inputUtils/* formatSize */.Xq)(partSize)}, above the ${(0,inputUtils/* formatSize */.Xq)(max)} that provider "${provider.provider}" accepts in one request; using ${(0,inputUtils/* formatSize */.Xq)(max)}.`);
+    }
+    return max;
 }
 /**
  * The memory this process can use. `os.freemem()` is MemAvailable on Linux, so it counts the page
@@ -72423,10 +72459,65 @@ function usableMemory(free = external_node_os_.freemem(), limit = process.constr
     return limit > 0 ? Math.min(free, Math.max(0, limit - rss)) : free;
 }
 /**
+ * The transfer settings for one object of `sizeBytes`. For an upload, the part size goes up when
+ * the upload would need more than the S3 limit of 10,000 parts.
+ */
+function settingsFor(tier, direction, sizeBytes) {
+    const settings = tunedSettingsFor(tier, direction, sizeBytes);
+    return direction === 'upload' ? fitUploadPartLimit(tier, settings, sizeBytes) : settings;
+}
+/**
+ * Raises the upload part size so that an archive of `sizeBytes` needs at most 10,000 parts, with
+ * one warning. Without this, the SDK uploads 10,000 parts before it fails. A raise also lowers the
+ * concurrency to the memory budget of `auto` tuning, so that the memory does not grow with the
+ * archive. The provider limit `maxPartSize` wins over the raise: when no allowed part size is
+ * large enough, this throws, and the save fails before the upload starts.
+ */
+function fitUploadPartLimit(tier, settings, sizeBytes) {
+    const { provider, maxPartSize } = tier.storage.providerConfig;
+    const largest = Math.min(maxPartSize ?? MAX_S3_PART_SIZE, MAX_S3_PART_SIZE);
+    let needed = minUploadPartSize(sizeBytes);
+    if (needed > settings.partSize && needed > largest) {
+        // The whole-MiB value is above the limit; the limit itself can still be large enough.
+        const exact = Math.ceil(sizeBytes / MAX_UPLOAD_PARTS);
+        if (exact > largest) {
+            const limit = maxPartSize !== undefined && maxPartSize < MAX_S3_PART_SIZE
+                ? `provider "${provider}" accepts at most ${(0,inputUtils/* formatSize */.Xq)(largest)} in one part`
+                : `S3 accepts at most ${(0,inputUtils/* formatSize */.Xq)(largest)} in one part`;
+            // The save step logs this error as a warning.
+            throw new Error(`The ${(0,inputUtils/* formatSize */.Xq)(sizeBytes)} archive needs upload parts of at least ${(0,inputUtils/* formatSize */.Xq)(exact)} to stay within the S3 limit of ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, but ${limit}. The save stops before the upload.`);
+        }
+        needed = largest;
+    }
+    const partSize = Math.max(settings.partSize, needed);
+    // `auto` tuning raises the part size already. A raise warns when the workflow controls a value
+    // that changes: the set part size, the fixed default, or a set concurrency.
+    const concurrencySet = tier.tuning === undefined || tier.tuning.uploadConcurrency;
+    const from = tier.uploadChunkSizeSet
+        ? tier.upload.partSize
+        : tier.tuning?.uploadConcurrency
+            ? baseUploadPartSize(sizeBytes, provider)
+            : settings.partSize;
+    if (partSize <= from) {
+        return partSize === settings.partSize ? settings : { ...settings, partSize };
+    }
+    const free = (tier.memory ?? usableMemory)();
+    const concurrency = Math.min(settings.concurrency, budgetConcurrency(partSize, free));
+    const startConcurrency = concurrencySet ? tier.upload.concurrency : settings.concurrency;
+    const source = tier.uploadChunkSizeSet
+        ? `Input "upload-chunk-size" is ${(0,inputUtils/* formatSize */.Xq)(from)}`
+        : `The upload part size is ${(0,inputUtils/* formatSize */.Xq)(from)}`;
+    const lowered = concurrency < startConcurrency
+        ? `, ${concurrency} at a time instead of ${startConcurrency} to stay within the ${(0,inputUtils/* formatSize */.Xq)(memoryBudget(free))} memory budget`
+        : '';
+    log/* log */.R.warning(`${source}, so the ${(0,inputUtils/* formatSize */.Xq)(sizeBytes)} archive needs more than ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, the S3 limit; using ${(0,inputUtils/* formatSize */.Xq)(partSize)}${lowered}.`);
+    return { concurrency, partSize };
+}
+/**
  * The transfer settings for one object of `sizeBytes`: the tier's settings with `auto` tuning
  * applied to each field the workflow did not set. Logs the result when tuning set a field.
  */
-function settingsFor(tier, direction, sizeBytes) {
+function tunedSettingsFor(tier, direction, sizeBytes) {
     const current = direction === 'upload' ? tier.upload : tier.download;
     if (tier.tuning === undefined) {
         return current;
@@ -72448,6 +72539,9 @@ function settingsFor(tier, direction, sizeBytes) {
         freeMemoryBytes: (tier.memory ?? usableMemory)(),
         fixed,
     });
+    if (direction === 'upload') {
+        settings.partSize = capUploadPartSize(settings.partSize, tier.storage.providerConfig);
+    }
     log/* log */.R.info(formatTuning(direction, settings, sizeBytes, fixed));
     return settings;
 }
@@ -74231,8 +74325,33 @@ async function runPrune(earlyExit = true) {
 
 // EXTERNAL MODULE: ./src/state.ts
 var state = __nccwpck_require__(2462);
-// EXTERNAL MODULE: ./src/core/cacheMode.ts
-var core_cacheMode = __nccwpck_require__(8742);
+;// CONCATENATED MODULE: ./src/core/cacheMode.ts
+/**
+ * The runner exports ACTIONS_CACHE_MODE to tell a job what it may do with a cache. @actions/cache
+ * 6.2.0 reads it for the GitHub tier. These functions copy its parsing (internal/config.js), so
+ * the S3 tier obeys the same value in the same way.
+ */
+/** The cache-mode lattice: readable = {read, write}, writable = {write, write-only}. */
+const KNOWN_CACHE_MODES = ['none', 'read', 'write', 'write-only'];
+/** The effective cache mode, trimmed and in lower case, or '' when the variable is not set. */
+function getCacheMode(env = process.env) {
+    return (env.ACTIONS_CACHE_MODE || '').trim().toLowerCase();
+}
+/** An unset or unknown mode permits reads, as in @actions/cache. */
+function isCacheReadable(mode) {
+    if (!KNOWN_CACHE_MODES.includes(mode)) {
+        return true;
+    }
+    return mode === 'read' || mode === 'write';
+}
+/** An unset or unknown mode permits writes, as in @actions/cache. */
+function isCacheWritable(mode) {
+    if (!KNOWN_CACHE_MODES.includes(mode)) {
+        return true;
+    }
+    return mode === 'write' || mode === 'write-only';
+}
+
 ;// CONCATENATED MODULE: ./src/core/timings.ts
 /**
  * The one-line phase summary a restore or save step logs after an S3 transfer. Pure on purpose:
@@ -74590,8 +74709,8 @@ async function restoreImpl(stateProvider, earlyExit) {
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip.
-        const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
-        if (!(0,core_cacheMode/* isCacheReadable */.bv)(cacheMode)) {
+        const cacheMode = getCacheMode();
+        if (!isCacheReadable(cacheMode)) {
             log/* log */.R.info(`Cache restore skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit reads.`);
             stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
@@ -74817,6 +74936,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
     try {
         const tier = await buildS3Tier(config, process.env, {
             compression: stateProvider.getState(constants/* State */.Uw.CacheCompression),
+            uploads: true,
         });
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         return tier;
@@ -74959,13 +75079,9 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit) {
         }
         catch (err) {
             tierFailed('GitHub Actions Cache', (0,outcomes/* toError */.i)(err));
-            if (err instanceof core_cacheMode/* GitHubCacheUnavailableError */.oH) {
-                // A save attempt would only give the same error a second time.
-                githubTier = undefined;
-            }
         }
         if (githubTier === undefined) {
-            // The tier did not load or has no service, and tierFailed has warned. Nothing to save with.
+            // The tier did not load, and tierFailed has warned. There is nothing to save with.
         }
         else if (alreadyThere) {
             log/* log */.R.info(`GitHub Actions Cache already has key "${config.primaryKey}"; not uploading it again.`);
@@ -75074,8 +75190,8 @@ async function saveImpl(stateProvider) {
         }
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip. A skip never fails the step.
-        const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
-        if (!(0,core_cacheMode/* isCacheWritable */.J)(cacheMode)) {
+        const cacheMode = getCacheMode();
+        if (!isCacheWritable(cacheMode)) {
             log/* log */.R.info(`Cache save skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit writes.`);
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));

@@ -62,7 +62,17 @@ import { isRetryableStreamError, withRetry } from '../storage/retry';
 import { formatSize, isExactKeyMatch } from '../utils/inputUtils';
 import { mapWithConcurrency } from '../utils/concurrency';
 import type { CacheConfig, ExplicitTransferInputs } from './config';
-import { formatTuning, tuneTransfer } from './transferTuning';
+import {
+  baseUploadPartSize,
+  budgetConcurrency,
+  formatTuning,
+  MAX_S3_PART_SIZE,
+  memoryBudget,
+  MAX_UPLOAD_PARTS,
+  minUploadPartSize,
+  type TransferSettings,
+  tuneTransfer,
+} from './transferTuning';
 import {
   encodeTagging,
   SHA256_METADATA_KEY,
@@ -112,6 +122,8 @@ export interface S3Tier {
   tuning?: ExplicitTransferInputs;
   /** Reads the memory budget for `tuning`; tests replace it. Defaults to `usableMemory`. */
   memory?: () => number;
+  /** True when the workflow set `upload-chunk-size`. The 10,000-part warning names it then. */
+  uploadChunkSizeSet?: boolean;
 }
 
 export interface DownloadSettings {
@@ -140,6 +152,11 @@ export interface S3Match {
 export interface BuildS3TierOptions {
   /** Compression method the restore step used; detected again when absent or unknown. */
   compression?: string;
+  /**
+   * True when this step uploads (a save). Only then does a capped `upload-chunk-size` get a
+   * warning, so restore and inspect steps stay quiet.
+   */
+  uploads?: boolean;
 }
 
 /** True when a failed conditional upload means another job already won the write. */
@@ -289,13 +306,40 @@ export async function buildS3Tier(
     download: { concurrency: config.downloadConcurrency, partSize: config.downloadChunkSize },
     upload: {
       concurrency: config.uploadConcurrency,
-      partSize: config.uploadChunkSize ?? Defaults.DefaultUploadChunkSize,
+      partSize: capUploadPartSize(
+        config.uploadChunkSize ?? Defaults.DefaultUploadChunkSize,
+        storage.providerConfig,
+        config.explicitTransfer.uploadChunkSize && options.uploads === true
+      ),
     },
     metadata: config.metadata,
     tags: config.tags,
     compressionLevel,
     tuning: config.transferTuning === 'auto' ? config.explicitTransfer : undefined,
+    uploadChunkSizeSet: config.explicitTransfer.uploadChunkSize,
   };
+}
+
+/**
+ * Caps an upload part at the largest request body the provider accepts. With one part per
+ * request, the cap also limits a single-request upload. A part size the workflow set gets a
+ * warning when the cap changes it.
+ */
+export function capUploadPartSize(
+  partSize: number,
+  provider: Pick<StorageContext['providerConfig'], 'provider' | 'maxPartSize'>,
+  explicit = false
+): number {
+  const max = provider.maxPartSize;
+  if (max === undefined || partSize <= max) {
+    return partSize;
+  }
+  if (explicit) {
+    log.warning(
+      `Input "upload-chunk-size" is ${formatSize(partSize)}, above the ${formatSize(max)} that provider "${provider.provider}" accepts in one request; using ${formatSize(max)}.`
+    );
+  }
+  return max;
 }
 
 /**
@@ -314,14 +358,85 @@ export function usableMemory(
 }
 
 /**
- * The transfer settings for one object of `sizeBytes`: the tier's settings with `auto` tuning
- * applied to each field the workflow did not set. Logs the result when tuning set a field.
+ * The transfer settings for one object of `sizeBytes`. For an upload, the part size goes up when
+ * the upload would need more than the S3 limit of 10,000 parts.
  */
 function settingsFor(
   tier: S3Tier,
   direction: 'upload' | 'download',
   sizeBytes: number
-): { concurrency: number; partSize: number } {
+): TransferSettings {
+  const settings = tunedSettingsFor(tier, direction, sizeBytes);
+  return direction === 'upload' ? fitUploadPartLimit(tier, settings, sizeBytes) : settings;
+}
+
+/**
+ * Raises the upload part size so that an archive of `sizeBytes` needs at most 10,000 parts, with
+ * one warning. Without this, the SDK uploads 10,000 parts before it fails. A raise also lowers the
+ * concurrency to the memory budget of `auto` tuning, so that the memory does not grow with the
+ * archive. The provider limit `maxPartSize` wins over the raise: when no allowed part size is
+ * large enough, this throws, and the save fails before the upload starts.
+ */
+function fitUploadPartLimit(
+  tier: S3Tier,
+  settings: TransferSettings,
+  sizeBytes: number
+): TransferSettings {
+  const { provider, maxPartSize } = tier.storage.providerConfig;
+  const largest = Math.min(maxPartSize ?? MAX_S3_PART_SIZE, MAX_S3_PART_SIZE);
+  let needed = minUploadPartSize(sizeBytes);
+  if (needed > settings.partSize && needed > largest) {
+    // The whole-MiB value is above the limit; the limit itself can still be large enough.
+    const exact = Math.ceil(sizeBytes / MAX_UPLOAD_PARTS);
+    if (exact > largest) {
+      const limit =
+        maxPartSize !== undefined && maxPartSize < MAX_S3_PART_SIZE
+          ? `provider "${provider}" accepts at most ${formatSize(largest)} in one part`
+          : `S3 accepts at most ${formatSize(largest)} in one part`;
+      // The save step logs this error as a warning.
+      throw new Error(
+        `The ${formatSize(sizeBytes)} archive needs upload parts of at least ${formatSize(exact)} to stay within the S3 limit of ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, but ${limit}. The save stops before the upload.`
+      );
+    }
+    needed = largest;
+  }
+  const partSize = Math.max(settings.partSize, needed);
+  // `auto` tuning raises the part size already. A raise warns when the workflow controls a value
+  // that changes: the set part size, the fixed default, or a set concurrency.
+  const concurrencySet = tier.tuning === undefined || tier.tuning.uploadConcurrency;
+  const from = tier.uploadChunkSizeSet
+    ? tier.upload.partSize
+    : tier.tuning?.uploadConcurrency
+      ? baseUploadPartSize(sizeBytes, provider)
+      : settings.partSize;
+  if (partSize <= from) {
+    return partSize === settings.partSize ? settings : { ...settings, partSize };
+  }
+  const free = (tier.memory ?? usableMemory)();
+  const concurrency = Math.min(settings.concurrency, budgetConcurrency(partSize, free));
+  const startConcurrency = concurrencySet ? tier.upload.concurrency : settings.concurrency;
+  const source = tier.uploadChunkSizeSet
+    ? `Input "upload-chunk-size" is ${formatSize(from)}`
+    : `The upload part size is ${formatSize(from)}`;
+  const lowered =
+    concurrency < startConcurrency
+      ? `, ${concurrency} at a time instead of ${startConcurrency} to stay within the ${formatSize(memoryBudget(free))} memory budget`
+      : '';
+  log.warning(
+    `${source}, so the ${formatSize(sizeBytes)} archive needs more than ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, the S3 limit; using ${formatSize(partSize)}${lowered}.`
+  );
+  return { concurrency, partSize };
+}
+
+/**
+ * The transfer settings for one object of `sizeBytes`: the tier's settings with `auto` tuning
+ * applied to each field the workflow did not set. Logs the result when tuning set a field.
+ */
+function tunedSettingsFor(
+  tier: S3Tier,
+  direction: 'upload' | 'download',
+  sizeBytes: number
+): TransferSettings {
   const current = direction === 'upload' ? tier.upload : tier.download;
   if (tier.tuning === undefined) {
     return current;
@@ -344,6 +459,9 @@ function settingsFor(
     freeMemoryBytes: (tier.memory ?? usableMemory)(),
     fixed,
   });
+  if (direction === 'upload') {
+    settings.partSize = capUploadPartSize(settings.partSize, tier.storage.providerConfig);
+  }
   log.info(formatTuning(direction, settings, sizeBytes, fixed));
   return settings;
 }
