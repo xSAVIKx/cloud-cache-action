@@ -26,7 +26,9 @@ const mockCreateArchive =
       archivePath: string,
       entries: readonly string[],
       compression: CompressionConfig,
-      workspace: string
+      workspace: string,
+      level?: number,
+      windowLog?: number
     ) => Promise<{ sha256: string }>
   >();
 const mockExtractArchive =
@@ -244,8 +246,16 @@ jest.unstable_mockModule('../../../src/archive/checksum', () => ({
   createSha256Tap: () => mockCreateSha256Tap(),
 }));
 
-const { buildS3Tier, findS3Match, listCandidates, restoreFromS3, saveToS3, usableMemory } =
-  await import('../../../src/core/s3Tier');
+const {
+  buildS3Tier,
+  capUploadPartSize,
+  findS3Match,
+  listCandidates,
+  restoreFromS3,
+  saveToS3,
+  usableMemory,
+  windowMemory,
+} = await import('../../../src/core/s3Tier');
 const { buildExplainReport } = await import('../../../src/core/explain');
 type S3Tier = Awaited<ReturnType<typeof buildS3Tier>>;
 
@@ -271,6 +281,11 @@ const templateFor = (scopedToRef: boolean) =>
     archiveFilename: 'cache.tar.zst',
     env: {},
   });
+const MiB = 1024 * 1024;
+const GiB = 1024 * MiB;
+/** The info lines about a zstd window fallback. */
+const windowLines = () =>
+  mockInfo.mock.calls.filter(([line]) => String(line).includes('zstd --long=27'));
 const tier = (overrides: Partial<S3Tier> = {}): S3Tier => ({
   storage,
   template: templateFor(true),
@@ -286,6 +301,7 @@ const tier = (overrides: Partial<S3Tier> = {}): S3Tier => ({
   tags: [],
   // A fixed budget, so that the auto tuning tests do not depend on the memory of the host.
   memory: () => 16 * 1024 * 1024 * 1024,
+  windowMemory: () => 16 * 1024 * 1024 * 1024,
   ...overrides,
 });
 
@@ -854,6 +870,58 @@ describe('saveToS3', () => {
     });
   });
 
+  it('compresses with the 1 GiB zstd window when the memory is enough, without a log line', async () => {
+    await saveToS3(tier({ windowMemory: () => 16 * GiB }), 'k', ['node_modules']);
+    expect(mockCreateArchive.mock.calls[0][5]).toBe(30);
+    expect(mockInfo).not.toHaveBeenCalledWith(expect.stringContaining('--long=27'));
+  });
+
+  it('falls back to the 128 MiB zstd window when the memory is too low, with one log line', async () => {
+    await saveToS3(tier({ windowMemory: () => 1 * GiB }), 'k', ['node_modules']);
+    expect(mockCreateArchive.mock.calls[0][5]).toBe(27);
+    expect(windowLines()).toEqual([
+      [
+        'Memory is 1.00 GB, less than the 1.50 GB that zstd --long=30 needs. This save uses zstd --long=27. The archive can be larger, and it restores in the same way.',
+      ],
+    ]);
+  });
+
+  // macOS: os.freemem() counts only the free pages, so a 7 GiB runner can report 300 MiB free.
+  // The window follows the total memory, so the low free memory does not change it.
+  it('keeps the 1 GiB window on a darwin runner with low free memory and normal total memory', async () => {
+    const platform = Object.getOwnPropertyDescriptor(process, 'platform');
+    Object.defineProperty(process, 'platform', { value: 'darwin' });
+    try {
+      await saveToS3(
+        tier({ memory: () => 300 * MiB, windowMemory: () => windowMemory(7 * GiB, 0) }),
+        'k',
+        ['node_modules']
+      );
+    } finally {
+      if (platform) {
+        Object.defineProperty(process, 'platform', platform);
+      }
+    }
+    expect(mockCreateArchive.mock.calls[0][5]).toBe(30);
+    expect(windowLines()).toEqual([]);
+  });
+
+  it('does not take the zstd window from the free memory that transfer tuning reads', async () => {
+    // No windowMemory: the default reads the total memory of this host, which is above 1.5 GiB.
+    await saveToS3(tier({ memory: () => 300 * MiB, windowMemory: undefined }), 'k', [
+      'node_modules',
+    ]);
+    expect(mockCreateArchive.mock.calls[0][5]).toBe(30);
+  });
+
+  it('sets no zstd window for a gzip save', async () => {
+    await saveToS3(tier({ compression: gzip, windowMemory: () => 1024 * 1024 }), 'k', [
+      'node_modules',
+    ]);
+    expect(mockCreateArchive.mock.calls[0][5]).toBeUndefined();
+    expect(mockInfo).not.toHaveBeenCalledWith(expect.stringContaining('--long'));
+  });
+
   it('sends the If-None-Match condition on the first upload of a tier', async () => {
     await saveToS3(tier(), 'k', ['node_modules']);
     const [, , , , , options] = mockUploadFile.mock.calls[0];
@@ -1229,6 +1297,43 @@ describe('buildS3Tier', () => {
     );
   });
 
+  it('caps the upload part size at the provider limit', async () => {
+    mockCreateStorageContext.mockReturnValue({
+      ...storage,
+      providerConfig: {
+        ...storage.providerConfig,
+        provider: 'aws-emulator',
+        maxPartSize: 16 * 1024 * 1024,
+      },
+    } as StorageContext);
+    expect((await buildS3Tier(config, env)).upload.partSize).toBe(16 * 1024 * 1024);
+  });
+
+  it('warns about a capped upload-chunk-size only in a step that uploads', async () => {
+    mockCreateStorageContext.mockReturnValue({
+      ...storage,
+      providerConfig: {
+        ...storage.providerConfig,
+        provider: 'aws-emulator',
+        maxPartSize: 16 * 1024 * 1024,
+      },
+    } as StorageContext);
+    const explicit = {
+      ...config,
+      uploadChunkSize: 32 * 1024 * 1024,
+      explicitTransfer: { ...config.explicitTransfer, uploadChunkSize: true },
+    };
+    const capWarning = expect.stringContaining('accepts in one request');
+
+    expect((await buildS3Tier(explicit, env)).upload.partSize).toBe(16 * 1024 * 1024);
+    expect(mockWarning).not.toHaveBeenCalledWith(capWarning);
+
+    expect((await buildS3Tier(explicit, env, { uploads: true })).upload.partSize).toBe(
+      16 * 1024 * 1024
+    );
+    expect(mockWarning).toHaveBeenCalledWith(capWarning);
+  });
+
   it('sets the tuning only for transfer-tuning: auto', async () => {
     expect((await buildS3Tier(config, env)).tuning).toBeUndefined();
     const explicitTransfer = { ...config.explicitTransfer, uploadConcurrency: true };
@@ -1411,7 +1516,12 @@ describe('saveToS3 streaming', () => {
     expect(command.tool).toBe('/usr/bin/tar');
     expect(stdio).toEqual(['ignore', 'pipe', 'pipe']);
     const [plan] = mockBuildCreateCommands.mock.calls[0];
-    expect(plan).toMatchObject({ archivePath: '-', workspace: '/ws', compression: 'zstd' });
+    expect(plan).toMatchObject({
+      archivePath: '-',
+      workspace: '/ws',
+      compression: 'zstd',
+      windowLog: 30,
+    });
 
     const call = mockCreateStreamUpload.mock.calls[0];
     expect(call[1]).toBe('bucket');
@@ -1809,6 +1919,62 @@ describe('saveToS3 streaming', () => {
       metadata: { 'cloud-cache-sha256': 'archive-sha256' },
       ifNoneMatch: '*',
     });
+  });
+
+  it('passes the 128 MiB zstd window to the streaming plan when the memory is too low', async () => {
+    mockSpawnArchiveCommand.mockImplementation(() => makeFakeChild());
+    mockWaitForExit.mockImplementation(async (c) => {
+      c.stdout.end(Buffer.from('archive-body'));
+      return 0;
+    });
+    mockCreateStreamUpload.mockImplementation((_client, _bucket, _key, body) => ({
+      done: jest.fn(async () => {
+        for await (const _chunk of body as Readable) {
+          // Drain it, as the real Upload does.
+        }
+        return { ETag: '"streamed"' };
+      }),
+      abort: jest.fn(async () => undefined),
+    }));
+
+    await saveToS3(tier({ streaming: true, windowMemory: () => 1 * GiB }), 'k', ['node_modules']);
+
+    const [plan] = mockBuildCreateCommands.mock.calls[0];
+    expect(plan).toMatchObject({ archivePath: '-', windowLog: 27 });
+    expect(windowLines()).toHaveLength(1);
+  });
+
+  it('uses the same zstd window, and logs it once, when a streamed save falls back to a file', async () => {
+    mockSpawnArchiveCommand.mockImplementation(() => makeFakeChild());
+    mockWaitForExit.mockImplementation(async (c) => {
+      c.stdout.end(Buffer.from('archive-body'));
+      return 0;
+    });
+    mockCreateStreamUpload.mockImplementation((_client, _bucket, _key, body) => ({
+      done: jest.fn(async () => {
+        for await (const _chunk of body as Readable) {
+          // Drain it, as the real Upload does before sending the conditional write.
+        }
+        throw conditionalConflict();
+      }),
+      abort: jest.fn(async () => undefined),
+    }));
+    // The memory changes after the first read: a second read would pick the other window.
+    const memory = jest
+      .fn<() => number>()
+      .mockReturnValueOnce(1 * GiB)
+      .mockReturnValue(16 * GiB);
+
+    const outcome = await saveToS3(tier({ streaming: true, windowMemory: memory }), 'k', [
+      'node_modules',
+    ]);
+
+    expect(outcome).toMatchObject({ kind: 'saved' });
+    expect(memory).toHaveBeenCalledTimes(1);
+    expect(mockBuildCreateCommands.mock.calls[0][0]).toMatchObject({ windowLog: 27 });
+    expect(mockCreateArchive).toHaveBeenCalledTimes(1);
+    expect(mockCreateArchive.mock.calls[0][5]).toBe(27);
+    expect(windowLines()).toHaveLength(1);
   });
 
   it('does not retry again when the file-mode fallback after a streamed 409 conflicts too', async () => {
@@ -2387,6 +2553,47 @@ describe('saveToS3 streaming failure timing', () => {
   }, 20_000);
 });
 
+describe('windowMemory', () => {
+  it('is the total memory without a container limit, as on macOS', () => {
+    // A darwin runner: 7 GiB total, no cgroup limit. The free memory is not an input.
+    expect(windowMemory(7 * GiB, 0)).toBe(7 * GiB);
+  });
+
+  it('is the container limit when it is lower than the total memory', () => {
+    expect(windowMemory(16 * GiB, 1 * GiB)).toBe(1 * GiB);
+  });
+
+  it('ignores a "no limit" value that is larger than the total memory', () => {
+    expect(windowMemory(8 * GiB, Number.MAX_SAFE_INTEGER)).toBe(8 * GiB);
+  });
+});
+
+describe('capUploadPartSize', () => {
+  const MiB = 1024 * 1024;
+  const emulator = { provider: 'aws-emulator', maxPartSize: 16 * MiB } as const;
+
+  it('keeps the part size for a provider with no limit', () => {
+    expect(capUploadPartSize(64 * MiB, { provider: 'aws' })).toBe(64 * MiB);
+  });
+
+  it('keeps a part size at or below the limit', () => {
+    expect(capUploadPartSize(16 * MiB, emulator, true)).toBe(16 * MiB);
+    expect(mockWarning).not.toHaveBeenCalled();
+  });
+
+  it('caps the default part size with no warning', () => {
+    expect(capUploadPartSize(64 * MiB, emulator)).toBe(16 * MiB);
+    expect(mockWarning).not.toHaveBeenCalled();
+  });
+
+  it('caps an upload-chunk-size that the workflow set, with a warning', () => {
+    expect(capUploadPartSize(32 * MiB, emulator, true)).toBe(16 * MiB);
+    expect(mockWarning).toHaveBeenCalledWith(
+      expect.stringContaining('provider "aws-emulator" accepts in one request')
+    );
+  });
+});
+
 describe('usableMemory', () => {
   const GiB = 1024 * 1024 * 1024;
   it('uses the free memory without a container limit', () => {
@@ -2506,6 +2713,27 @@ describe('restoreFromS3 parallel download', () => {
     expect(options).toMatchObject({ partSize: 16 * MiB, concurrency: 5 });
   });
 
+  it('counts the tuned download concurrency from an explicit download-chunk-size', async () => {
+    large();
+    mockDownloadFileInParts.mockResolvedValue({
+      metadata: { 'cloud-cache-sha256': 'good-hash' },
+      parts: 20,
+    });
+    mockSha256File.mockResolvedValue('good-hash');
+    await restoreFromS3(
+      tier({
+        download: { concurrency: 8, partSize: MiB },
+        tuning: { ...noExplicit, downloadChunkSize: true },
+      }),
+      'k',
+      [],
+      false
+    );
+    const [, , , , options] = mockDownloadFileInParts.mock.calls[0];
+    // 20 MiB + 1 byte in 1 MiB parts is 21 parts, so the 16 at a time of the rule.
+    expect(options).toMatchObject({ partSize: MiB, concurrency: 16 });
+  });
+
   it('uses the tier settings, with no tuning line, when both download inputs are set', async () => {
     large();
     mockDownloadFileInParts.mockResolvedValue({
@@ -2563,6 +2791,21 @@ describe('restoreFromS3 parallel download', () => {
     expect(settings).toEqual({ concurrency: 32, partSize: 16 * MiB });
   });
 
+  it('caps a tuned upload part at the largest request the provider accepts', async () => {
+    mockGetArchiveSize.mockReturnValue(512 * MiB);
+    const emulator = {
+      ...storage,
+      providerConfig: {
+        ...storage.providerConfig,
+        provider: 'aws-emulator',
+        maxPartSize: 16 * MiB,
+      },
+    } as StorageContext;
+    await saveToS3(tier({ storage: emulator, tuning: noExplicit }), 'k', ['node_modules']);
+    const [, , , , settings] = mockUploadFile.mock.calls[0];
+    expect(settings).toMatchObject({ partSize: 16 * MiB });
+  });
+
   it('uses one request for an object no larger than a tuned part', async () => {
     put(FEATURE, 'k', 1);
     const outcome = await restoreFromS3(tier({ tuning: noExplicit }), 'k', [], false);
@@ -2591,6 +2834,247 @@ describe('restoreFromS3 parallel download', () => {
     const [, , , , settings] = mockUploadFile.mock.calls[0];
     expect(settings).toEqual({ concurrency: 8, partSize: 64 * MiB });
     expect(mockInfo).not.toHaveBeenCalledWith(expect.stringContaining('Transfer tuning'));
+  });
+
+  describe('the 10,000-part limit of a file-mode upload', () => {
+    const partLimitWarning = (): string[] =>
+      mockWarning.mock.calls.map(([m]) => m).filter((m) => m.includes('10,000 parts'));
+
+    it('raises a set upload-chunk-size with fixed tuning, with one warning', async () => {
+      mockGetArchiveSize.mockReturnValue(60 * 1024 * MiB);
+      await saveToS3(
+        tier({ upload: { concurrency: 8, partSize: 5 * MiB }, uploadChunkSizeSet: true }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toEqual({ concurrency: 8, partSize: 7 * MiB });
+      expect(partLimitWarning()).toEqual([
+        'Input "upload-chunk-size" is 5.00 MB, so the 60.00 GB archive needs more than 10,000 parts, the S3 limit; using 7.00 MB.',
+      ]);
+    });
+
+    it('raises a set upload-chunk-size with auto tuning, with one warning', async () => {
+      mockGetArchiveSize.mockReturnValue(60 * 1024 * MiB);
+      await saveToS3(
+        tier({
+          upload: { concurrency: 8, partSize: 5 * MiB },
+          uploadChunkSizeSet: true,
+          tuning: { ...noExplicit, uploadChunkSize: true },
+        }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toEqual({ concurrency: 16, partSize: 7 * MiB });
+      expect(partLimitWarning()).toEqual([
+        'Input "upload-chunk-size" is 5.00 MB, so the 60.00 GB archive needs more than 10,000 parts, the S3 limit; using 7.00 MB.',
+      ]);
+      expect(mockInfo).toHaveBeenCalledWith(
+        'Transfer tuning: auto selected 16 x 7 MiB (raised from the set 5 MiB) for the upload of 60.0 GiB'
+      );
+    });
+
+    it('raises the default part size, with a warning that names no input', async () => {
+      mockGetArchiveSize.mockReturnValue(700 * 1024 * MiB);
+      await saveToS3(tier(), 'k', ['node_modules']);
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toEqual({ concurrency: 8, partSize: 72 * MiB });
+      expect(partLimitWarning()).toEqual([
+        'The upload part size is 64.00 MB, so the 700.00 GB archive needs more than 10,000 parts, the S3 limit; using 72.00 MB.',
+      ]);
+    });
+
+    it('keeps a part size that is large enough, with no warning', async () => {
+      mockGetArchiveSize.mockReturnValue(40 * 1024 * MiB);
+      await saveToS3(
+        tier({ upload: { concurrency: 8, partSize: 5 * MiB }, uploadChunkSizeSet: true }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toEqual({ concurrency: 8, partSize: 5 * MiB });
+      expect(partLimitWarning()).toEqual([]);
+    });
+
+    it('does not warn when auto tuning raises a part size that is not set', async () => {
+      mockGetArchiveSize.mockReturnValue(2048 * 1024 * MiB);
+      await saveToS3(tier({ tuning: noExplicit }), 'k', ['node_modules']);
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toMatchObject({ partSize: 210 * MiB });
+      expect(partLimitWarning()).toEqual([]);
+    });
+
+    it('fails before the upload when the provider part limit is too small', async () => {
+      mockGetArchiveSize.mockReturnValue(200 * 1024 * MiB);
+      const capped = {
+        ...storage,
+        providerConfig: { ...storage.providerConfig, maxPartSize: 16 * MiB },
+      } as StorageContext;
+      const outcome = await saveToS3(
+        tier({ storage: capped, upload: { concurrency: 8, partSize: 16 * MiB } }),
+        'k',
+        ['node_modules']
+      );
+      expect(outcome).toMatchObject({ kind: 'error' });
+      expect((outcome as { error: Error }).error.message).toBe(
+        'The 200.00 GB archive needs upload parts of at least 20.48 MB to stay within the S3 limit of 10,000 parts, but provider "seaweedfs" accepts at most 16.00 MB in one part. The save stops before the upload.'
+      );
+      expect(mockUploadFile).not.toHaveBeenCalled();
+    });
+
+    it('keeps the provider part limit when it is large enough', async () => {
+      mockGetArchiveSize.mockReturnValue(100 * 1024 * MiB);
+      const capped = {
+        ...storage,
+        providerConfig: { ...storage.providerConfig, maxPartSize: 16 * MiB },
+      } as StorageContext;
+      await saveToS3(
+        tier({ storage: capped, upload: { concurrency: 8, partSize: 16 * MiB } }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      expect(settings).toEqual({ concurrency: 8, partSize: 16 * MiB });
+    });
+
+    const inBudget = (settings: { concurrency: number; partSize: number }, budget: number) =>
+      (settings.concurrency + 1) * settings.partSize <= budget;
+
+    it('lowers the concurrency of a raise in fixed mode to the memory budget: 100 GiB', async () => {
+      mockGetArchiveSize.mockReturnValue(100 * 1024 * MiB);
+      await saveToS3(
+        tier({
+          upload: { concurrency: 32, partSize: 5 * MiB },
+          uploadChunkSizeSet: true,
+          memory: () => 512 * MiB,
+        }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      // 128 MiB budget / 11 MiB parts = 11 parts, one of them read ahead.
+      expect(settings).toEqual({ concurrency: 10, partSize: 11 * MiB });
+      expect(
+        inBudget(settings as unknown as { concurrency: number; partSize: number }, 128 * MiB)
+      ).toBe(true);
+      expect(partLimitWarning()).toEqual([
+        'Input "upload-chunk-size" is 5.00 MB, so the 100.00 GB archive needs more than 10,000 parts, the S3 limit; using 11.00 MB, 10 at a time instead of 32 to stay within the 128.00 MB memory budget.',
+      ]);
+    });
+
+    it('lowers the concurrency of a raise in fixed mode to the memory budget: 1 TiB', async () => {
+      mockGetArchiveSize.mockReturnValue(1024 * 1024 * MiB);
+      await saveToS3(tier({ upload: { concurrency: 32, partSize: 64 * MiB } }), 'k', [
+        'node_modules',
+      ]);
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      // 1 GiB budget / 105 MiB parts = 9 parts, one of them read ahead.
+      expect(settings).toEqual({ concurrency: 8, partSize: 105 * MiB });
+      expect(
+        inBudget(settings as unknown as { concurrency: number; partSize: number }, 1024 * MiB)
+      ).toBe(true);
+      expect(partLimitWarning()).toEqual([
+        'The upload part size is 64.00 MB, so the 1.00 TB archive needs more than 10,000 parts, the S3 limit; using 105.00 MB, 8 at a time instead of 32 to stay within the 1.00 GB memory budget.',
+      ]);
+    });
+
+    it('lowers a set concurrency when auto raises the part size: 2 TiB', async () => {
+      mockGetArchiveSize.mockReturnValue(2048 * 1024 * MiB);
+      await saveToS3(
+        tier({
+          upload: { concurrency: 32, partSize: 64 * MiB },
+          tuning: { ...noExplicit, uploadConcurrency: true },
+        }),
+        'k',
+        ['node_modules']
+      );
+      const [, , , , settings] = mockUploadFile.mock.calls[0];
+      // 1 GiB budget / 210 MiB parts = 4 parts, one of them read ahead.
+      expect(settings).toEqual({ concurrency: 3, partSize: 210 * MiB });
+      expect(
+        inBudget(settings as unknown as { concurrency: number; partSize: number }, 1024 * MiB)
+      ).toBe(true);
+      expect(mockInfo).toHaveBeenCalledWith(
+        'Transfer tuning: auto selected 3 (lowered from the set 32) x 210 MiB for the upload of 2048.0 GiB'
+      );
+      expect(partLimitWarning()).toEqual([
+        'The upload part size is 32.00 MB, so the 2.00 TB archive needs more than 10,000 parts, the S3 limit; using 210.00 MB, 3 at a time instead of 32 to stay within the 1.00 GB memory budget.',
+      ]);
+    });
+
+    it('keeps a set concurrency in auto when no raise is needed', async () => {
+      mockGetArchiveSize.mockReturnValue(2 * 1024 * MiB);
+      await saveToS3(
+        tier({
+          upload: { concurrency: 32, partSize: 64 * MiB },
+          tuning: { ...noExplicit, uploadConcurrency: true },
+        }),
+        'k',
+        ['node_modules']
+      );
+      expect(mockUploadFile.mock.calls[0][4]).toEqual({ concurrency: 32, partSize: 32 * MiB });
+      expect(partLimitWarning()).toEqual([]);
+    });
+
+    it('keeps exactly 10,000 parts, and raises for one byte more', async () => {
+      const set = { upload: { concurrency: 8, partSize: 5 * MiB }, uploadChunkSizeSet: true };
+      mockGetArchiveSize.mockReturnValue(10_000 * 5 * MiB);
+      await saveToS3(tier(set), 'k', ['node_modules']);
+      expect(mockUploadFile.mock.calls[0][4]).toEqual({ concurrency: 8, partSize: 5 * MiB });
+      expect(partLimitWarning()).toEqual([]);
+
+      mockGetArchiveSize.mockReturnValue(10_000 * 5 * MiB + 1);
+      await saveToS3(tier(set), 'k', ['node_modules']);
+      expect(mockUploadFile.mock.calls[1][4]).toEqual({ concurrency: 8, partSize: 6 * MiB });
+      expect(partLimitWarning()).toHaveLength(1);
+    });
+
+    it('fails before the upload above the 5 GiB part limit of S3', async () => {
+      mockGetArchiveSize.mockReturnValue(50 * 1024 * 1024 * MiB);
+      const outcome = await saveToS3(tier(), 'k', ['node_modules']);
+      expect((outcome as { error: Error }).error.message).toBe(
+        'The 50.00 TB archive needs upload parts of at least 5.12 GB to stay within the S3 limit of 10,000 parts, but S3 accepts at most 5.00 GB in one part. The save stops before the upload.'
+      );
+      expect(mockUploadFile).not.toHaveBeenCalled();
+    });
+
+    it('uses a provider limit that is not whole MiB when the limit fits', async () => {
+      mockGetArchiveSize.mockReturnValue(159_000_000_000);
+      const capped = {
+        ...storage,
+        providerConfig: { ...storage.providerConfig, maxPartSize: 16_000_000 },
+      } as StorageContext;
+      await saveToS3(
+        tier({ storage: capped, upload: { concurrency: 8, partSize: 8 * MiB } }),
+        'k',
+        ['node_modules']
+      );
+      // 15,900,000-byte parts fit; 16 MiB, the whole-MiB value, is above the limit.
+      expect(mockUploadFile.mock.calls[0][4]).toEqual({ concurrency: 8, partSize: 16_000_000 });
+    });
+
+    it('does not change a streaming upload, which has no size', async () => {
+      mockSpawnArchiveCommand.mockImplementation(() => makeFakeChild());
+      mockWaitForExit.mockImplementation(async (c) => {
+        c.stdout.end(Buffer.from('archive-body'));
+        return 0;
+      });
+      await saveToS3(
+        tier({
+          streaming: true,
+          upload: { concurrency: 8, partSize: 5 * MiB },
+          uploadChunkSizeSet: true,
+        }),
+        'k',
+        ['node_modules']
+      );
+      expect(mockCreateStreamUpload.mock.calls[0][4]).toEqual({
+        concurrency: 8,
+        partSize: 5 * MiB,
+      });
+      expect(partLimitWarning()).toEqual([]);
+    });
   });
 
   it('falls back to one request, with an info line, when the server ignores Range', async () => {

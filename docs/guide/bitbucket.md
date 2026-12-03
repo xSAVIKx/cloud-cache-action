@@ -91,7 +91,9 @@ A pull request build saves under its own ref. It never saves under the destinati
 
 Bitbucket has no variable for the default branch. The CLI uses `CLOUD_CACHE_DEFAULT_BRANCH`. If you do not set it, the default branch is `main`. The log names the value in use.
 
-The repository name is `BITBUCKET_REPO_FULL_NAME`, in the form `workspace/repo-slug`. The event name is `pull_request` for a pull request build. Else it is `push`.
+The repository name is `BITBUCKET_REPO_FULL_NAME`, in the form `workspace/repo-slug`. The event name is `pull_request` for a pull request build. Else it is `push`. The CLI ignores `CLOUD_CACHE_EVENT_NAME` on Bitbucket.
+
+The workspace is `CLOUD_CACHE_WORKSPACE` when you set it. Else it is `BITBUCKET_CLONE_DIR`.
 
 ### Ref override
 
@@ -100,6 +102,8 @@ On Bitbucket, the CLI ignores `CLOUD_CACHE_REF`, `CLOUD_CACHE_BASE_REF` and `CLO
 To use these variables, set `--allow-ref-override` or `CLOUD_CACHE_ALLOW_REF_OVERRIDE=true`. The CLI then logs each value that it takes from the environment.
 
 `CLOUD_CACHE_DEFAULT_BRANCH` is always read. It changes only the restore search.
+
+Relative paths and `{hash:}` globs use the workspace. The workspace is `CLOUD_CACHE_WORKSPACE` when you set it, also without `--allow-ref-override`. Else it is the clone directory, `BITBUCKET_CLONE_DIR`. For a monorepo step that works in a subfolder, set `CLOUD_CACHE_WORKSPACE` to that subfolder, for example `$BITBUCKET_CLONE_DIR/service-a`. A relative value is relative to the current directory of the step. With `--debug`, the CLI logs the workspace that it uses.
 
 ::: warning
 The CLI cannot enforce who writes to which ref. Only the IAM policy of the role can do this. See [OIDC with AWS](#oidc-with-aws).
@@ -166,7 +170,7 @@ In setup (b), run `restore` with the read-only role in every step. Run `save` on
 The action uses `hashFiles()` in the workflow. The CLI has its own form: `{hash:<glob>[,<glob>...]}`. Use it in `--key` and `--restore-keys`.
 
 - The hash is the same as the result of `hashFiles` in GitHub Actions.
-- Globs are relative to the clone directory (`BITBUCKET_CLONE_DIR`).
+- Globs are relative to the workspace: `CLOUD_CACHE_WORKSPACE` when you set it, else the clone directory (`BITBUCKET_CLONE_DIR`).
 - A glob that starts with `!` excludes files.
 - A glob that matches no file gives an empty string. The CLI prints a warning.
 - The text `${hash:` is not a template. It stays as it is.
@@ -273,6 +277,6 @@ A group with fewer than 10 warm runs, or with mixed step sizes, is not enough da
 
 ## Limits
 
-- `--use-fallback` and `--dual-cache` need the GitHub Actions cache service. It is not available in Bitbucket Pipelines. See [Limits of the CLI](./cli.md#limits).
+- `--use-fallback` and `--dual-cache` need the GitHub Actions cache service. It is not available in Bitbucket Pipelines, so the CLI stops with exit code 2. See [Limits of the CLI](./cli.md#limits).
 - The npm package is not published yet. Use the release asset.
 - The Docker pipe and the binaries that need no Node.js are not available yet.
