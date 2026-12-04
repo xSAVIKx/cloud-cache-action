@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import * as core from '@actions/core';
 import { makeTempDir, removeDir, setEnv } from '../../support/tempTree';
@@ -367,7 +368,7 @@ describe('the Result column and the error lines', () => {
     expect(content).toContain(
       '<tr><td>error (no cache)</td><td>Linux-npm-abc</td><td>—</td><td>none</td><td>—</td><td>0.41 s</td></tr>'
     );
-    expect(content).toContain(`</table>\n<p>Error: ${s3Error}</p>`);
+    expect(content).toContain(`</table>${os.EOL}<p>Error: ${s3Error}</p>`);
   });
 
   it('shows a GitHub fallback hit after an S3 error as a hit, and keeps the S3 error', async () => {
@@ -414,7 +415,9 @@ describe('the Result column and the error lines', () => {
     expect(content).toContain(
       '<tr><td>error (not saved)</td><td>Linux-npm-abc</td><td>none</td><td>—</td><td>2.00 s</td></tr>'
     );
-    expect(content).toContain('</table>\n<p>Error: Failed to save cache to S3: SlowDown</p>');
+    expect(content).toContain(
+      `</table>${os.EOL}<p>Error: Failed to save cache to S3: SlowDown</p>`
+    );
   });
 
   it.each([
