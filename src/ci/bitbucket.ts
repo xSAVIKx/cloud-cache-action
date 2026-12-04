@@ -1,4 +1,3 @@
-import { appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { refCandidates } from '../core/refs';
 import { runnerOs } from './env';
@@ -10,6 +9,7 @@ import {
   toFullRef,
 } from './generic';
 import type { CiContext } from './host';
+import { appendToOutputFile } from './outputsFile';
 import { type RunnerLabels, runnerLabels } from './runnerLabels';
 import { TextSummaryWriter } from './textSummary';
 
@@ -71,6 +71,8 @@ export class BitbucketHost extends GenericHost {
       baseRef = toBranchName(env.CLOUD_CACHE_BASE_REF) ?? baseRef;
     }
     const configuredDefault = toBranchName(env.CLOUD_CACHE_DEFAULT_BRANCH);
+    // CLOUD_CACHE_WORKSPACE wins, so that a monorepo step can use a subfolder of the clone.
+    const workspace = env.CLOUD_CACHE_WORKSPACE || env.BITBUCKET_CLONE_DIR || process.cwd();
     const defaultBranch = configuredDefault || DEFAULT_BRANCH;
 
     if (!this.contextLogged) {
@@ -79,6 +81,11 @@ export class BitbucketHost extends GenericHost {
         configuredDefault
           ? `Default branch: ${configuredDefault}`
           : `Default branch: ${DEFAULT_BRANCH} (set CLOUD_CACHE_DEFAULT_BRANCH to change it)`
+      );
+      this.log.debug(
+        env.CLOUD_CACHE_WORKSPACE
+          ? `Workspace: ${env.CLOUD_CACHE_WORKSPACE} (from CLOUD_CACHE_WORKSPACE)`
+          : `Workspace: ${workspace} (from ${env.BITBUCKET_CLONE_DIR ? 'BITBUCKET_CLONE_DIR' : 'the current directory'})`
       );
       if (overrides.length > 0) {
         if (useOverride) {
@@ -99,7 +106,7 @@ export class BitbucketHost extends GenericHost {
       repository,
       refs: refCandidates({ current, baseRef, defaultBranch }),
       eventName: pullRequestId ? 'pull_request' : 'push',
-      workspace: env.BITBUCKET_CLONE_DIR || env.CLOUD_CACHE_WORKSPACE || process.cwd(),
+      workspace,
       homeDir: env.HOME || env.USERPROFILE || osHomeDir(),
       tempDir: tmpdir(),
       runnerOs: runnerOs(env),
@@ -125,11 +132,14 @@ export class BitbucketHost extends GenericHost {
       return;
     }
     const variable = `CLOUD_CACHE_${name.toUpperCase().replace(/-/g, '_')}`;
-    try {
-      appendFileSync(file, `${variable}=${text}\n`);
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      throw new Error(`Cannot write the variables file ${file}: ${reason}`, { cause: error });
+    appendToOutputFile(file, `${variable}=${text}\n`, 'variables file');
+  }
+
+  override checkOutputFiles(): void {
+    super.checkOutputFiles();
+    const file = this.env.BITBUCKET_PIPELINES_VARIABLES_PATH;
+    if (file) {
+      appendToOutputFile(file, '', 'variables file');
     }
   }
 }

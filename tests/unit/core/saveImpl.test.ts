@@ -84,6 +84,7 @@ jest.unstable_mockModule('../../../src/core/metrics', () => ({
 }));
 
 const { runSave, runSaveOnly, saveImpl } = await import('../../../src/core/saveImpl');
+const { GitHubCacheUnavailableError } = await import('../../../src/core/cacheMode');
 
 const tier = {
   storage: { providerConfig: { provider: 'seaweedfs', region: 'eu-west-1' } },
@@ -329,11 +330,12 @@ describe('saveImpl', () => {
       );
     });
 
-    it('builds the S3 tier with the compression method the restore step used', async () => {
+    it('builds the S3 tier with the compression method the restore step used, as an uploading step', async () => {
       state.setState(State.CacheCompression, 'gzip');
       await saveImpl(state);
       expect(mockBuildS3Tier).toHaveBeenCalledWith(expect.anything(), process.env, {
         compression: 'gzip',
+        uploads: true,
       });
     });
 
@@ -644,6 +646,28 @@ describe('saveImpl', () => {
       );
     });
 
+    it('warns once and does not try to save when the GitHub service is not available', async () => {
+      mockExistsInGitHub.mockRejectedValue(new GitHubCacheUnavailableError('no service'));
+      await saveImpl(state);
+      expect(mockSaveToGitHub).not.toHaveBeenCalled();
+      expect(mockWarning).toHaveBeenCalledTimes(1);
+      expect(mockWarning).toHaveBeenCalledWith(
+        'Dual-cache GitHub Actions Cache save error: no service'
+      );
+      expect(mockSetFailed).not.toHaveBeenCalled();
+      expect(outputs.get('cache-saved-sources')).toBe('s3');
+    });
+
+    it('fails the step in strict mode when the GitHub service is not available', async () => {
+      inputs.set(Inputs.DualCacheStrict, 'true');
+      mockExistsInGitHub.mockRejectedValue(new GitHubCacheUnavailableError('no service'));
+      await saveImpl(state);
+      expect(mockSaveToGitHub).not.toHaveBeenCalled();
+      expect(mockSetFailed).toHaveBeenCalledWith(
+        'Saving to GitHub Actions Cache failed: no service'
+      );
+    });
+
     it('fails the step when S3 cannot be set up in strict mode', async () => {
       inputs.set(Inputs.DualCacheStrict, 'true');
       mockBuildS3Tier.mockRejectedValue(new Error('Bucket name is required.'));
@@ -930,7 +954,7 @@ describe('saveImpl', () => {
 
     await saveImpl(state);
 
-    expect(mockHostMetricsFields).toHaveBeenCalledWith('gzip', 'eu-west-1');
+    expect(mockHostMetricsFields).toHaveBeenCalledWith('gzip', 'eu-west-1', 'save');
     expect(mockEmitMetrics.mock.calls[0][0]).toEqual(
       expect.objectContaining({ step: 'save', platform: 'bitbucket' })
     );

@@ -255,7 +255,15 @@ export default defineConfig({
   themeConfig: {
     // The site name is next to the logo, so the logo is decorative.
     logo: { src: '/logo.svg', alt: '', width: 24, height: 24 },
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        // The changelog repeats words from every page. Rank it below the guides.
+        miniSearch: {
+          searchOptions: { boostDocument: (id) => (id.includes('changelog') ? 0.3 : 1) },
+        },
+      },
+    },
     lastUpdated: { formatOptions: { dateStyle: 'medium' } },
     editLink: {
       pattern: `${REPO_URL}/edit/main/docs/:path`,
@@ -274,6 +282,7 @@ export default defineConfig({
           { text: 'Getting Started', link: '/guide/getting-started' },
           { text: 'Cache Presets', link: '/guide/presets' },
           { text: 'Migrate from actions/cache', link: '/guide/migration' },
+          { text: 'Troubleshooting', link: '/guide/troubleshooting' },
           { text: 'Upgrading', link: '/guide/upgrading' },
           { text: 'FAQ', link: '/guide/faq' },
         ],
@@ -306,6 +315,7 @@ export default defineConfig({
         text: 'Reference',
         items: [
           { text: 'Inputs and Outputs', link: '/guide/reference' },
+          { text: 'How It Works', link: '/guide/how-it-works' },
           { text: 'How Caches Are Stored', link: '/guide/storage' },
           { text: 'Comparison', link: '/guide/comparison' },
           { text: 'Changelog', link: '/changelog' },
@@ -324,13 +334,14 @@ export default defineConfig({
           { text: 'SeaweedFS', link: '/providers/seaweedfs' },
           { text: 'MinIO', link: '/providers/minio' },
           { text: 'RustFS', link: '/providers/rustfs' },
+          { text: 'AWS Emulator', link: '/providers/aws-emulator' },
         ],
       },
     ],
     socialLinks: [{ icon: 'github', link: REPO_URL }],
     footer: {
       message: `Released under the <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.`,
-      copyright: `Created by <a href="${AUTHOR.url}" target="_blank" rel="author noopener">${AUTHOR.name}</a>. <a href="${SITE_ORIGIN}/" target="_self">More projects</a>`,
+      copyright: `Created by <a href="${AUTHOR.url}" target="_blank" rel="author noopener">${AUTHOR.name}</a>. <a class="ys-back-link" href="${SITE_ORIGIN}/" target="_self">More projects</a>`,
     },
   },
 });

@@ -33,12 +33,11 @@
 - uses: xSAVIKx/cloud-cache-action@v1
   with:
     bucket: my-ci-cache-bucket
-    endpoint: https://<account_id>.r2.cloudflarestorage.com # Omit for AWS S3
+    # AWS S3: remove the endpoint line and set region.
+    endpoint: https://<account-id>.r2.cloudflarestorage.com
     access-key: ${{ secrets.S3_ACCESS_KEY }}
     secret-key: ${{ secrets.S3_SECRET_KEY }}
-    path: |
-      ~/.npm
-      node_modules
+    path: ~/.npm
     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
     restore-keys: |
       ${{ runner.os }}-node-
@@ -57,7 +56,7 @@ To use a preset, set `preset` instead of `path`, `key` and `restore-keys`. The p
     preset: npm
 ```
 
-The [Getting Started](https://xsavikx.github.io/cloud-cache-action/guide/getting-started.html) guide tells how a restore and a save work. The [Cache Presets](https://xsavikx.github.io/cloud-cache-action/guide/presets.html) guide lists the paths and the lockfiles of each preset.
+The [Getting Started](https://xsavikx.github.io/cloud-cache-action/guide/getting-started.html) guide gives the set-up and tells how to check the first cache hit. The [Cache Presets](https://xsavikx.github.io/cloud-cache-action/guide/presets.html) guide lists the paths and the lockfiles of each preset.
 
 ### Migrate with an AI coding agent
 
@@ -73,7 +72,7 @@ The [Migration](https://xsavikx.github.io/cloud-cache-action/guide/migration.htm
 
 - **The same inputs and outputs as `actions/cache` v4 to v6, except `save-always`.** Change the `uses:` line, add a bucket and credentials, and keep your `key`, `path` and `restore-keys`.
 - **Your bucket, your limits.** The GitHub Actions cache gives each repository 10 GB at no cost and evicts entries above the limit ([GitHub docs](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy)). A bucket has the limits and the prices of your storage provider, and no cache is removed unless you remove it. With Cloudflare R2, there are no egress fees.
-- **Any S3-compatible storage.** AWS S3 (static keys or OIDC), Cloudflare R2, Google Cloud Storage, Backblaze B2, Fastly, and self-hosted Garage, SeaweedFS, MinIO and RustFS.
+- **Any S3-compatible storage.** AWS S3 (static keys or OIDC), Cloudflare R2, Google Cloud Storage, Backblaze B2, Fastly, and self-hosted Garage, SeaweedFS, MinIO and RustFS. The local AWS Emulator works as a test target.
 - **Fast transfers.** Multi-threaded `zstd` compression, parallel ranged downloads and parallel multipart uploads. See [Performance](https://xsavikx.github.io/cloud-cache-action/guide/performance.html).
 - **Safe caches.** Each save stores a sha256 checksum, and the restore verifies it. Branch isolation is the same as in `actions/cache`. On providers that support conditional writes, two concurrent saves of one key do not overwrite each other.
 - **Tools for the full cache lifecycle.** Package manager presets, scheduled pruning, lookup inspection, metrics, and an optional second tier in the GitHub Actions cache.
@@ -92,6 +91,7 @@ The [Migration](https://xsavikx.github.io/cloud-cache-action/guide/migration.htm
 | SeaweedFS (self-hosted) | [SeaweedFS](https://xsavikx.github.io/cloud-cache-action/providers/seaweedfs.html) |
 | MinIO (self-hosted) | [MinIO](https://xsavikx.github.io/cloud-cache-action/providers/minio.html) |
 | RustFS (self-hosted) | [RustFS](https://xsavikx.github.io/cloud-cache-action/providers/rustfs.html) |
+| AWS Emulator (local tests) | [AWS Emulator](https://xsavikx.github.io/cloud-cache-action/providers/aws-emulator.html) |
 
 The [Storage Providers](https://xsavikx.github.io/cloud-cache-action/providers/) overview compares the providers. The action finds the provider, the region and the addressing style from the `endpoint` URL. To override the result, set `provider`. The [Security](https://xsavikx.github.io/cloud-cache-action/guide/security.html) guide gives a least-privilege policy for each provider.
 

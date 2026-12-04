@@ -5,7 +5,7 @@ name: cloud-cache-test
 #   garage: run `bash tests/ci/start-garage.sh` after `up`, then use the key in that script.
 services:
   garage:
-    image: dxflrs/garage:v2.4.1
+    image: dxflrs/garage:v2.5.0@sha256:677e5b758e4425a325b811c425c026bf35a4bf42f7ddbaa773de3f4fd779a5a5
     container_name: cloud-cache-garage
     ports:
       - '3900:3900' # S3 API
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   seaweedfs:
-    image: chrislusf/seaweedfs:4.46
+    image: chrislusf/seaweedfs:4.46@sha256:08d516132314207d10c8e37cbffc1f32b147d870169688734cc61c6231625b62
     container_name: cloud-cache-seaweedfs
     ports:
       - '8333:8333' # S3 API
@@ -43,7 +43,7 @@ services:
   rustfs:
     # RustFS serves S3 on 9000, the same port MinIO uses, so it is published on 9010 here to let
     # both run at once. The container runs as uid/gid 10001 and needs /data and /logs writable.
-    image: rustfs/rustfs:1.0.0
+    image: rustfs/rustfs:1.0.6@sha256:ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a
     container_name: cloud-cache-rustfs
     ports:
       - '9010:9000' # S3 API
