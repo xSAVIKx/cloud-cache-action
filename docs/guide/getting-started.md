@@ -81,7 +81,7 @@ The examples cache `~/.npm`, not `node_modules`. The command `npm ci` deletes `n
    Timings: lookup 0.24 s, download 5.31 s (35.9 MiB/s), extract 2.41 s, total 8.12 s
    ```
 
-3. Open the summary page of the second run. The "Cloud cache restore" table shows `true` in the "Cache hit" column and `s3` in the "Source" column.
+3. Open the summary page of the second run. The "Cloud cache restore" table shows `exact hit` in the "Result" column and `s3` in the "Source" column.
 
 Do the first run on the default branch. A restore searches the current ref, the pull request base branch and the default branch. A cache that a feature branch saved is not visible to other branches.
 
