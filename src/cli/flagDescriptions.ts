@@ -19,6 +19,8 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     'fail-on-cache-miss': 'Fail the workflow if cache entry is not found',
     'lookup-only':
       'Check if a cache entry exists for the given input(s) (key, restore-keys) without downloading the cache',
+    'delete-corrupt-cache':
+      'Delete the S3 object of the exact primary key when it fails the sha256 integrity check on restore, so that a later save can write a good cache.',
     'read-only': 'Restore cache but do not save cache in post step',
     bucket: 'The S3 bucket name where cache archives are stored',
     endpoint:
@@ -82,6 +84,8 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     'fail-on-cache-miss': 'Fail the workflow if cache entry is not found',
     'lookup-only':
       'Check if a cache entry exists for the given input(s) (key, restore-keys) without downloading the cache',
+    'delete-corrupt-cache':
+      'Delete the S3 object of the exact primary key when it fails the sha256 integrity check on restore, so that a later save can write a good cache.',
     'read-only': 'Restore cache but do not save cache in post step',
     bucket: 'The S3 bucket name where cache archives are stored',
     endpoint:
