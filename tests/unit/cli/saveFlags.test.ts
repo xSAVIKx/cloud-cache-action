@@ -11,7 +11,9 @@ import type { S3Tier } from '../../../src/core/s3Tier';
 const buildS3Tier =
   jest.fn<(config: CacheConfig, env?: NodeJS.ProcessEnv, options?: object) => Promise<S3Tier>>();
 const saveToS3 =
-  jest.fn<(tier: S3Tier, key: string, paths: readonly string[]) => Promise<SaveOutcome>>();
+  jest.fn<
+    (tier: S3Tier, key: string, paths: readonly string[], options?: object) => Promise<SaveOutcome>
+  >();
 jest.unstable_mockModule('../../../src/core/s3Tier', () => ({ buildS3Tier, saveToS3 }));
 jest.unstable_mockModule('../../../src/core/summary', () => ({ writeSaveSummary: async () => {} }));
 jest.unstable_mockModule('../../../src/core/metrics', () => ({
@@ -84,7 +86,7 @@ describe('applySaveFlags with the real save', () => {
       expect.anything()
     );
     // The exact hit of restore was for the object without the prefix, so save uploads.
-    expect(saveToS3).toHaveBeenCalledWith(tier, 'k', ['data']);
+    expect(saveToS3).toHaveBeenCalledWith(tier, 'k', ['data'], { rejected: undefined });
     expect(process.exitCode).toBeUndefined();
     // The state file keeps the values of restore.
     expect(JSON.parse(readFileSync(stateFile, 'utf8'))).toEqual(restored);
