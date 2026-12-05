@@ -1,11 +1,11 @@
-import { appendFileSync } from 'node:fs';
 import * as os from 'node:os';
 import { refCandidates } from '../core/refs';
 import type { IStateProvider } from '../state';
 import { runnerOs } from './env';
 import type { CiContext, CiHost, CiLogger, InputOptions, SummaryWriter } from './host';
-import { formatOutput } from './outputsFile';
+import { appendToOutputFile, formatOutput } from './outputsFile';
 import { FileStateProvider } from './stateFile';
+import { redactSecrets } from '../utils/redact';
 
 export interface GenericHostOptions {
   /** Parsed flags, already joined: input name to value. */
@@ -71,12 +71,12 @@ export class GenericHost implements CiHost {
     this.log = {
       debug: (message) => {
         if (this.options.debug) {
-          process.stdout.write(`debug: ${message}\n`);
+          process.stdout.write(`debug: ${redactSecrets(message)}\n`);
         }
       },
       info: (message) => process.stdout.write(`${message}\n`),
-      warning: (message) => process.stderr.write(`warning: ${message}\n`),
-      error: (message) => process.stderr.write(`error: ${message}\n`),
+      warning: (message) => process.stderr.write(`warning: ${redactSecrets(message)}\n`),
+      error: (message) => process.stderr.write(`error: ${redactSecrets(message)}\n`),
       startGroup: (title) => process.stdout.write(`▶ ${title}\n`),
       endGroup: () => {},
     };
@@ -135,12 +135,18 @@ export class GenericHost implements CiHost {
     this.log.info(`${name}=${text}`);
     const file = this.options.outputsFile;
     if (file) {
-      try {
-        appendFileSync(file, formatOutput(name, text));
-      } catch (error) {
-        const reason = error instanceof Error ? error.message : String(error);
-        throw new Error(`Cannot write the outputs file ${file}: ${reason}`, { cause: error });
-      }
+      appendToOutputFile(file, formatOutput(name, text), 'outputs file');
+    }
+  }
+
+  /**
+   * Throws when the CLI cannot write a file that setOutput writes. Save calls it before the
+   * upload, because save handles a later setOutput error as a warning only.
+   */
+  checkOutputFiles(): void {
+    const file = this.options.outputsFile;
+    if (file) {
+      appendToOutputFile(file, '', 'outputs file');
     }
   }
 

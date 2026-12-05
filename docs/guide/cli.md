@@ -44,6 +44,16 @@ node cloud-cache.mjs --version
 
 Replace `<version>` with the version that you want. Use the version of a release that has the `cloud-cache.mjs` asset. The command `sha256sum -c` prints `cloud-cache.mjs: OK` when the file is correct. On macOS, use `shasum -a 256 -c SHA256SUMS`.
 
+### Verify the build provenance
+
+A new release also has a build provenance attestation for `cloud-cache.mjs`. The attestation shows that the release workflow of this repository built the file. To verify it, install the [GitHub CLI](https://cli.github.com/) and run this command in the directory that has the file:
+
+```sh
+gh attestation verify cloud-cache.mjs --repo xSAVIKx/cloud-cache-action
+```
+
+The command exits with code 0 when the attestation is correct. An older release has no attestation, and the command fails for it. For an older release, use the checksum only.
+
 ## Commands
 
 ```text
@@ -57,7 +67,29 @@ cloud-cache <command> [flags]
 | `inspect` | Shows which cache a restore would pick. It downloads nothing. | `xSAVIKx/cloud-cache-action/inspect`   |
 | `prune`   | Deletes old caches.                                         | `xSAVIKx/cloud-cache-action/prune`       |
 
-Run `cloud-cache --help` to see all flags of all commands, with their defaults.
+Run `cloud-cache --help` to see the commands and the flags of the CLI itself.
+
+Run `cloud-cache <command> --help` to see the flags of one command. The help shows the flags in groups: required, storage, cache, transfer, advanced, and the CLI flags. Each flag has a short description, its default and its environment variable. The descriptions come from the action manifests. A note marks the flags that work only in GitHub Actions, and tells what some other flags do on the CLI.
+
+```text
+$ cloud-cache prune --help
+Usage: cloud-cache prune [flags]
+
+Delete old caches.
+...
+Required:
+  --bucket <value>            The S3 bucket name where cache archives are stored. Env:
+                              CLOUD_CACHE_BUCKET, then AWS_S3_BUCKET or S3_BUCKET.
+...
+```
+
+An unknown flag gives a usage error. When a flag of the command has a near name, the error names it:
+
+```text
+error: unknown flag --buket. The nearest flag of restore is --bucket
+```
+
+The errors and warnings of a command use the names of the action inputs, for example `Input "upload-chunk-size"`. On the CLI, that input is the flag `--upload-chunk-size`.
 
 ## Inputs: flags and environment variables
 
@@ -71,11 +103,15 @@ The CLI reads each input in this order:
 2. The environment variable.
 3. The default value.
 
-The default values are the same as the `default:` values in the action manifest of the command. For the meaning of each input, read [Inputs and Outputs](./reference.md).
+Three inputs also read standard AWS variables when the flag and the `CLOUD_CACHE_*` variable are not set. `bucket` reads `AWS_S3_BUCKET` or `S3_BUCKET`. `endpoint` reads `AWS_ENDPOINT_URL_S3`, then `AWS_ENDPOINT_URL`. `region` reads `AWS_REGION` or `AWS_DEFAULT_REGION`.
+
+The default values are the same as the `default:` values in the action manifest of the command. For the meaning of each input, run `cloud-cache <command> --help` or read [Inputs and Outputs](./reference.md).
 
 Follow these rules for flag values:
 
-- A boolean flag takes `true` or `false`. For example, `--lookup-only=true`. A flag without a value means `true`.
+- A boolean flag takes `true`, `True`, `TRUE`, `false`, `False` or `FALSE`. Put the value after `=`, for example `--lookup-only=true`. A flag without a value means `true`.
+- An input environment variable, such as `CLOUD_CACHE_LOOKUP_ONLY`, takes the same values as the flag. The action inputs also take these values. Another value gives a warning, and the CLI uses the default.
+- The variable of a CLI flag, such as `CLOUD_CACHE_DEBUG`, takes `true`, `false`, `1` or `0`, in any case. Another value is a usage error.
 - Some inputs take one value for each line: `path`, `restore-keys`, `metadata` and `tags`. Repeat the flag for each line. The CLI joins the values with a newline.
 - Put secrets in environment variables, not in flags. A flag is visible in the process list.
 
@@ -97,7 +133,7 @@ node cloud-cache.mjs restore \
 | ---------------------- | --------------------------- | ---------------------------------------------------------------- |
 | `--state-file <path>`  | `CLOUD_CACHE_STATE_FILE`    | The state file. Default: `<tmpdir>/cloud-cache-state.json`.      |
 | `--outputs-file <path>` | `CLOUD_CACHE_OUTPUTS_FILE` | The outputs file. Without it, the CLI only prints the outputs.   |
-| `--debug`              | `CLOUD_CACHE_DEBUG`         | Prints debug messages. The variable accepts `true` or `1`.       |
+| `--debug`              | `CLOUD_CACHE_DEBUG`         | Prints debug messages. The variable accepts `true`, `1`, `false` or `0`, in any case. Other values stop the CLI with exit code 2. |
 | `--help`               |                             | Prints the help text.                                            |
 | `--version`            |                             | Prints the version.                                              |
 
@@ -137,6 +173,8 @@ A CI system sets the repository and the refs. The CLI cannot find them, so you s
 | `CLOUD_CACHE_WORKSPACE`        | The directory that relative paths use.                                    | The current directory         |
 | `CLOUD_CACHE_EVENT_NAME`       | The name of the event that started the run.                               | `cli`                         |
 
+On Bitbucket, `CLOUD_CACHE_WORKSPACE` also sets the workspace when you set it. When you do not set it, the workspace is `BITBUCKET_CLONE_DIR`, not the current directory. The CLI ignores `CLOUD_CACHE_EVENT_NAME` on Bitbucket. See [Refs and cache scopes](./bitbucket.md#refs-and-cache-scopes).
+
 These variables are not input values. An input with the same environment name reads only its flag. For example, the `prune` input `ref` reads only `--ref`, not `CLOUD_CACHE_REF`.
 
 If `CLOUD_CACHE_REPOSITORY` is empty, the cache keys have no repository part. All repositories that use the same bucket and prefix then share their caches. The CLI prints a warning when the variable is empty. Set the variable in every job, or set `--scoped-to-repository=false` if you want to share the caches.
@@ -157,13 +195,15 @@ Set `CLOUD_CACHE_REF` in every job that uses a scoped cache.
 `restore` writes a JSON file. `save` reads it. This is how `save` knows which key a `restore` matched. After an exact hit, `save` skips the upload.
 
 - The default path is `cloud-cache-state.json` in the temporary directory of the OS.
-- Use the same `--state-file` for `restore` and `save` if the two commands run with different `TMPDIR` values.
+- The OS reads the temporary directory from `TMPDIR` on Linux and macOS, and from `TEMP` or `TMP` on Windows. Use the same `--state-file` for `restore` and `save` if the two commands run with different values of these variables.
 - Each `restore` starts with an empty state file. It removes the state of the previous restore. This happens before the CLI expands `{hash:}` templates.
 - `restore` records the repository in the state file. If `save` finds a state from another repository, it prints a warning, removes the file, and ignores that state. The check does not use the workspace. `restore` and `save` can run in different directories of one repository.
 - `save` removes the state file after it succeeds. A second `save` does not use the state of the first job.
 - If `save` fails, it keeps the state file. A retry of only the `save` step then still uses the state of the `restore`.
 - If `save` is skipped, it keeps the state file. This happens on Bitbucket after a failed step. The next `restore` removes the file.
 - After a `restore`, `save` takes the key and the paths from the state file, not from its flags. If `--key` or `--path` differ from the state, `save` prints a warning that names both values. The state from restore wins.
+- For the other settings that `restore` writes to the state file, a flag on the `save` command line wins. Examples are `--read-only`, `--metadata`, `--tags`, `--prefix` and `--job-summary`. `save` prints one warning that names each flag with a value that differs from the state. A setting that you do not give as a flag comes from the state. An environment variable is not a flag. The state wins over it. The flags do not change the state file. If `save` fails, it keeps the file, and a retry of `save` reads the state of `restore` again.
+- If a winning flag changes the object key (`--prefix`, `--s3-key-pattern`, `--scoped-to-repository` or `--scoped-to-ref`), `save` ignores the exact hit of `restore`. That hit was for another object.
 - Use one state file for each cache, and for each job that runs at the same time on one machine.
 - If the file does not exist, `save` works as if no restore ran.
 - If the file is not valid JSON, the CLI prints a warning and ignores it.
@@ -173,6 +213,8 @@ Set `CLOUD_CACHE_REF` in every job that uses a scoped cache.
 The action sets step outputs. The CLI prints each output to the standard output as `name=value`. For example, `cache-hit=true`.
 
 With `--outputs-file`, the CLI also appends each output to that file. The directory of the file must exist. If the CLI cannot write the file, the command fails with this error: `Cannot write the outputs file <path>: <reason>`.
+
+`save` checks the outputs file before it uploads the cache. On Bitbucket, it also checks the file in `BITBUCKET_PIPELINES_VARIABLES_PATH`. If the CLI cannot write one of these files, `save` stops with exit code 1 and uploads nothing. The error ends with `Save did not upload the cache.`
 
 A line has the form `name=value`.
 
@@ -198,7 +240,7 @@ This is the same format as the `GITHUB_OUTPUT` file of GitHub Actions.
 | ---- | -------------------------------------------------------------------------------- |
 | 0    | Success. A cache miss is also success.                                           |
 | 1    | A failure. For example, a required input is missing, `--fail-on-cache-miss=true` with a miss, or a failure with `--dual-cache-strict=true`. |
-| 2    | A usage error. For example, an unknown command or flag.                          |
+| 2    | A usage error. For example, an unknown command or flag, or `--dual-cache` without the GitHub Actions cache service. |
 
 The CLI fails in the same cases in which the action fails the step. A storage error during restore or save is a warning. The exit code is 0.
 
@@ -235,9 +277,10 @@ To save the cache when the build fails, run `cloud-cache save` in a step that al
 
 ## Limits
 
-- `--use-fallback` and `--dual-cache` need the GitHub Actions cache service. This service is not available outside GitHub Actions. Do not use these flags with the CLI.
-  - With `--use-fallback`, a `restore` that misses in S3 asks the GitHub service. It waits about 10 seconds, prints a warning, and reports a miss.
-  - With `--dual-cache`, a `restore` also asks the GitHub service, with the same delay and warning. The S3 result is used.
-  - With `--dual-cache`, a `save` writes to S3 and prints a warning for the GitHub cache. With `--dual-cache-strict=true`, that `save` fails with exit code 1.
+- `--use-fallback` and `--dual-cache` need the GitHub Actions cache service. The runner gives this service only to JavaScript and container actions. Outside such an action, the service is not available. This is also true for a `run:` step in GitHub Actions.
+  - The CLI reads the same variables as `@actions/cache` to find out if the service is available: `ACTIONS_CACHE_SERVICE_V2`, `ACTIONS_RESULTS_URL`, `ACTIONS_CACHE_URL` and `GITHUB_SERVER_URL`.
+  - When the service is not available, `restore`, `save` and `inspect` stop with exit code 2 if one of these flags, or its `CLOUD_CACHE_*` env var, is `true`. The value `false` is accepted.
+  - A `save` that the CLI skips after a failed Bitbucket step does not do this check.
+  - CLI versions 1.11.0 and earlier accepted the flags. Each call to the service waited about 10 seconds and then failed with a warning.
 - `--job-summary` has no effect on the generic platform. The CLI does not write a job summary there. On Bitbucket, the CLI prints a plain-text summary.
 - The CLI reads the repository and the refs from the `CLOUD_CACHE_*` context variables. On Bitbucket, it reads the `BITBUCKET_*` variables. See [Bitbucket Pipelines](./bitbucket.md).

@@ -3295,6 +3295,7 @@ const _NVIM = "NextVersionIdMarker";
 const _NVT = "NoncurrentVersionTransitions";
 const _NVTL = "NoncurrentVersionTransitionList";
 const _NVTo = "NoncurrentVersionTransition";
+const _No = "Not";
 const _O = "Owner";
 const _OA = "ObjectAttributes";
 const _OAIATE = "ObjectAlreadyInActiveTierError";
@@ -3335,6 +3336,7 @@ const _OVI = "ObjectVersionId";
 const _OVL = "ObjectVersionList";
 const _Ob = "Objects";
 const _Obj = "Object";
+const _Or = "Or";
 const _P = "Prefix";
 const _PABC = "PublicAccessBlockConfiguration";
 const _PBA = "PutBucketAbac";
@@ -3416,6 +3418,7 @@ const _Payl = "Payload";
 const _Pe = "Permission";
 const _Po = "Policy";
 const _Pr = "Progress";
+const _Pre = "Prefixes";
 const _Pri = "Priority";
 const _Pro = "Protocol";
 const _Q = "Quiet";
@@ -3455,10 +3458,13 @@ const _ROe = "RestoreObject";
 const _RP = "RequestPayer";
 const _RPB = "RestrictPublicBuckets";
 const _RPC = "RequestPaymentConfiguration";
+const _RPL = "ReplicationPrefixList";
 const _RPe = "RequestProgress";
 const _RR = "RoutingRules";
 const _RRAO = "ReplicationRuleAndOperator";
 const _RRF = "ReplicationRuleFilter";
+const _RRNO = "ReplicationRuleNotOperator";
+const _RROO = "ReplicationRuleOrOperator";
 const _RRe = "ReplicationRule";
 const _RRep = "ReplicationRules";
 const _RReq = "RequestRoute";
@@ -3590,6 +3596,7 @@ const _UPCR = "UploadPartCopyRequest";
 const _UPO = "UploadPartOutput";
 const _UPR = "UploadPartRequest";
 const _URI = "URI";
+const _USMRK = "UseSourceMultiRegionKey";
 const _Up = "Upload";
 const _V = "Value";
 const _VC = "VersioningConfiguration";
@@ -3952,8 +3959,8 @@ var AbortIncompleteMultipartUpload$ = [3, n0, _AIMU,
 ];
 var AbortMultipartUploadOutput$ = [3, n0, _AMUO,
     0,
-    [_RC],
-    [[0, { [_hH]: _xarc }]]
+    [_RC, _VI],
+    [[0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var AbortMultipartUploadRequest$ = [3, n0, _AMUR,
     0,
@@ -4137,8 +4144,8 @@ var CreateBucketRequest$ = [3, n0, _CBR,
 ];
 var CreateMultipartUploadOutput$ = [3, n0, _CMUOr,
     { [_xN]: _IMUR },
-    [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT],
-    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }]]
+    [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT, _VI],
+    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }], [0, { [_hH]: _xavi }]]
 ];
 var CreateMultipartUploadRequest$ = [3, n0, _CMURr,
     0,
@@ -4327,8 +4334,8 @@ var Encryption$ = [3, n0, _En,
 ];
 var EncryptionConfiguration$ = [3, n0, _EC,
     0,
-    [_RKKID],
-    [0]
+    [_RKKID, _USMRK],
+    [0, () => UseSourceMultiRegionKey$]
 ];
 var EndEvent$ = [3, n0, _EE,
     0,
@@ -4982,8 +4989,8 @@ var ListObjectVersionsRequest$ = [3, n0, _LOVRi,
 ];
 var ListPartsOutput$ = [3, n0, _LPO,
     { [_xN]: _LPR },
-    [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT],
-    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0]
+    [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT, _VI],
+    [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0, [0, { [_hH]: _xavi }]]
 ];
 var ListPartsRequest$ = [3, n0, _LPRi,
     0,
@@ -5047,8 +5054,8 @@ var MetricsConfiguration$ = [3, n0, _MCe,
 ];
 var MultipartUpload$ = [3, n0, _MU,
     0,
-    [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT],
-    [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0]
+    [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT, _VI],
+    [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0, 0]
 ];
 var NoncurrentVersionExpiration$ = [3, n0, _NVE,
     0,
@@ -5397,13 +5404,23 @@ var ReplicationRule$ = [3, n0, _RRe,
 ];
 var ReplicationRuleAndOperator$ = [3, n0, _RRAO,
     0,
-    [_P, _T],
-    [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
+    [_P, _T, _No],
+    [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }], [() => ReplicationRuleNotOperator$, 0]]
 ];
 var ReplicationRuleFilter$ = [3, n0, _RRF,
     0,
-    [_P, _Ta, _An],
-    [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0]]
+    [_P, _Ta, _An, _No],
+    [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0], [() => ReplicationRuleNotOperator$, 0]]
+];
+var ReplicationRuleNotOperator$ = [3, n0, _RRNO,
+    0,
+    [_P, _Ta, _Or],
+    [0, () => Tag$, [() => ReplicationRuleOrOperator$, 0]]
+];
+var ReplicationRuleOrOperator$ = [3, n0, _RROO,
+    0,
+    [_Pre, _T],
+    [[() => ReplicationPrefixList, { [_xF]: 1, [_xN]: _P }], [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
 ];
 var ReplicationTime$ = [3, n0, _RT,
     0,
@@ -5622,8 +5639,8 @@ var UpdateObjectEncryptionResponse$ = [3, n0, _UOERp,
 ];
 var UploadPartCopyOutput$ = [3, n0, _UPCO,
     0,
-    [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-    [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+    [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+    [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var UploadPartCopyRequest$ = [3, n0, _UPCR,
     0,
@@ -5632,13 +5649,18 @@ var UploadPartCopyRequest$ = [3, n0, _UPCR,
 ];
 var UploadPartOutput$ = [3, n0, _UPO,
     0,
-    [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-    [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+    [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+    [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 var UploadPartRequest$ = [3, n0, _UPR,
     0,
     [_B, _K, _PN, _UI, _Bo, _CLo, _CMDo, _CA, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECK, _SSECKMD, _RP, _EBO],
     [[0, 1], [0, 1], [1, { [_hQ]: _pN }], [0, { [_hQ]: _uI }], [() => StreamingBlob, 16], [1, { [_hH]: _CL__ }], [0, { [_hH]: _CM }], [0, { [_hH]: _xasca }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [() => SSECustomerKey, { [_hH]: _xasseck }], [0, { [_hH]: _xasseckM }], [0, { [_hH]: _xarp }], [0, { [_hH]: _xaebo }]], 4
+];
+var UseSourceMultiRegionKey$ = [3, n0, _USMRK,
+    0,
+    [_S],
+    [0], 1
 ];
 var VersioningConfiguration$ = [3, n0, _VC,
     0,
@@ -5751,6 +5773,10 @@ var PartsList = [1, n0, _PL,
 var QueueConfigurationList = [1, n0, _QCL,
     0, [() => QueueConfiguration$,
         0]
+];
+var ReplicationPrefixList = [1, n0, _RPL,
+    0, [0,
+        { [_xN]: _P }]
 ];
 var ReplicationRules = [1, n0, _RRep,
     0, [() => ReplicationRule$,
@@ -6146,7 +6172,7 @@ var WriteGetObjectResponse$ = [9, n0, _WGOR,
 class CreateSessionCommand extends command(_ep4, _mw0, "CreateSession", CreateSession$) {
 }
 
-var version = "3.1168.0";
+var version = "3.1174.0";
 var packageInfo = {
 	version: version};
 
@@ -7207,6 +7233,10 @@ const DeleteMarkerReplicationStatus = {
     Disabled: "Disabled",
     Enabled: "Enabled",
 };
+const UseSourceMultiRegionKeyStatus = {
+    Disabled: "Disabled",
+    Enabled: "Enabled",
+};
 const MetricsStatus = {
     Disabled: "Disabled",
     Enabled: "Enabled",
@@ -7931,6 +7961,8 @@ exports.ReplicationConfiguration$ = ReplicationConfiguration$;
 exports.ReplicationRule$ = ReplicationRule$;
 exports.ReplicationRuleAndOperator$ = ReplicationRuleAndOperator$;
 exports.ReplicationRuleFilter$ = ReplicationRuleFilter$;
+exports.ReplicationRuleNotOperator$ = ReplicationRuleNotOperator$;
+exports.ReplicationRuleOrOperator$ = ReplicationRuleOrOperator$;
 exports.ReplicationRuleStatus = ReplicationRuleStatus;
 exports.ReplicationStatus = ReplicationStatus;
 exports.ReplicationTime$ = ReplicationTime$;
@@ -8021,6 +8053,8 @@ exports.UploadPartCopyOutput$ = UploadPartCopyOutput$;
 exports.UploadPartCopyRequest$ = UploadPartCopyRequest$;
 exports.UploadPartOutput$ = UploadPartOutput$;
 exports.UploadPartRequest$ = UploadPartRequest$;
+exports.UseSourceMultiRegionKey$ = UseSourceMultiRegionKey$;
+exports.UseSourceMultiRegionKeyStatus = UseSourceMultiRegionKeyStatus;
 exports.VersioningConfiguration$ = VersioningConfiguration$;
 exports.WebsiteConfiguration$ = WebsiteConfiguration$;
 exports.WriteGetObjectResponse$ = WriteGetObjectResponse$;
@@ -8050,6 +8084,7 @@ exports.waitUntilObjectNotExists = waitUntilObjectNotExists;
 /***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
 
 const { HttpRequest, parseUrl } = __nccwpck_require__(3422);
+const { NoOpLogger } = __nccwpck_require__(2658);
 const { InvokeStore } = __nccwpck_require__(9320);
 const { normalizeProvider } = __nccwpck_require__(402);
 const { RETRY_MODES } = __nccwpck_require__(3609);
@@ -8186,18 +8221,22 @@ const getHostHeaderPlugin = (options) => ({
 const loggerMiddleware = () => (next, context) => async (args) => {
     try {
         const response = await next(args);
-        const { clientName, commandName, logger, dynamoDbDocumentClientOptions = {} } = context;
-        const { overrideInputFilterSensitiveLog, overrideOutputFilterSensitiveLog } = dynamoDbDocumentClientOptions;
-        const inputFilterSensitiveLog = overrideInputFilterSensitiveLog ?? context.inputFilterSensitiveLog;
-        const outputFilterSensitiveLog = overrideOutputFilterSensitiveLog ?? context.outputFilterSensitiveLog;
-        const { $metadata, ...outputWithoutMetadata } = response.output;
-        logger?.info?.({
-            clientName,
-            commandName,
-            input: inputFilterSensitiveLog(args.input),
-            output: outputFilterSensitiveLog(outputWithoutMetadata),
-            metadata: $metadata,
-        });
+        const { logger } = context;
+        const isNoOpLogger = logger instanceof NoOpLogger;
+        if (logger && !isNoOpLogger) {
+            const { clientName, commandName, dynamoDbDocumentClientOptions = {} } = context;
+            const { overrideInputFilterSensitiveLog, overrideOutputFilterSensitiveLog } = dynamoDbDocumentClientOptions;
+            const inputFilterSensitiveLog = overrideInputFilterSensitiveLog ?? context.inputFilterSensitiveLog;
+            const outputFilterSensitiveLog = overrideOutputFilterSensitiveLog ?? context.outputFilterSensitiveLog;
+            const { $metadata, ...outputWithoutMetadata } = response.output;
+            logger.info?.({
+                clientName,
+                commandName,
+                input: inputFilterSensitiveLog(args.input),
+                output: outputFilterSensitiveLog(outputWithoutMetadata),
+                metadata: $metadata,
+            });
+        }
         return response;
     }
     catch (error) {
@@ -12725,6 +12764,7 @@ class Upload extends EventEmitter {
                 ETag: partResult.ETag,
                 ...(partResult.ChecksumCRC32 && { ChecksumCRC32: partResult.ChecksumCRC32 }),
                 ...(partResult.ChecksumCRC32C && { ChecksumCRC32C: partResult.ChecksumCRC32C }),
+                ...(partResult.ChecksumCRC64NVME && { ChecksumCRC64NVME: partResult.ChecksumCRC64NVME }),
                 ...(partResult.ChecksumSHA1 && { ChecksumSHA1: partResult.ChecksumSHA1 }),
                 ...(partResult.ChecksumSHA256 && { ChecksumSHA256: partResult.ChecksumSHA256 }),
             });
@@ -14007,7 +14047,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -14617,7 +14657,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -15311,7 +15351,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -15972,7 +16012,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.2";
+var version = "3.998.3";
 var packageInfo = {
 	version: version};
 
@@ -61727,7 +61767,10 @@ function resolveRefCandidates(env = process.env, readFile = (file) => (0,externa
 
 // EXTERNAL MODULE: ./src/state.ts
 var state = __nccwpck_require__(2462);
+// EXTERNAL MODULE: ./src/utils/redact.ts
+var redact = __nccwpck_require__(8476);
 ;// CONCATENATED MODULE: ./src/ci/github.ts
+
 
 
 
@@ -61747,10 +61790,12 @@ class GitHubActionsHost {
     fixedEnv;
     state = new state/* StateProvider */.v();
     log = {
-        debug: (message) => core/* debug */.Yz(message),
+        debug: (message) => core/* debug */.Yz((0,redact/* redactSecrets */.fp)(message)),
         info: (message) => core/* info */.pq(message),
-        warning: (message) => core/* warning */.$e(message),
-        error: (message) => core/* error */.z3(message),
+        warning: (message, title) => title
+            ? core/* warning */.$e((0,redact/* redactSecrets */.fp)(message), { title })
+            : core/* warning */.$e((0,redact/* redactSecrets */.fp)(message)),
+        error: (message) => core/* error */.z3((0,redact/* redactSecrets */.fp)(message)),
         startGroup: (title) => core/* startGroup */.Oh(title),
         endGroup: () => core/* endGroup */.N4(),
     };
@@ -61781,7 +61826,8 @@ class GitHubActionsHost {
         core/* setOutput */.uH(name, value);
     }
     setFailed(message) {
-        core/* setFailed */.C1(message);
+        // core.setFailed prints an Error with toString(), so this keeps its text.
+        core/* setFailed */.C1((0,redact/* redactSecrets */.fp)(message instanceof Error ? message.toString() : message));
     }
     get summary() {
         return this.env.GITHUB_STEP_SUMMARY ? core/* summary */.z : undefined;
@@ -61818,15 +61864,26 @@ function setHost(host) {
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 /* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
-/* harmony export */   R: () => (/* binding */ log)
+/* harmony export */   R: () => (/* binding */ log),
+/* harmony export */   h: () => (/* binding */ setWarningTitle)
 /* harmony export */ });
 /* harmony import */ var _host__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6068);
 
+/** The annotation title of a warning that gives no title of its own. See `setWarningTitle`. */
+let stepWarningTitle;
+/**
+ * Sets the annotation title of each warning that gives no title, until the next call. A cache step
+ * sets its name at the start and undefined at the end, so a warning from shared code (the config,
+ * the S3 tier) also names the step that warned.
+ */
+function setWarningTitle(title) {
+    stepWarningTitle = title;
+}
 /** Logger that sends each call to the active host, so a host change takes effect at once. */
 const log = {
     debug: (message) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.debug(message),
     info: (message) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.info(message),
-    warning: (message) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.warning(message),
+    warning: (message, title) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.warning(message, title ?? stepWarningTitle),
     error: (message) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.error(message),
     startGroup: (title) => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.startGroup(title),
     endGroup: () => (0,_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().log.endGroup(),
@@ -61856,7 +61913,6 @@ var Inputs;
     Inputs["EnableCrossOsArchive"] = "enableCrossOsArchive";
     Inputs["FailOnCacheMiss"] = "fail-on-cache-miss";
     Inputs["LookupOnly"] = "lookup-only";
-    Inputs["DeleteCorruptCache"] = "delete-corrupt-cache";
     Inputs["ReadOnly"] = "read-only";
     Inputs["Preset"] = "preset";
     Inputs["Bucket"] = "bucket";
@@ -61961,8 +62017,6 @@ var State;
     State["CacheDualCacheStrict"] = "CACHE_DUAL_CACHE_STRICT";
     State["CacheS3ExactHit"] = "CACHE_S3_EXACT_HIT";
     State["CacheGithubExactHit"] = "CACHE_GITHUB_EXACT_HIT";
-    /** JSON `{objectKey, etag}` of the S3 object that failed the integrity check on restore. */
-    State["CacheS3RejectedKey"] = "CACHE_S3_REJECTED_KEY";
     State["CacheHitSource"] = "CACHE_HIT_SOURCE";
     State["CacheJobSummary"] = "CACHE_JOB_SUMMARY";
     State["CacheMetricsFile"] = "CACHE_METRICS_FILE";
@@ -62000,6 +62054,88 @@ const Defaults = {
     /** Mixed into every cache version; bump it when the archive format changes incompatibly. */
     VersionSalt: 'cloud-cache-1',
 };
+
+
+/***/ }),
+
+/***/ 8742:
+/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   J: () => (/* binding */ isCacheWritable),
+/* harmony export */   My: () => (/* binding */ gitHubCacheServiceProblem),
+/* harmony export */   as: () => (/* binding */ getCacheMode),
+/* harmony export */   bv: () => (/* binding */ isCacheReadable),
+/* harmony export */   oH: () => (/* binding */ GitHubCacheUnavailableError)
+/* harmony export */ });
+/* unused harmony export isGitHubCacheServiceAvailable */
+/**
+ * The runner exports ACTIONS_CACHE_MODE to tell a job what it may do with a cache. @actions/cache
+ * 6.3.0 reads it for the GitHub tier. These functions copy its parsing (internal/config.js), so
+ * the S3 tier obeys the same value in the same way.
+ */
+/** The cache-mode lattice: readable = {read, write}, writable = {write, write-only}. */
+const KNOWN_CACHE_MODES = ['none', 'read', 'write', 'write-only'];
+/** The effective cache mode, trimmed and in lower case, or '' when the variable is not set. */
+function getCacheMode(env = process.env) {
+    return (env.ACTIONS_CACHE_MODE || '').trim().toLowerCase();
+}
+/** An unset or unknown mode permits reads, as in @actions/cache. */
+function isCacheReadable(mode) {
+    if (!KNOWN_CACHE_MODES.includes(mode)) {
+        return true;
+    }
+    return mode === 'read' || mode === 'write';
+}
+/** An unset or unknown mode permits writes, as in @actions/cache. */
+function isCacheWritable(mode) {
+    if (!KNOWN_CACHE_MODES.includes(mode)) {
+        return true;
+    }
+    return mode === 'write' || mode === 'write-only';
+}
+/**
+ * Why the GitHub Actions cache service is not available to this process, or undefined when it is.
+ * A copy of isFeatureAvailable and getCacheServiceVersion in @actions/cache 6.3.0
+ * (cache.js, internal/config.js). The copy keeps @actions/cache out of S3-only runs. The service
+ * version is v2 when ACTIONS_CACHE_SERVICE_V2 is set, except on GHES, which always uses v1. The
+ * runner sets the service URLs for JavaScript and container actions only. A `run:` step and every
+ * CI system other than GitHub Actions have neither.
+ */
+function gitHubCacheServiceProblem(env = process.env) {
+    const v2 = Boolean(env.ACTIONS_CACHE_SERVICE_V2) && !isGhes(env);
+    const name = v2 ? 'ACTIONS_RESULTS_URL' : 'ACTIONS_CACHE_URL';
+    if (env[name]) {
+        return undefined;
+    }
+    return (`GitHub Actions Cache is not available: ${name} is not set (cache service ${v2 ? 'v2' : 'v1'}). ` +
+        'The runner sets it only for JavaScript and container actions. A run: step and other CI ' +
+        'systems do not have it.');
+}
+/** True when the runner gives the GitHub Actions cache service to this process. */
+function isGitHubCacheServiceAvailable(env = process.env) {
+    return gitHubCacheServiceProblem(env) === undefined;
+}
+/** A copy of isGhes in @actions/cache 6.3.0 (internal/config.js). */
+function isGhes(env) {
+    let hostname;
+    try {
+        hostname = new URL(env.GITHUB_SERVER_URL || 'https://github.com').hostname
+            .trimEnd()
+            .toUpperCase();
+    }
+    catch {
+        // @actions/cache throws here. Report v1, so the message names ACTIONS_CACHE_URL.
+        return true;
+    }
+    return !(hostname === 'GITHUB.COM' ||
+        hostname.endsWith('.GHE.COM') ||
+        hostname.endsWith('.LOCALHOST'));
+}
+/** The GitHub tier fails at once with this error when the service is not available. */
+class GitHubCacheUnavailableError extends Error {
+    name = 'GitHubCacheUnavailableError';
+}
 
 
 /***/ }),
@@ -62055,6 +62191,36 @@ class NullStateProvider {
 
 /***/ }),
 
+/***/ 1665:
+/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   yG: () => (/* binding */ parseBoolean)
+/* harmony export */ });
+/* unused harmony exports TRUE_VALUES, BOOLEAN_VALUES_TEXT */
+/**
+ * The boolean grammar of the action inputs. The CLI flags and the CLI input env vars use the same
+ * set. The env vars of the CLI flags keep their own older set (see `envBool` in `src/cli/args.ts`).
+ */
+/** The values that parseBoolean reads as true. */
+const TRUE_VALUES = ['true', 'True', 'TRUE'];
+const FALSE_VALUES = ['false', 'False', 'FALSE'];
+/** The accepted values, for messages. */
+const BOOLEAN_VALUES_TEXT = 'true, True, TRUE, false, False or FALSE';
+/** Gives true or false for an accepted value, and undefined for every other value. */
+function parseBoolean(value) {
+    if (TRUE_VALUES.includes(value)) {
+        return true;
+    }
+    if (FALSE_VALUES.includes(value)) {
+        return false;
+    }
+    return undefined;
+}
+
+
+/***/ }),
+
 /***/ 632:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
@@ -62074,6 +62240,8 @@ class NullStateProvider {
 /* harmony export */ });
 /* harmony import */ var _ci_host__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6068);
 /* harmony import */ var _ci_log__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(9098);
+/* harmony import */ var _bool__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(1665);
+
 
 
 function getInputAsArray(name, options) {
@@ -62083,18 +62251,14 @@ function getInputAsArray(name, options) {
         .map((s) => s.trim())
         .filter((x) => x !== '');
 }
-const TRUE_VALUES = ['true', 'True', 'TRUE'];
-const FALSE_VALUES = ['false', 'False', 'FALSE'];
 function getInputAsBool(name, defaultValue = false, options) {
     const value = (0,_ci_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().input(name, options).trim();
     if (!value) {
         return defaultValue;
     }
-    if (TRUE_VALUES.includes(value)) {
-        return true;
-    }
-    if (FALSE_VALUES.includes(value)) {
-        return false;
+    const parsed = (0,_bool__WEBPACK_IMPORTED_MODULE_2__/* .parseBoolean */ .yG)(value);
+    if (parsed !== undefined) {
+        return parsed;
     }
     _ci_log__WEBPACK_IMPORTED_MODULE_1__/* .log */ .R.warning(`Input "${name}" must be one of true, True, TRUE, false, False, FALSE; got "${value}". Using "${defaultValue}".`);
     return defaultValue;
@@ -62203,6 +62367,88 @@ function parsePositiveInt(raw, name) {
         throw new Error(`Input "${name}" must be a positive integer; got "${raw}".`);
     }
     return Number(trimmed);
+}
+
+
+/***/ }),
+
+/***/ 8476:
+/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   fp: () => (/* binding */ redactSecrets),
+/* harmony export */   ki: () => (/* binding */ redactError)
+/* harmony export */ });
+/* unused harmony export MAX_ERROR_LENGTH */
+/** The longest error text, in characters, that one `Error:` line shows. */
+const MAX_ERROR_LENGTH = 1000;
+/**
+ * An HTTP URL starts here only when no scheme character comes before it, so a run of scheme
+ * characters gives one start, not one for each character. `https:\/\/` is the JSON-escaped form.
+ */
+const HTTP_URL = String.raw `(?<![a-z0-9+.-])https?:(?:\/\/|\\\/\\\/)`;
+/**
+ * `http(s)://user:pass@host` -> `http(s)://host`. The user info ends at the last `@` before the
+ * first `/`, `?`, `#`, quote or white space, so an `@` in a path or in later text stays. Other
+ * schemes (`s3://`, `file://`) never hold user info in this action, so the rule leaves them.
+ * Each match scans to the first `/` after its start, so the rule takes linear time.
+ */
+const USER_INFO = new RegExp(String.raw `(${HTTP_URL})[^\s\/\\?#"']*@`, 'gi');
+/** The authority at the end of a cut text, which can hold part of the user info with no `@`. */
+const CUT_AUTHORITY = new RegExp(String.raw `(${HTTP_URL})[^\s\/\\?#"']*$`, 'i');
+/**
+ * `http(s)://host/path?query` -> `http(s)://host/path?[query removed]`. A quote, `)` or `,` ends
+ * the query. The path part stops at the next `://`, so a line of many URLs takes linear time.
+ */
+const QUERY = new RegExp(String.raw `(${HTTP_URL}(?:(?!:\/\/|:\\\/)[^\s?#"'),])*)\?[^\s#"'),]*`, 'gi');
+/** A signature or credential parameter name of an S3, GCS or Azure presigned URL. */
+const PARAMETER_NAMES = 'sig|signature|credential|AWSAccessKeyId|X-Amz-Signature|X-Amz-Credential|X-Amz-Security-Token|X-Goog-Signature|X-Goog-Credential';
+/**
+ * A signature or credential parameter in a percent-encoded URL query: after an encoded `?` or `&`,
+ * `key%3Dvalue`. A plain query is already gone (see QUERY). Prose, `s3://` keys and file paths do
+ * not have an encoded `?` or `&` before the name, so they stay.
+ */
+const ENCODED_PARAMETER = new RegExp(String.raw `(?<=%3F|%26|%253F|%2526)(${PARAMETER_NAMES})(%3D|%253D)(?:(?!%26)[^\s&,"')\/\\])+`, 'gi');
+/** The value of an `X-Amz-*` or `X-Goog-*` secret header: `x-amz-security-token: <token>`. */
+const SECRET_HEADER = /(?<![a-z0-9-])(x-amz-security-token|x-amz-credential|x-amz-signature|x-goog-credential|x-goog-signature)(:[ \t]*)[^\s,"')]+/gi;
+/** The credential and the signature of a SigV4 `Authorization` header value. */
+const SIGV4_AUTHORIZATION = /(AWS4-HMAC-SHA256[ \t]+Credential=)[^\s,]+(,[ \t]*SignedHeaders=[^\s,]+,[ \t]*Signature=)[^\s,"')]+/gi;
+/** The text of an `Authorization:` header, to the end of the line. */
+const AUTHORIZATION_HEADER = /(?<![a-z0-9-])(authorization:)[^\r\n]*/gi;
+/**
+ * Removes secrets from a text that the action prints: the user info of each HTTP URL, the query
+ * string of each HTTP URL (a presigned or SAS URL holds its signature there), a signature or
+ * credential parameter in a percent-encoded URL, the value of an `X-Amz-*` or `X-Goog-*` secret
+ * header, the credential and signature of a SigV4 `Authorization` value, and the text of an
+ * `Authorization:` header. The rest of the text stays. Each rule takes linear time, so a long text
+ * is safe. The CI hosts call this for each warning, error, failure and debug line of the action,
+ * and the CLI for each error that it prints.
+ */
+function redactSecrets(text) {
+    return text
+        .replace(USER_INFO, '$1')
+        .replace(QUERY, '$1?[query removed]')
+        .replace(ENCODED_PARAMETER, '$1$2[removed]')
+        .replace(SECRET_HEADER, '$1$2[removed]')
+        .replace(SIGV4_AUTHORIZATION, '$1[removed]$2[removed]')
+        .replace(AUTHORIZATION_HEADER, '$1 [removed]');
+}
+/**
+ * Makes an error text safe and short for one `Error:` line of the job summary. First it cuts the
+ * text to `MAX_ERROR_LENGTH` characters. Then `redactSecrets` removes the secrets.
+ */
+function redactError(text) {
+    const cut = text.length > MAX_ERROR_LENGTH;
+    let redacted = cut ? text.slice(0, MAX_ERROR_LENGTH) : text;
+    if (cut) {
+        // The cut can end inside the user info of a URL, before its `@`.
+        redacted = redacted.replace(CUT_AUTHORITY, '$1[cut]');
+    }
+    redacted = redactSecrets(redacted);
+    if (cut) {
+        redacted += `... (${text.length - MAX_ERROR_LENGTH} more characters in the log)`;
+    }
+    return redacted;
 }
 
 
@@ -69509,7 +69755,6 @@ function readCacheConfig(state) {
         restoreKeys: (0,inputUtils/* getInputAsArray */.q3)(constants/* Inputs */.G0.RestoreKeys),
         lookupOnly: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.LookupOnly),
         failOnCacheMiss: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.FailOnCacheMiss),
-        deleteCorruptCache: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.DeleteCorruptCache),
         readOnly: bool(constants/* State */.Uw.CacheReadOnly, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ReadOnly)),
         enableCrossOsArchive: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.EnableCrossOsArchive),
         uploadChunkSize: uploadChunkSize.value,
@@ -69767,8 +70012,24 @@ const external_node_string_decoder_namespaceObject = __WEBPACK_EXTERNAL_createRe
 
 
 
-const ZSTD_COMPRESS = 'zstd -T0 --long=30';
-const ZSTD_DECOMPRESS = 'zstd -d --long=30';
+const ZSTD_WINDOW_LOG = 30;
+const ZSTD_LOW_MEMORY_WINDOW_LOG = 27;
+/**
+ * The memory below which a save uses the 128 MiB window. The value is the total memory of the
+ * machine, or the container limit when it is lower (see `windowMemory` in `s3Tier.ts`). With the
+ * 1 GiB window, zstd held about 1.1 GiB of memory while it compressed a 1 GiB tar (about
+ * 169 MiB with the 128 MiB window). A machine with less than 1.5 GiB cannot give zstd 1.1 GiB.
+ */
+const ZSTD_WINDOW_MIN_MEMORY = 1.5 * 1024 * 1024 * 1024;
+/**
+ * The window for a save on a machine or container with `memoryBytes` of memory. The restore command always
+ * uses `--long=30`, and that decodes an archive with either window. The archive format and the
+ * cache version thus stay the same.
+ */
+function zstdWindowLog(memoryBytes) {
+    return memoryBytes < ZSTD_WINDOW_MIN_MEMORY ? ZSTD_LOW_MEMORY_WINDOW_LOG : ZSTD_WINDOW_LOG;
+}
+const ZSTD_DECOMPRESS = `zstd -d --long=${ZSTD_WINDOW_LOG}`;
 function systemLookup() {
     return {
         platform: process.platform,
@@ -69825,8 +70086,10 @@ function platformFlags(plan) {
     }
     return [];
 }
-function zstdCompressProgram(level) {
-    return level === undefined ? ZSTD_COMPRESS : `zstd -${level} -T0 --long=30`;
+function zstdCompressProgram(level, windowLog = ZSTD_WINDOW_LOG) {
+    return level === undefined
+        ? `zstd -T0 --long=${windowLog}`
+        : `zstd -${level} -T0 --long=${windowLog}`;
 }
 function compressionFlags(method, program, level) {
     if (method === 'zstd') {
@@ -69862,7 +70125,7 @@ function buildCreateCommands(plan) {
     }
     args.push('-T', slashes(plan.manifestPath), ...platformFlags(plan));
     if (!separateZstd) {
-        args.push(...compressionFlags(plan.compression, zstdCompressProgram(plan.level), plan.level));
+        args.push(...compressionFlags(plan.compression, zstdCompressProgram(plan.level, plan.windowLog), plan.level));
         return [{ tool: plan.tar.path, args }];
     }
     return [
@@ -69872,7 +70135,7 @@ function buildCreateCommands(plan) {
             args: [
                 ...(plan.level === undefined ? [] : [`-${plan.level}`]),
                 '-T0',
-                '--long=30',
+                `--long=${plan.windowLog ?? ZSTD_WINDOW_LOG}`,
                 '--force',
                 '-o',
                 slashes(plan.archivePath),
@@ -69887,7 +70150,14 @@ function buildExtractCommands(plan) {
         return [
             {
                 tool: 'zstd',
-                args: ['-d', '--long=30', '--force', '-o', slashes(tarFile), slashes(plan.archivePath)],
+                args: [
+                    '-d',
+                    `--long=${ZSTD_WINDOW_LOG}`,
+                    '--force',
+                    '-o',
+                    slashes(tarFile),
+                    slashes(plan.archivePath),
+                ],
             },
             {
                 tool: plan.tar.path,
@@ -70195,7 +70465,7 @@ async function writeArchiveFromStdout(command, archivePath) {
     }
 }
 /** Creates the archive and returns the sha256 of its bytes. */
-async function createArchive(archivePath, entries, compression, workspace, level) {
+async function createArchive(archivePath, entries, compression, workspace, level, windowLog) {
     const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
     try {
         const manifestPath = external_node_path_.join(tempDir, 'manifest.txt');
@@ -70211,6 +70481,7 @@ async function createArchive(archivePath, entries, compression, workspace, level
             tempDir,
             manifestPath,
             level,
+            windowLog,
         };
         // Only GNU tar writes the same bytes to stdout as to a file. BSD tar (libarchive) pads the
         // last record with NULs when it writes to a pipe, which changes the archive bytes. BSD tar
@@ -70256,6 +70527,8 @@ function getArchiveSize(archivePath) {
 // EXTERNAL MODULE: ./node_modules/@aws-sdk/client-s3/dist-cjs/index.js
 var dist_cjs = __nccwpck_require__(3711);
 ;// CONCATENATED MODULE: ./src/storage/providers.ts
+/** The AWS Emulator answers HTTP 413 to a PutObject or UploadPart body above 16 MiB (1.0.322). */
+const AWS_EMULATOR_MAX_PART_SIZE = 16 * 1024 * 1024;
 const KNOWN_PROVIDERS = [
     'aws',
     's3',
@@ -70271,6 +70544,7 @@ const KNOWN_PROVIDERS = [
     'seaweed',
     'minio',
     'rustfs',
+    'aws-emulator',
 ];
 function isKnownProvider(name) {
     return KNOWN_PROVIDERS.includes(name.toLowerCase().trim());
@@ -70302,6 +70576,8 @@ function detectProvider(endpointInput, explicitProvider) {
                 return 'minio';
             case 'rustfs':
                 return 'rustfs';
+            case 'aws-emulator':
+                return 'aws-emulator';
             default:
                 return 'generic-s3';
         }
@@ -70330,6 +70606,10 @@ function detectProvider(endpointInput, explicitProvider) {
     }
     if (ep.includes(':8333')) {
         return 'seaweedfs';
+    }
+    // The AWS Emulator serves every AWS API, S3 included, on https://127.0.0.1:9297 by default.
+    if (ep.includes(':9297')) {
+        return 'aws-emulator';
     }
     // RustFS serves S3 on the same default port as MinIO, so the port alone cannot tell them
     // apart; both take the same defaults here. Set `provider: rustfs` to name it in the log.
@@ -70397,6 +70677,13 @@ function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput
             if (forcePathStyle === undefined)
                 forcePathStyle = true;
             break;
+        case 'aws-emulator':
+            // The emulator accepts any region but keeps no separate state per region, and it rejects a
+            // bucket name in the host name, so path-style addressing is required.
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
         case 'minio':
         case 'rustfs':
         case 'generic-s3':
@@ -70411,17 +70698,8 @@ function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput
         endpoint,
         region,
         forcePathStyle: Boolean(forcePathStyle),
+        ...(provider === 'aws-emulator' ? { maxPartSize: AWS_EMULATOR_MAX_PART_SIZE } : {}),
     };
-}
-/**
- * True when the provider evaluates `If-Match` on DeleteObject: a delete of an object with another
- * ETag fails with 412. AWS S3 documents this for general purpose buckets. RustFS 1.0.0 was
- * measured on a live server (2026-11-20): a wrong ETag gave 412, the right ETag deleted. The other
- * providers are not documented or measured, and a server that ignores the header would delete
- * without the condition. For those, the caller compares the ETag with a HeadObject first.
- */
-function supportsConditionalDelete(provider) {
-    return provider === 'aws' || provider === 'rustfs';
 }
 
 ;// CONCATENATED MODULE: ./src/storage/errors.ts
@@ -70992,14 +71270,6 @@ async function checkObjectExists(client, bucket, key) {
         throw err;
     }
 }
-/**
- * Deletes one object. With `ifMatch`, the server deletes it only while it has that ETag, and
- * answers 412 otherwise. Send `ifMatch` only to a provider that evaluates it on a delete (see
- * `supportsConditionalDelete`).
- */
-async function deleteObject(client, bucket, key, ifMatch) {
-    await client.send(new dist_cjs.DeleteObjectCommand({ Bucket: bucket, Key: key, IfMatch: ifMatch }));
-}
 /** Lists every object under `prefix`, following continuation tokens, in the order S3 lists them. */
 async function listObjects(client, bucket, prefix, pageSize = 1000) {
     const objects = [];
@@ -71064,6 +71334,26 @@ function resolvePartSize(transfer) {
 }
 function resolveQueueSize(transfer) {
     return Math.max(1, transfer?.concurrency ?? constants/* Defaults */.Hw.DefaultUploadConcurrency);
+}
+/** The Node default read size for a file stream. A smaller read is not useful. */
+const MIN_UPLOAD_READ_SIZE = 64 * 1024;
+/** A read larger than this gave almost no more speed in the local benchmark, but more memory. */
+const MAX_UPLOAD_READ_SIZE = 8 * 1024 * 1024;
+/** One part takes this many reads. */
+const READS_PER_PART = 16;
+/**
+ * The read size for the archive file in a file-mode upload: 1/16 of the part size, from 64 KiB
+ * to 8 MiB. The Node default of 64 KiB needs 16384 reads for 1 GiB. On a busy host, each read
+ * waits for the libuv thread pool and for the event loop, and the reads then limit the upload.
+ *
+ * The read size is not the part size, because of how lib-storage cuts parts from a stream. It
+ * cuts a part only when it holds more than one part of data. It then copies the reads into one
+ * buffer, and the part is a view of that buffer. Each part in flight thus holds `partSize` plus
+ * one read. A read of `partSize` would make each part hold two parts of memory. With 1/16, the
+ * memory that `transferTuning.ts` budgets as `(concurrency + 1) * partSize` grows by 1/16.
+ */
+function uploadReadSize(partSize) {
+    return Math.min(MAX_UPLOAD_READ_SIZE, Math.max(MIN_UPLOAD_READ_SIZE, Math.floor(partSize / READS_PER_PART)));
 }
 /**
  * Awaits `upload.done()`. When it rejects after a multipart upload was created, sends
@@ -71142,8 +71432,8 @@ async function getObjectStream(client, bucket, key) {
 }
 async function uploadFile(client, bucket, key, sourcePath, transfer, options) {
     const stats = external_fs_.statSync(sourcePath);
-    const fileStream = external_fs_.createReadStream(sourcePath);
     const partSize = resolvePartSize(transfer);
+    const fileStream = external_fs_.createReadStream(sourcePath, { highWaterMark: uploadReadSize(partSize) });
     const parallelUpload = new lib_storage_dist_cjs/* Upload */._({
         client,
         params: {
@@ -71801,18 +72091,35 @@ const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
 /** S3 accepts at most this many parts in one multipart upload. */
 const MAX_UPLOAD_PARTS = 10_000;
-/** The input limits for `upload-chunk-size` and `download-chunk-size`. */
-const MAX_PART_SIZE = 128 * MiB;
+/** S3 accepts at most this many bytes in one upload part. */
+const MAX_S3_PART_SIZE = 5 * GiB;
 /** At most this many bytes in flight, whatever the free memory. */
 const MAX_BUFFERED_BYTES = 1 * GiB;
 /**
  * Downloads: 16 MiB parts, 16 at a time. Every provider reached its top group with 128 MiB or
- * more in flight; the 8 x 8 MiB default was the slowest or close to it at every size.
+ * more in flight; the 8 x 8 MiB default was the slowest or close to it at every size. The
+ * concurrency is at most the part count, from `partSize` when the workflow set it.
  */
-function downloadRule(sizeBytes) {
-    const partSize = 16 * MiB;
+function downloadRule(sizeBytes, partSize = 16 * MiB) {
     const parts = Math.max(1, Math.ceil(sizeBytes / partSize));
     return { concurrency: Math.min(16, parts), partSize };
+}
+/**
+ * The smallest part size, in whole MiB, that uploads `sizeBytes` in at most 10,000 parts. The
+ * result can be above the 5 GiB part limit of S3; the caller checks that.
+ */
+function minUploadPartSize(sizeBytes) {
+    return Math.ceil(sizeBytes / MAX_UPLOAD_PARTS / MiB) * MiB;
+}
+/** The upload rule before the 10,000-part raise. */
+function baseUploadRule(sizeBytes, provider) {
+    return provider === 'r2' && sizeBytes >= GiB
+        ? { concurrency: 32, partSize: 16 * MiB }
+        : { concurrency: 16, partSize: sizeBytes <= 256 * MiB ? 16 * MiB : 32 * MiB };
+}
+/** The part size of the `auto` upload rule before the 10,000-part raise. */
+function baseUploadPartSize(sizeBytes, provider) {
+    return baseUploadRule(sizeBytes, provider).partSize;
 }
 /**
  * Uploads: 16 at a time, with 16 MiB parts up to 256 MiB and 32 MiB parts above, so a small
@@ -71821,12 +72128,10 @@ function downloadRule(sizeBytes) {
  * need more than 10,000 parts.
  */
 function uploadRule(sizeBytes, provider) {
-    let settings = provider === 'r2' && sizeBytes >= GiB
-        ? { concurrency: 32, partSize: 16 * MiB }
-        : { concurrency: 16, partSize: sizeBytes <= 256 * MiB ? 16 * MiB : 32 * MiB };
-    const minPartSize = Math.ceil(sizeBytes / MAX_UPLOAD_PARTS / MiB) * MiB;
+    let settings = baseUploadRule(sizeBytes, provider);
+    const minPartSize = minUploadPartSize(sizeBytes);
     if (minPartSize > settings.partSize) {
-        settings = { ...settings, partSize: Math.min(minPartSize, MAX_PART_SIZE) };
+        settings = { ...settings, partSize: minPartSize };
     }
     return settings;
 }
@@ -71836,30 +72141,64 @@ function uploadRule(sizeBytes, provider) {
  * holds one part more than the concurrency, so a tuned concurrency goes down until
  * `(concurrency + 1) * partSize` fits the budget, to 1 at the lowest. The part size does not
  * shrink, so a very small budget still gets one part in flight. A concurrency that the workflow
- * set is not reduced.
+ * set is not reduced. In a file-mode upload, each part buffer also holds up to one file read
+ * more (`uploadReadSize` in `operations.ts`, at most 1/16 of a part). The budget does not count
+ * this read; the quarter of the free memory leaves room for it.
  */
 function tuneTransfer(input) {
     const rule = input.direction === 'download'
-        ? downloadRule(input.sizeBytes)
+        ? downloadRule(input.sizeBytes, input.fixed?.partSize)
         : uploadRule(input.sizeBytes, input.provider);
-    const partSize = input.fixed?.partSize ?? rule.partSize;
+    const partSize = input.direction === 'upload'
+        ? Math.max(input.fixed?.partSize ?? rule.partSize, minUploadPartSize(input.sizeBytes))
+        : (input.fixed?.partSize ?? rule.partSize);
     if (input.fixed?.concurrency !== undefined) {
-        return { concurrency: input.fixed.concurrency, partSize };
+        // A set concurrency stays, except when the 10,000-part limit raised the part size: then the
+        // memory budget lowers it, so that the memory does not grow with the archive.
+        const base = input.fixed.partSize ?? baseUploadPartSize(input.sizeBytes, input.provider);
+        const raised = input.direction === 'upload' && minUploadPartSize(input.sizeBytes) > base;
+        return {
+            concurrency: raised
+                ? Math.min(input.fixed.concurrency, budgetConcurrency(partSize, input.freeMemoryBytes))
+                : input.fixed.concurrency,
+            partSize,
+        };
     }
-    const budget = Math.min(MAX_BUFFERED_BYTES, Math.floor(input.freeMemoryBytes / 4));
-    const fits = Math.max(1, Math.floor(budget / partSize) - 1);
+    const fits = budgetConcurrency(partSize, input.freeMemoryBytes);
     return { concurrency: Math.min(rule.concurrency, fits), partSize };
+}
+/** The memory budget for the parts in flight: a quarter of the free memory, at most 1 GiB. */
+function memoryBudget(freeMemoryBytes) {
+    return Math.min(MAX_BUFFERED_BYTES, Math.floor(freeMemoryBytes / 4));
+}
+/**
+ * The highest concurrency for parts of `partSize` within the memory budget. The code that reads
+ * the parts holds one part more than the concurrency. The result is at least 1.
+ */
+function budgetConcurrency(partSize, freeMemoryBytes) {
+    return Math.max(1, Math.floor(memoryBudget(freeMemoryBytes) / partSize) - 1);
 }
 /**
  * `Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB`. A value that the
- * workflow set is marked `(set)`.
+ * workflow set is marked `(set)`. A set part size that the 10,000-part limit raised is marked
+ * `(raised from the set 5 MiB)`.
  */
 function formatTuning(direction, settings, sizeBytes, fixed = {}) {
     const size = sizeBytes >= GiB
         ? `${(sizeBytes / GiB).toFixed(1)} GiB`
         : `${(sizeBytes / MiB).toFixed(0)} MiB`;
-    const concurrency = `${settings.concurrency}${fixed.concurrency === undefined ? '' : ' (set)'}`;
-    const partSize = `${settings.partSize / MiB} MiB${fixed.partSize === undefined ? '' : ' (set)'}`;
+    const concurrencyMark = fixed.concurrency === undefined
+        ? ''
+        : settings.concurrency === fixed.concurrency
+            ? ' (set)'
+            : ` (lowered from the set ${fixed.concurrency})`;
+    const concurrency = `${settings.concurrency}${concurrencyMark}`;
+    const mark = fixed.partSize === undefined
+        ? ''
+        : settings.partSize === fixed.partSize
+            ? ' (set)'
+            : ` (raised from the set ${fixed.partSize / MiB} MiB)`;
+    const partSize = `${settings.partSize / MiB} MiB${mark}`;
     return `Transfer tuning: auto selected ${concurrency} x ${partSize} for the ${direction} of ${size}`;
 }
 
@@ -72297,6 +72636,12 @@ async function resolveCompression(persisted) {
     }
     return getCompressionConfig();
 }
+/** The env var that sets the ref of the run, on each host. The log names it when it is empty. */
+const REF_VARIABLES = {
+    github: 'GITHUB_REF',
+    generic: 'CLOUD_CACHE_REF',
+    bitbucket: 'BITBUCKET_BRANCH (or BITBUCKET_TAG or BITBUCKET_PR_ID)',
+};
 async function buildS3Tier(config, env, options = {}) {
     // process.env is the live environment, so it means "the CI host of this run". Any other env
     // object is a test or caller fixture, read as GitHub variables.
@@ -72310,7 +72655,7 @@ async function buildS3Tier(config, env, options = {}) {
     const refs = ctx.refs;
     const scopedToRef = config.scopedToRef && refs.current !== undefined;
     if (config.scopedToRef && !scopedToRef) {
-        log/* log */.R.debug('GITHUB_REF is not set, so caches are not scoped to a ref.');
+        log/* log */.R.debug(`${REF_VARIABLES[ctx.platform]} is not set, so caches are not scoped to a ref.`);
     }
     const template = compileKeyTemplate({
         pattern: config.s3KeyPattern,
@@ -72343,13 +72688,29 @@ async function buildS3Tier(config, env, options = {}) {
         download: { concurrency: config.downloadConcurrency, partSize: config.downloadChunkSize },
         upload: {
             concurrency: config.uploadConcurrency,
-            partSize: config.uploadChunkSize ?? constants/* Defaults */.Hw.DefaultUploadChunkSize,
+            partSize: capUploadPartSize(config.uploadChunkSize ?? constants/* Defaults */.Hw.DefaultUploadChunkSize, storage.providerConfig, config.explicitTransfer.uploadChunkSize && options.uploads === true),
         },
         metadata: config.metadata,
         tags: config.tags,
         compressionLevel,
         tuning: config.transferTuning === 'auto' ? config.explicitTransfer : undefined,
+        uploadChunkSizeSet: config.explicitTransfer.uploadChunkSize,
     };
+}
+/**
+ * Caps an upload part at the largest request body the provider accepts. With one part per
+ * request, the cap also limits a single-request upload. A part size the workflow set gets a
+ * warning when the cap changes it.
+ */
+function capUploadPartSize(partSize, provider, explicit = false) {
+    const max = provider.maxPartSize;
+    if (max === undefined || partSize <= max) {
+        return partSize;
+    }
+    if (explicit) {
+        log/* log */.R.warning(`Input "upload-chunk-size" is ${(0,inputUtils/* formatSize */.Xq)(partSize)}, above the ${(0,inputUtils/* formatSize */.Xq)(max)} that provider "${provider.provider}" accepts in one request; using ${(0,inputUtils/* formatSize */.Xq)(max)}.`);
+    }
+    return max;
 }
 /**
  * The memory this process can use. `os.freemem()` is MemAvailable on Linux, so it counts the page
@@ -72362,10 +72723,92 @@ function usableMemory(free = external_node_os_.freemem(), limit = process.constr
     return limit > 0 ? Math.min(free, Math.max(0, limit - rss)) : free;
 }
 /**
+ * The memory that decides the zstd window: the total memory of the machine, or the container
+ * limit when one is set and it is lower. It is not the free memory: on macOS, `os.freemem()`
+ * does not count inactive and cached pages, so it is often a few hundred MB on a runner with
+ * several GiB to use. The total memory is stable on every platform. `process.constrainedMemory()`
+ * is 0 (or a very large value) without a limit.
+ */
+function windowMemory(total = external_node_os_.totalmem(), limit = process.constrainedMemory()) {
+    return limit > 0 ? Math.min(total, limit) : total;
+}
+/**
+ * The zstd window for one save: 1 GiB, or 128 MiB when the machine or the container has too
+ * little memory for the 1 GiB window. Logs one line when it falls back. Undefined for gzip.
+ * `saveToS3` calls this one time per save, so a fallback from a streaming save to a file-mode
+ * save uses the same window and does not log the line again.
+ */
+function saveWindowLog(tier) {
+    if (tier.compression.method !== 'zstd') {
+        return undefined;
+    }
+    const memory = (tier.windowMemory ?? windowMemory)();
+    const windowLog = zstdWindowLog(memory);
+    if (windowLog !== ZSTD_WINDOW_LOG) {
+        log/* log */.R.info(`Memory is ${(0,inputUtils/* formatSize */.Xq)(memory)}, less than the ${(0,inputUtils/* formatSize */.Xq)(ZSTD_WINDOW_MIN_MEMORY)} that zstd --long=${ZSTD_WINDOW_LOG} needs. This save uses zstd --long=${windowLog}. The archive can be larger, and it restores in the same way.`);
+    }
+    return windowLog;
+}
+/**
+ * The transfer settings for one object of `sizeBytes`. For an upload, the part size goes up when
+ * the upload would need more than the S3 limit of 10,000 parts.
+ */
+function settingsFor(tier, direction, sizeBytes) {
+    const settings = tunedSettingsFor(tier, direction, sizeBytes);
+    return direction === 'upload' ? fitUploadPartLimit(tier, settings, sizeBytes) : settings;
+}
+/**
+ * Raises the upload part size so that an archive of `sizeBytes` needs at most 10,000 parts, with
+ * one warning. Without this, the SDK uploads 10,000 parts before it fails. A raise also lowers the
+ * concurrency to the memory budget of `auto` tuning, so that the memory does not grow with the
+ * archive. The provider limit `maxPartSize` wins over the raise: when no allowed part size is
+ * large enough, this throws, and the save fails before the upload starts.
+ */
+function fitUploadPartLimit(tier, settings, sizeBytes) {
+    const { provider, maxPartSize } = tier.storage.providerConfig;
+    const largest = Math.min(maxPartSize ?? MAX_S3_PART_SIZE, MAX_S3_PART_SIZE);
+    let needed = minUploadPartSize(sizeBytes);
+    if (needed > settings.partSize && needed > largest) {
+        // The whole-MiB value is above the limit; the limit itself can still be large enough.
+        const exact = Math.ceil(sizeBytes / MAX_UPLOAD_PARTS);
+        if (exact > largest) {
+            const limit = maxPartSize !== undefined && maxPartSize < MAX_S3_PART_SIZE
+                ? `provider "${provider}" accepts at most ${(0,inputUtils/* formatSize */.Xq)(largest)} in one part`
+                : `S3 accepts at most ${(0,inputUtils/* formatSize */.Xq)(largest)} in one part`;
+            // The save step logs this error as a warning.
+            throw new Error(`The ${(0,inputUtils/* formatSize */.Xq)(sizeBytes)} archive needs upload parts of at least ${(0,inputUtils/* formatSize */.Xq)(exact)} to stay within the S3 limit of ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, but ${limit}. The save stops before the upload.`);
+        }
+        needed = largest;
+    }
+    const partSize = Math.max(settings.partSize, needed);
+    // `auto` tuning raises the part size already. A raise warns when the workflow controls a value
+    // that changes: the set part size, the fixed default, or a set concurrency.
+    const concurrencySet = tier.tuning === undefined || tier.tuning.uploadConcurrency;
+    const from = tier.uploadChunkSizeSet
+        ? tier.upload.partSize
+        : tier.tuning?.uploadConcurrency
+            ? baseUploadPartSize(sizeBytes, provider)
+            : settings.partSize;
+    if (partSize <= from) {
+        return partSize === settings.partSize ? settings : { ...settings, partSize };
+    }
+    const free = (tier.memory ?? usableMemory)();
+    const concurrency = Math.min(settings.concurrency, budgetConcurrency(partSize, free));
+    const startConcurrency = concurrencySet ? tier.upload.concurrency : settings.concurrency;
+    const source = tier.uploadChunkSizeSet
+        ? `Input "upload-chunk-size" is ${(0,inputUtils/* formatSize */.Xq)(from)}`
+        : `The upload part size is ${(0,inputUtils/* formatSize */.Xq)(from)}`;
+    const lowered = concurrency < startConcurrency
+        ? `, ${concurrency} at a time instead of ${startConcurrency} to stay within the ${(0,inputUtils/* formatSize */.Xq)(memoryBudget(free))} memory budget`
+        : '';
+    log/* log */.R.warning(`${source}, so the ${(0,inputUtils/* formatSize */.Xq)(sizeBytes)} archive needs more than ${MAX_UPLOAD_PARTS.toLocaleString('en-US')} parts, the S3 limit; using ${(0,inputUtils/* formatSize */.Xq)(partSize)}${lowered}.`);
+    return { concurrency, partSize };
+}
+/**
  * The transfer settings for one object of `sizeBytes`: the tier's settings with `auto` tuning
  * applied to each field the workflow did not set. Logs the result when tuning set a field.
  */
-function settingsFor(tier, direction, sizeBytes) {
+function tunedSettingsFor(tier, direction, sizeBytes) {
     const current = direction === 'upload' ? tier.upload : tier.download;
     if (tier.tuning === undefined) {
         return current;
@@ -72387,6 +72830,9 @@ function settingsFor(tier, direction, sizeBytes) {
         freeMemoryBytes: (tier.memory ?? usableMemory)(),
         fixed,
     });
+    if (direction === 'upload') {
+        settings.partSize = capUploadPartSize(settings.partSize, tier.storage.providerConfig);
+    }
     log/* log */.R.info(formatTuning(direction, settings, sizeBytes, fixed));
     return settings;
 }
@@ -72492,17 +72938,6 @@ async function resolveExpectedSha256(tier, objectKey, metadata, tagCount) {
         return undefined;
     }
 }
-/**
- * The error outcome of an archive that failed the sha256 check. It names the object and its ETag
- * only when `replaceable` is true and the lookup gave an ETag, so that a later save can replace
- * exactly that object.
- */
-function integrityFailure(message, found, replaceable) {
-    const error = new Error(message);
-    return replaceable && found.etag !== undefined
-        ? { kind: 'error', error, rejected: { objectKey: found.objectKey, etag: found.etag } }
-        : { kind: 'error', error };
-}
 async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
     let match;
     const lookupStart = Date.now();
@@ -72531,9 +72966,6 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
         hit.downloadParts = parts;
     };
     const where = found.ref ? ` on ${found.ref}` : '';
-    // Only the object of the exact primary key may be replaced by this job's save. A restore-key
-    // match belongs to another key, and this job never writes that key.
-    const replaceable = found.exact && found.matchedKey === primaryKey;
     log/* log */.R.info(`S3 cache ${found.exact ? 'hit' : 'partial hit'} for key "${found.matchedKey}"${where} (${(0,inputUtils/* formatSize */.Xq)(found.size)})`);
     if (tier.streaming) {
         try {
@@ -72543,7 +72975,7 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
                 platform: process.platform,
                 compression: tier.compression.method,
             })) {
-                return await restoreFromS3Streaming(tier, found, tar, hit, replaceable);
+                return await restoreFromS3Streaming(tier, found, tar, hit);
             }
             log/* log */.R.info(STREAMING_FALLBACK_MESSAGE);
         }
@@ -72565,7 +72997,10 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
             // The download hashes the bytes as they arrive; read the file again only when it did not.
             const actualSha256 = sha256 ?? (await sha256File(archivePath));
             if (actualSha256 !== expectedSha256) {
-                return integrityFailure(`Integrity check failed for s3://${bucket}/${found.objectKey}: expected sha256 ${expectedSha256}, got ${actualSha256}`, found, replaceable);
+                return {
+                    kind: 'error',
+                    error: new Error(`Integrity check failed for s3://${bucket}/${found.objectKey}: expected sha256 ${expectedSha256}, got ${actualSha256}`),
+                };
             }
         }
         else {
@@ -72590,112 +73025,33 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
         }
     }
 }
-/** True for a 404 or a `NoSuchKey`/`NotFound` error: the object is not there. */
-function isNotFound(err) {
-    if (typeof err !== 'object' || err === null) {
-        return false;
-    }
-    const error = err;
-    return (error.$metadata?.httpStatusCode === 404 ||
-        error.name === 'NoSuchKey' ||
-        error.name === 'NotFound');
-}
-/**
- * Deletes the object that failed the integrity check in this restore, for `delete-corrupt-cache`.
- * Rules:
- * - Only the object of the primary key under the save ref of this job. A match on a fallback ref
- *   (the default branch, for example) is never deleted.
- * - A HeadObject right before the delete must show the rejected ETag. A HEAD with no ETag, another
- *   ETag or no object stops the delete.
- * - On a provider that evaluates `If-Match` on a delete (see `supportsConditionalDelete`), the
- *   delete also sends `If-Match`, so a write after the HEAD gives 412. On the other providers, a
- *   write between the HEAD and the delete can be deleted; the next save then writes the key again.
- * - Every failure only logs: the restore is already a miss.
- */
-async function deleteRejectedObject(tier, rejected, primaryKey) {
-    const { client, bucket, providerConfig } = tier.storage;
-    const where = `s3://${bucket}/${rejected.objectKey}`;
-    if (rejected.objectKey !== tier.template.objectKey(tier.saveRef, primaryKey)) {
-        log/* log */.R.info(`delete-corrupt-cache keeps ${where}: it is not the object of the primary key under the ref of this job, for example a match on a fallback ref.`);
-        return 'other-ref';
-    }
-    const conditional = supportsConditionalDelete(providerConfig.provider);
-    const gone = () => {
-        log/* log */.R.info(`${where} is already gone, so delete-corrupt-cache has nothing to delete.`);
-        return 'gone';
-    };
-    const changed = () => {
-        log/* log */.R.info(`${where} changed after the integrity check failed, so delete-corrupt-cache keeps it.`);
-        return 'changed';
-    };
-    try {
-        const current = await checkObjectExists(client, bucket, rejected.objectKey);
-        if (current === null) {
-            return gone();
-        }
-        if (current.etag === undefined || current.etag !== rejected.etag) {
-            return changed();
-        }
-        await deleteObject(client, bucket, rejected.objectKey, conditional ? rejected.etag : undefined);
-        log/* log */.R.info(`Deleted ${where}, because it failed the integrity check (delete-corrupt-cache).`);
-        return 'deleted';
-    }
-    catch (err) {
-        if (isNotFound(err)) {
-            return gone();
-        }
-        if (conditional && isPreconditionFailed(err)) {
-            // RustFS also answers 412 when the object is gone; both mean "keep, nothing to do".
-            return changed();
-        }
-        const reason = isAccessDeniedError(err)
-            ? 'Grant s3:DeleteObject on the cache keys, or set delete-corrupt-cache: false.'
-            : 'The object stays.';
-        log/* log */.R.warning(`Could not delete ${where}, which failed the integrity check: ${(0,outcomes/* toError */.i)(err).message}. ${reason}`);
-        return 'failed';
-    }
-}
-async function saveToS3(tier, primaryKey, patterns, options = {}) {
+async function saveToS3(tier, primaryKey, patterns) {
     const { client, bucket } = tier.storage;
     const objectKey = tier.template.objectKey(tier.saveRef, primaryKey);
     try {
         const existing = await checkObjectExists(client, bucket, objectKey);
-        // Only the object that failed the check is replaced. When another job replaced it in the
-        // meantime, the ETag differs and the save keeps that object. The HEAD and the upload are two
-        // requests, so a write between them can still be replaced by this good archive.
-        const replace = existing !== null &&
-            options.rejected !== undefined &&
-            options.rejected.objectKey === objectKey &&
-            existing.etag !== undefined &&
-            existing.etag === options.rejected.etag;
-        if (existing && !replace) {
+        if (existing) {
             log/* log */.R.info(`Cache already exists at s3://${bucket}/${objectKey}; not uploading it again.`);
             return { kind: 'exists', s3: { objectKey, size: existing.size, etag: existing.etag } };
-        }
-        if (replace) {
-            log/* log */.R.info(`Replacing s3://${bucket}/${objectKey}, because it failed the integrity check in the restore of this job.`);
         }
         const { entries } = await resolveCachePaths(patterns, tier.workspace);
         if (entries.length === 0) {
             log/* log */.R.warning('Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.');
             return { kind: 'skipped', reason: 'no paths matched' };
         }
+        const windowLog = saveWindowLog(tier);
         if (tier.streaming) {
             const tar = await findTar();
             if (!usesSeparateZstd({ tar, platform: process.platform, compression: tier.compression.method })) {
-                return markReplaced(await saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, replace), replace);
+                return await saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, windowLog);
             }
             log/* log */.R.info(STREAMING_FALLBACK_MESSAGE);
         }
-        return markReplaced(await saveToS3FileMode(tier, objectKey, entries, primaryKey, { replace }), replace);
+        return await saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog);
     }
     catch (err) {
         return { kind: 'error', error: (0,outcomes/* toError */.i)(err) };
     }
-}
-/** Marks a saved outcome as a replacement of an object that failed the integrity check. */
-function markReplaced(outcome, replace) {
-    return replace && outcome.kind === 'saved' ? { ...outcome, replaced: true } : outcome;
 }
 /**
  * File-based save: archives to a temporary file, uploads it, and handles the Task 4 conditional
@@ -72706,16 +73062,15 @@ function markReplaced(outcome, replace) {
  * rather than duplicated, so both paths agree on precondition handling. `retryConflict: false`
  * is passed by that 409 fallback, which already is the one retry, and `omitTags: true` by the
  * fallback a streamed tagged upload takes, which must not send tags again without latching the
- * tier-wide flag first. `replace: true` sends no condition, so the upload replaces the object
- * that failed the integrity check (see `SaveToS3Options`).
+ * tier-wide flag first.
  */
-async function saveToS3FileMode(tier, objectKey, entries, primaryKey, { retryConflict = true, omitTags = false, replace = false } = {}) {
+async function saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog, retryConflict = true, omitTags = false) {
     const { client, bucket } = tier.storage;
     const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     try {
         const archivePath = external_node_path_.join(tempDir, tier.compression.archiveFilename);
         const archiveStart = Date.now();
-        const { sha256: checksum } = await createArchive(archivePath, entries, tier.compression, tier.workspace, tier.compressionLevel);
+        const { sha256: checksum } = await createArchive(archivePath, entries, tier.compression, tier.workspace, tier.compressionLevel, windowLog);
         const archiveMs = Date.now() - archiveStart;
         const archiveSize = getArchiveSize(archivePath);
         log/* log */.R.info(`Uploading ${(0,inputUtils/* formatSize */.Xq)(archiveSize)} to s3://${bucket}/${objectKey}...`);
@@ -72732,7 +73087,7 @@ async function saveToS3FileMode(tier, objectKey, entries, primaryKey, { retryCon
         });
         const transferStart = Date.now();
         const transferMs = () => Date.now() - transferStart;
-        const sendCondition = !tier.storage.conditionalWriteUnsupported && !replace;
+        const sendCondition = !tier.storage.conditionalWriteUnsupported;
         const attemptConditionalUpload = async (tagging) => {
             try {
                 return await attemptUpload('*', tagging);
@@ -73031,7 +73386,7 @@ function withStderrTail(err, tail) {
  * first, so lib-storage can never send the final PutObject/CompleteMultipartUpload for a
  * truncated archive. `If-None-Match` would otherwise keep such a bad object forever.
  */
-async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, replace = false) {
+async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, windowLog) {
     const { client, bucket } = tier.storage;
     const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     let child;
@@ -73051,6 +73406,7 @@ async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, repl
             tempDir,
             manifestPath,
             level: tier.compressionLevel,
+            windowLog,
         });
         child = spawnArchiveCommand(command, ['ignore', 'pipe', 'pipe']);
         const stderrTail = captureStderrTail(child.stderr);
@@ -73094,8 +73450,7 @@ async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, repl
         // otherwise leave its eventual rejection unhandled, which is fatal on Node 24). The `finalized`
         // binding itself is untouched, so the real await below still observes its outcome.
         finalized.catch(() => undefined);
-        // A replace sends no condition. The checksum then goes on by the guarded copy.
-        const sendCondition = !tier.storage.conditionalWriteUnsupported && !replace;
+        const sendCondition = !tier.storage.conditionalWriteUnsupported;
         const transferStart = Date.now();
         log/* log */.R.info(`Streaming upload to s3://${bucket}/${objectKey}...`);
         const tagging = tier.storage.objectTaggingUnsupported ? undefined : encodeTagging(tier.tags);
@@ -73142,10 +73497,7 @@ async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, repl
             // `If-None-Match` does. A streamed body cannot be replayed, so the retry without tags is a
             // file-mode save, which omits them once the flag below is set.
             if (tagging !== undefined && isTaggingUnsupported(err)) {
-                const outcome = await saveToS3FileMode(tier, objectKey, entries, primaryKey, {
-                    omitTags: true,
-                    replace,
-                });
+                const outcome = await saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog, true, true);
                 // Only a save that actually succeeded without tags proves the tags were the problem; the
                 // same 501 also means an unsupported `If-None-Match`, which that save handles itself.
                 if (outcome.kind === 'saved') {
@@ -73164,15 +73516,13 @@ async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, repl
             if (sendCondition && isConditionUnsupported(err)) {
                 log/* log */.R.debug(`s3://${bucket} rejected the If-None-Match condition; retrying the upload of ${objectKey} without it.`);
                 tier.storage.conditionalWriteUnsupported = true;
-                return await saveToS3FileMode(tier, objectKey, entries, primaryKey);
+                return await saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog);
             }
             if (sendCondition && isConditionalConflict(err)) {
                 // A streamed body cannot be replayed, so the one retry is a file-mode save, which keeps
                 // the condition.
                 log/* log */.R.info(`A concurrent write to s3://${bucket}/${objectKey} conflicted with this upload; retrying it once from a temporary archive file.`);
-                return await saveToS3FileMode(tier, objectKey, entries, primaryKey, {
-                    retryConflict: false,
-                });
+                return await saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog, false);
             }
             throw withStderrTail(err, stderrTail.lines());
         }
@@ -73261,7 +73611,7 @@ async function openArchiveStream(tier, found) {
  * Streaming restore (Task 8): pipes the GetObject body through the sha256 tap into a spawned
  * tar extract reading from stdin, so nothing touches disk except the extracted files themselves.
  */
-async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
+async function restoreFromS3Streaming(tier, found, tar, hit) {
     const { bucket } = tier.storage;
     let body;
     let child;
@@ -73314,7 +73664,10 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
         if (expectedSha256) {
             const actualSha256 = tap.digest();
             if (actualSha256 !== expectedSha256) {
-                return integrityFailure(`Integrity check failed for s3://${bucket}/${found.objectKey}: expected sha256 ${expectedSha256}, got ${actualSha256}; files may already have been extracted`, found, replaceable);
+                return {
+                    kind: 'error',
+                    error: new Error(`Integrity check failed for s3://${bucket}/${found.objectKey}: expected sha256 ${expectedSha256}, got ${actualSha256}; files may already have been extracted`),
+                };
             }
         }
         else {
@@ -73346,11 +73699,49 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
     }
 }
 
+// EXTERNAL MODULE: ./src/utils/redact.ts
+var redact = __nccwpck_require__(8476);
 ;// CONCATENATED MODULE: ./src/core/summary.ts
 
 
 
 
+
+/** The restore Result. A tier error with no hit is an error, not a miss. */
+function restoreResult(data) {
+    if (data.skipped !== undefined) {
+        return 'skipped';
+    }
+    if (data.failed) {
+        return 'error (no cache)';
+    }
+    if (data.matchedKey !== undefined) {
+        if (data.lookupOnly) {
+            return 'found (lookup only)';
+        }
+        return data.cacheHit ? 'exact hit' : 'partial hit (restore key)';
+    }
+    return (data.errors?.length ?? 0) > 0 ? 'error (no cache)' : 'miss';
+}
+/** The save Result. A tier error with no saved tier is an error. */
+function saveResult(data) {
+    if (data.skipped !== undefined) {
+        return 'skipped';
+    }
+    if (data.outcome === 'error' || (data.savedTo.length === 0 && (data.errors?.length ?? 0) > 0)) {
+        return 'error (not saved)';
+    }
+    switch (data.outcome) {
+        case 'saved':
+            return 'saved';
+        case 'exists':
+            return data.exactHit ? 'not necessary (exact hit)' : 'already saved';
+        case 'skipped':
+            return data.skipReason === 'no paths matched' ? 'no files' : 'skipped';
+        default:
+            return data.savedTo.length > 0 ? 'saved' : 'skipped';
+    }
+}
 /** One line that names the preset and the paths it resolved, under the table. */
 function addPresetLine(preset, paths) {
     if (!preset) {
@@ -73358,6 +73749,17 @@ function addPresetLine(preset, paths) {
     }
     const list = (paths ?? []).map((p) => `<code>${escapeHtml(p)}</code>`).join(', ');
     writer().addRaw(`<p>Preset <code>${escapeHtml(preset)}</code>, path ${list}</p>`, true);
+}
+/**
+ * One line for each error, under the table. A line break becomes `<br>`: a blank line in the text
+ * (for example in a tar stderr tail) would otherwise end the HTML block, and GitHub would read the
+ * rest as Markdown.
+ */
+function addErrorLines(errors) {
+    for (const error of errors ?? []) {
+        const html = escapeHtml((0,redact/* redactError */.ki)(error)).replace(/\r\n|\r|\n/g, '<br>');
+        writer().addRaw(`<p>Error: ${html}</p>`, true);
+    }
 }
 /** One line that tells why the step did not ask any tier, under the table. */
 function addSkippedLine(reason) {
@@ -73420,25 +73822,26 @@ async function writeRestoreSummary(data) {
         return;
     }
     writer()
-        .addHeading('Cloud cache restore')
+        .addHeading('Cloud cache restore', 3)
         .addTable([
         [
+            { data: 'Result', header: true },
             { data: 'Primary key', header: true },
             { data: 'Matched key', header: true },
-            { data: 'Cache hit', header: true },
             { data: 'Source', header: true },
             { data: 'Size', header: true },
             { data: 'Duration', header: true },
         ],
         [
+            restoreResult(data),
             escapeHtml(data.primaryKey),
             data.matchedKey === undefined ? '—' : escapeHtml(data.matchedKey),
-            data.skipped === undefined ? String(data.cacheHit) : 'skipped',
             escapeHtml(data.source),
             formatOptionalSize(data.size),
             formatDuration(data.durationMs),
         ],
     ]);
+    addErrorLines(data.errors);
     addSkippedLine(data.skipped);
     addPresetLine(data.preset, data.paths);
     if (data.metadata && Object.keys(data.metadata).length > 0) {
@@ -73453,24 +73856,31 @@ async function writeSaveSummary(data) {
         return;
     }
     writer()
-        .addHeading('Cloud cache save')
+        .addHeading('Cloud cache save', 3)
         .addTable([
         [
+            { data: 'Result', header: true },
             { data: 'Key', header: true },
             { data: 'Saved to', header: true },
             { data: 'Size', header: true },
             { data: 'Duration', header: true },
         ],
         [
+            saveResult(data),
             escapeHtml(data.key),
             formatSavedTo(data),
             formatOptionalSize(data.size),
             formatDuration(data.durationMs),
         ],
     ]);
-    addSkippedLine(data.skipped);
+    addErrorLines(data.errors);
+    addSkippedLine(data.skipped ?? (data.outcome === 'skipped' ? notNoFiles(data.skipReason) : undefined));
     addPresetLine(data.preset, data.paths);
     await flush();
+}
+/** A tier skip reason for the Skipped line. "no files" is already the Result, so it gets no line. */
+function notNoFiles(reason) {
+    return reason === 'no paths matched' ? undefined : reason;
 }
 
 ;// CONCATENATED MODULE: ./src/core/explain.ts
@@ -73656,7 +74066,7 @@ async function writeExplainSummary(report, jobSummary) {
         return;
     }
     (0,host/* getHost */.L)()
-        .summary?.addHeading('Cache lookup explained')
+        .summary?.addHeading('Cache lookup explained', 3)
         .addRaw(`<pre>${renderExplain(report).map(escapeHtml).join('\n')}</pre>`, true);
     await flush();
 }
@@ -73690,9 +74100,11 @@ function emitMetrics(metrics, metricsFile, workspace) {
 }
 /**
  * The platform fields for a restore or save record. On GitHub it returns no key, so the GitHub
- * metrics line does not change. A value that is not known is left out.
+ * metrics line does not change. A value that is not known is left out. Only the restore record
+ * gets `setupMs`: the setup runs once before the restore, so the save record does not count it
+ * again.
  */
-function hostMetricsFields(compression, region) {
+function hostMetricsFields(compression, region, step) {
     const context = (0,host/* getHost */.L)().context();
     if (context.platform === 'github') {
         return {};
@@ -73704,7 +74116,7 @@ function hostMetricsFields(compression, region) {
     if (region) {
         fields.region = region;
     }
-    const setup = context.env.CLOUD_CACHE_SETUP_MS;
+    const setup = step === 'restore' ? context.env.CLOUD_CACHE_SETUP_MS : undefined;
     if (setup !== undefined && setup !== '') {
         if (/^\d+$/.test(setup.trim())) {
             fields.setupMs = Number(setup.trim());
@@ -73809,6 +74221,8 @@ async function runInspect(earlyExit = true) {
     }
 }
 
+// EXTERNAL MODULE: ./src/utils/bool.ts
+var bool = __nccwpck_require__(1665);
 ;// CONCATENATED MODULE: ./src/core/pruneSelect.ts
 const DAY_MS = 24 * 60 * 60 * 1000;
 const NO_RULE_MESSAGE = 'Set at least one of "older-than-days", "keep-latest", "max-total-size" or "abort-uploads-older-than-hours": prune has no rule to apply.';
@@ -74136,8 +74550,7 @@ async function pruneCaches(tier, options) {
 
 
 
-const TRUE_VALUES = ['true', 'True', 'TRUE'];
-const FALSE_VALUES = ['false', 'False', 'FALSE'];
+
 /**
  * Unlike `getInputAsBool`, which warns and falls back to a default on an unrecognized value,
  * an unrecognized `dry-run` value must fail the step: silently treating it as `false` would
@@ -74147,11 +74560,9 @@ function parseDryRun(raw) {
     if (raw === '') {
         return false;
     }
-    if (TRUE_VALUES.includes(raw)) {
-        return true;
-    }
-    if (FALSE_VALUES.includes(raw)) {
-        return false;
+    const parsed = (0,bool/* parseBoolean */.yG)(raw);
+    if (parsed !== undefined) {
+        return parsed;
     }
     throw new Error(`Invalid "dry-run" value "${raw}": use true or false.`);
 }
@@ -74265,33 +74676,8 @@ async function runPrune(earlyExit = true) {
 
 // EXTERNAL MODULE: ./src/state.ts
 var state = __nccwpck_require__(2462);
-;// CONCATENATED MODULE: ./src/core/cacheMode.ts
-/**
- * The runner exports ACTIONS_CACHE_MODE to tell a job what it may do with a cache. @actions/cache
- * 6.2.0 reads it for the GitHub tier. These functions copy its parsing (internal/config.js), so
- * the S3 tier obeys the same value in the same way.
- */
-/** The cache-mode lattice: readable = {read, write}, writable = {write, write-only}. */
-const KNOWN_CACHE_MODES = ['none', 'read', 'write', 'write-only'];
-/** The effective cache mode, trimmed and in lower case, or '' when the variable is not set. */
-function getCacheMode(env = process.env) {
-    return (env.ACTIONS_CACHE_MODE || '').trim().toLowerCase();
-}
-/** An unset or unknown mode permits reads, as in @actions/cache. */
-function isCacheReadable(mode) {
-    if (!KNOWN_CACHE_MODES.includes(mode)) {
-        return true;
-    }
-    return mode === 'read' || mode === 'write';
-}
-/** An unset or unknown mode permits writes, as in @actions/cache. */
-function isCacheWritable(mode) {
-    if (!KNOWN_CACHE_MODES.includes(mode)) {
-        return true;
-    }
-    return mode === 'write' || mode === 'write-only';
-}
-
+// EXTERNAL MODULE: ./src/core/cacheMode.ts
+var core_cacheMode = __nccwpck_require__(8742);
 ;// CONCATENATED MODULE: ./src/core/timings.ts
 /**
  * The one-line phase summary a restore or save step logs after an S3 transfer. Pure on purpose:
@@ -74540,6 +74926,13 @@ async function applyPreset(config, name, options = {}) {
 
 
 
+/** The annotation title of each restore warning, so a job with several cache steps shows which one warned. */
+const WARNING_TITLE = 'Cloud cache restore';
+/** Logs a warning with the restore title and returns its text, for the job summary. */
+function warn(message) {
+    log/* log */.R.warning(message, WARNING_TITLE);
+    return message;
+}
 /** S3 alone, unless use-fallback or dual-cache adds GitHub Actions Cache. */
 function restoreOrder(config) {
     if (config.dualCache) {
@@ -74547,8 +74940,11 @@ function restoreOrder(config) {
     }
     return config.useFallback ? ['s3', 'github'] : ['s3'];
 }
-/** S3 setup errors fail the step only when no other tier may serve the restore. */
-async function setUpS3(config, state) {
+/**
+ * S3 setup errors fail the step only when no other tier may serve the restore. A warned error goes
+ * to `errors`, for the job summary.
+ */
+async function setUpS3(config, state, errors) {
     try {
         const tier = await buildS3Tier(config);
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
@@ -74562,7 +74958,7 @@ async function setUpS3(config, state) {
         if (!otherTierMayServe) {
             throw err;
         }
-        log/* log */.R.warning(`S3 client initialization failed: ${(0,outcomes/* toError */.i)(err).message}`);
+        errors.push(warn(`S3 client initialization failed: ${(0,outcomes/* toError */.i)(err).message}`));
         return undefined;
     }
 }
@@ -74601,6 +74997,28 @@ function reportHit(state, config, source, hit) {
         : `Cache restored from ${source} with key: ${(0,inputUtils/* escapeKey */.jv)(hit.matchedKey)}`);
     return hit.matchedKey;
 }
+/**
+ * The line after a normal miss: the bucket, the provider and the refs that the step searched. It
+ * names no endpoint, because the R2 endpoint host holds the account ID.
+ */
+function searchedLine(config, s3) {
+    if (!s3) {
+        return undefined;
+    }
+    const refs = s3.restoreRefs.filter((ref) => ref !== '');
+    let line = `Searched s3://${s3.storage.bucket} (provider ${s3.storage.providerConfig.provider})`;
+    if (refs.length > 0) {
+        line += ` under ${refs.join(', then ')}`;
+    }
+    if (restoreOrder(config).includes('github')) {
+        line += ', and GitHub Actions Cache';
+    }
+    line += '.';
+    if (!config.explain) {
+        line += ' Set explain: true to list each candidate.';
+    }
+    return line;
+}
 async function restoreImpl(stateProvider, earlyExit) {
     const start = Date.now();
     let config;
@@ -74616,7 +75034,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         reported = true;
         const full = {
             ...metrics,
-            ...hostMetricsFields(compression, region),
+            ...hostMetricsFields(compression, region, 'restore'),
             timestamp: new Date().toISOString(),
             durationMs: Date.now() - start,
         };
@@ -74626,9 +75044,29 @@ async function restoreImpl(stateProvider, earlyExit) {
         }
         emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
     };
+    // Tier errors that the step warned about. The job summary shows them under the table.
+    const errors = [];
+    // One summary per step: a miss that then fails on fail-on-cache-miss must not write two.
+    let summarized = false;
+    const summarize = async (data) => {
+        if (summarized || config === undefined) {
+            return;
+        }
+        summarized = true;
+        await writeRestoreSummary({
+            jobSummary: config.jobSummary,
+            primaryKey: config.primaryKey,
+            preset: config.preset,
+            paths: config.paths,
+            lookupOnly: config.lookupOnly,
+            ...data,
+        });
+    };
+    // Warnings from shared code (the config, the S3 tier) also get the title of this step.
+    (0,log/* setWarningTitle */.h)(WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, WARNING_TITLE);
         }
         config = await applyPreset(readCacheConfig(), readPreset());
         if (!config.primaryKey) {
@@ -74649,8 +75087,8 @@ async function restoreImpl(stateProvider, earlyExit) {
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip.
-        const cacheMode = getCacheMode();
-        if (!isCacheReadable(cacheMode)) {
+        const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
+        if (!(0,core_cacheMode/* isCacheReadable */.bv)(cacheMode)) {
             log/* log */.R.info(`Cache restore skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit reads.`);
             stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
@@ -74664,16 +75102,12 @@ async function restoreImpl(stateProvider, earlyExit) {
                 outcome: 'skipped',
                 extra: { reason: `ACTIONS_CACHE_MODE=${cacheMode}` },
             });
-            await writeRestoreSummary({
-                jobSummary: config.jobSummary,
-                primaryKey: config.primaryKey,
+            await summarize({
                 matchedKey: undefined,
                 cacheHit: false,
                 source: 'none',
                 size: undefined,
                 durationMs: Date.now() - start,
-                preset: config.preset,
-                paths: config.paths,
                 skipped: `ACTIONS_CACHE_MODE is ${cacheMode}`,
             });
             // The toolkit returns no key for a skipped restore, so actions/cache treats it as a miss.
@@ -74682,7 +75116,12 @@ async function restoreImpl(stateProvider, earlyExit) {
             }
             return undefined;
         }
-        const s3 = await setUpS3(config, stateProvider);
+        const s3 = await setUpS3(config, stateProvider, errors);
+        const failedTiers = [];
+        if (!s3) {
+            // setUpS3 returns no tier only after a warned setup error. The last log line names it.
+            failedTiers.push('s3');
+        }
         provider = s3?.storage.providerConfig.provider;
         compression = s3?.compression.method;
         region = s3?.storage.providerConfig.region;
@@ -74700,13 +75139,12 @@ async function restoreImpl(stateProvider, earlyExit) {
                 await writeExplainSummary(report, config.jobSummary);
             }
             catch (err) {
-                log/* log */.R.warning(`Could not explain the cache lookup: ${(0,outcomes/* toError */.i)(err).message}`);
+                log/* log */.R.warning(`Could not explain the cache lookup: ${(0,outcomes/* toError */.i)(err).message}`, WARNING_TITLE);
             }
         }
         if (config.dualCache) {
             log/* log */.R.info(`Dual-cache enabled (priority: ${config.restorePriority}, strategy: ${config.dualCacheStrategy})`);
         }
-        const failedTiers = [];
         for (const source of restoreOrder(config)) {
             // A rejection counts as a failed tier, so that the other tier still runs.
             const outcome = await attempt(source, config, s3).catch((err) => ({ kind: 'error', error: (0,outcomes/* toError */.i)(err) }));
@@ -74732,45 +75170,27 @@ async function restoreImpl(stateProvider, earlyExit) {
                         downloadParts: outcome.downloadParts ?? 0,
                         outcome: 'hit',
                     });
-                    await writeRestoreSummary({
-                        jobSummary: config.jobSummary,
-                        primaryKey: config.primaryKey,
+                    await summarize({
                         matchedKey,
                         cacheHit: outcome.exact,
                         source,
                         size: outcome.s3?.size,
                         durationMs: Date.now() - start,
                         metadata: outcome.s3?.metadata,
-                        preset: config.preset,
-                        paths: config.paths,
+                        // A hit from the next tier still shows why the first tier did not serve it.
+                        errors,
                     });
                     return matchedKey;
                 }
                 case 'miss':
                     break;
                 case 'error':
-                    if (source === 's3' && outcome.rejected) {
-                        // The save reads this and replaces the object, if it still has this ETag.
-                        stateProvider.setState(constants/* State */.Uw.CacheS3RejectedKey, JSON.stringify(outcome.rejected));
-                        if (config.deleteCorruptCache && s3) {
-                            // A delete is a write, so every setting that forbids writes stops it.
-                            if (config.readOnly) {
-                                log/* log */.R.info('delete-corrupt-cache does not delete: read-only is true.');
-                            }
-                            else if (!isCacheWritable(cacheMode)) {
-                                log/* log */.R.info(`delete-corrupt-cache does not delete: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit writes.`);
-                            }
-                            else {
-                                await deleteRejectedObject(s3, outcome.rejected, config.primaryKey);
-                            }
-                        }
-                    }
                     if (config.dualCache && config.dualCacheStrict) {
                         throw new Error(`Restoring from ${source} failed: ${outcome.error.message}`, {
                             cause: outcome.error,
                         });
                     }
-                    log/* log */.R.warning(`Restoring from ${source} failed, so it counts as a cache miss: ${outcome.error.message}`);
+                    errors.push(warn(`Restoring from ${source} failed, so it counts as a cache miss: ${outcome.error.message}`));
                     failedTiers.push(source);
                     break;
                 default: {
@@ -74792,16 +75212,13 @@ async function restoreImpl(stateProvider, earlyExit) {
             downloadParts: 0,
             outcome: 'miss',
         });
-        await writeRestoreSummary({
-            jobSummary: config.jobSummary,
-            primaryKey: config.primaryKey,
+        await summarize({
             matchedKey: undefined,
             cacheHit: false,
             source: 'none',
             size: undefined,
             durationMs: Date.now() - start,
-            preset: config.preset,
-            paths: config.paths,
+            errors,
         });
         if (config.failOnCacheMiss) {
             throw new Error(`Failed to restore cache entry. Exiting as fail-on-cache-miss is set. Input key: ${config.primaryKey}`);
@@ -74816,11 +75233,23 @@ async function restoreImpl(stateProvider, earlyExit) {
         }
         else {
             log/* log */.R.info(`Cache not found for input keys: ${keys}`);
+            const searched = searchedLine(config, s3);
+            if (searched) {
+                log/* log */.R.info(searched);
+            }
         }
         return undefined;
     }
     catch (err) {
         (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        // A step that throws (no bucket, a strict tier error) still writes its row and the error.
+        await summarize({
+            cacheHit: false,
+            source: 'none',
+            durationMs: Date.now() - start,
+            failed: true,
+            errors: [...errors, (0,outcomes/* toError */.i)(err).message],
+        });
         report({
             step: 'restore',
             provider,
@@ -74833,6 +75262,9 @@ async function restoreImpl(stateProvider, earlyExit) {
             process.exit(1);
         }
         return undefined;
+    }
+    finally {
+        (0,log/* setWarningTitle */.h)(undefined);
     }
 }
 async function runRestore(earlyExit = true) {
@@ -74865,26 +75297,17 @@ async function runRestoreOnly(earlyExit = true) {
 
 
 
+/** The annotation title of each save warning, so a job with several cache steps shows which one warned. */
+const saveImpl_WARNING_TITLE = 'Cloud cache save';
 /**
- * Reads the object that the restore rejected in the integrity check. A value that does not parse
- * gives undefined, and the save then keeps any object at its key as usual.
+ * Tier errors that the current save warned about, for the job summary. `saveImpl` empties it at
+ * the start of each step.
  */
-function readRejected(stateProvider) {
-    const value = stateProvider.getState(constants/* State */.Uw.CacheS3RejectedKey);
-    if (!value) {
-        return undefined;
-    }
-    try {
-        const parsed = JSON.parse(value);
-        if (typeof parsed?.objectKey === 'string' && typeof parsed.etag === 'string') {
-            return { objectKey: parsed.objectKey, etag: parsed.etag };
-        }
-    }
-    catch {
-        // Falls through.
-    }
-    log/* log */.R.debug(`Ignoring the unreadable ${constants/* State */.Uw.CacheS3RejectedKey} state.`);
-    return undefined;
+let stepErrors = [];
+/** Logs a tier error as a warning with the save title, and keeps its text for the job summary. */
+function warnTierError(message) {
+    log/* log */.R.warning(message, saveImpl_WARNING_TITLE);
+    stepErrors.push(message);
 }
 const ACCESS_DENIED_HINT = 'The credentials may not be allowed to write to the bucket. Set read-only: true to skip the save.';
 /**
@@ -74913,6 +75336,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
     try {
         const tier = await buildS3Tier(config, process.env, {
             compression: stateProvider.getState(constants/* State */.Uw.CacheCompression),
+            uploads: true,
         });
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         return tier;
@@ -74922,11 +75346,11 @@ async function saveImpl_setUpS3(config, stateProvider) {
         if (!otherTierMayServe) {
             throw err;
         }
-        log/* log */.R.warning(`S3 client initialization failed during save: ${(0,outcomes/* toError */.i)(err).message}`);
+        warnTierError(`S3 client initialization failed during save: ${(0,outcomes/* toError */.i)(err).message}`);
         return undefined;
     }
 }
-async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
+async function saveSingleTier(config, s3, s3ExactHit) {
     if (s3ExactHit) {
         log/* log */.R.info(`Cache hit occurred on the primary key ${config.primaryKey}, not saving cache.`);
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
@@ -74934,8 +75358,9 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
     }
     // A tier error the step only warned about still makes the outcome an error, not a plain skip.
     let warnedError;
+    let skipReason;
     if (s3) {
-        const outcome = await saveToS3(s3, config.primaryKey, config.paths, s3Options);
+        const outcome = await saveToS3(s3, config.primaryKey, config.paths);
         switch (outcome.kind) {
             case 'saved':
             case 'exists':
@@ -74948,14 +75373,13 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
                     transferMs: outcome.transferMs,
                     archiveMs: outcome.archiveMs,
                     outcome: outcome.kind,
-                    replaced: outcome.kind === 'saved' && outcome.replaced === true ? true : undefined,
                 };
             case 'skipped':
                 (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
-                return { sources: [], outcome: 'skipped' };
+                return { sources: [], outcome: 'skipped', skipReason: outcome.reason };
             case 'error': {
                 const error = s3SaveError(outcome.error);
-                log/* log */.R.warning(`Failed to save cache to S3: ${error.message}`);
+                warnTierError(`Failed to save cache to S3: ${error.message}`);
                 warnedError = error.message;
                 break;
             }
@@ -74975,11 +75399,13 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
                 (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'github');
                 return { sources: ['github'], outcome: 'saved' };
             case 'error':
-                log/* log */.R.warning(`Failed to save cache to GitHub Actions Cache: ${outcome.error.message}`);
+                warnTierError(`Failed to save cache to GitHub Actions Cache: ${outcome.error.message}`);
                 warnedError = outcome.error.message;
                 break;
             case 'exists':
+                break;
             case 'skipped':
+                skipReason = outcome.reason;
                 break;
             default: {
                 const unreachable = outcome;
@@ -74990,9 +75416,9 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
     (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
     return warnedError
         ? { sources: [], outcome: 'error', error: warnedError }
-        : { sources: [], outcome: 'skipped' };
+        : { sources: [], outcome: 'skipped', skipReason };
 }
-async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) {
+async function saveBothTiers(config, s3, s3ExactHit, githubExactHit) {
     const present = new Set();
     let size;
     let objectKey;
@@ -75001,14 +75427,14 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
     // Only an upload this step actually performed makes the outcome "saved"; tiers that already
     // held the key report "exists".
     let uploaded = false;
-    let replaced = false;
     // A tier error the step only warned about still makes the outcome an error, not a plain skip.
     let warnedError;
+    let skipReason;
     const tierFailed = (tier, error) => {
         if (config.dualCacheStrict) {
             throw new Error(`Saving to ${tier} failed: ${error.message}`, { cause: error });
         }
-        log/* log */.R.warning(`Dual-cache ${tier} save error: ${error.message}`);
+        warnTierError(`Dual-cache ${tier} save error: ${error.message}`);
         warnedError = error.message;
     };
     log/* log */.R.info(`Dual-cache save (strategy: ${config.dualCacheStrategy})`);
@@ -75020,7 +75446,7 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
         present.add('s3');
     }
     else if (!skipBoth && s3) {
-        const outcome = await saveToS3(s3, config.primaryKey, config.paths, s3Options);
+        const outcome = await saveToS3(s3, config.primaryKey, config.paths);
         switch (outcome.kind) {
             case 'saved':
             case 'exists':
@@ -75031,9 +75457,9 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
                 transferMs = outcome.transferMs;
                 archiveMs = outcome.archiveMs;
                 uploaded ||= outcome.kind === 'saved';
-                replaced = outcome.kind === 'saved' && outcome.replaced === true;
                 break;
             case 'skipped':
+                skipReason = outcome.reason;
                 break;
             case 'error':
                 tierFailed('S3', s3SaveError(outcome.error));
@@ -75058,9 +75484,13 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
         }
         catch (err) {
             tierFailed('GitHub Actions Cache', (0,outcomes/* toError */.i)(err));
+            if (err instanceof core_cacheMode/* GitHubCacheUnavailableError */.oH) {
+                // A save attempt would only give the same error a second time.
+                githubTier = undefined;
+            }
         }
         if (githubTier === undefined) {
-            // The tier did not load, and tierFailed has warned. There is nothing to save with.
+            // The tier did not load or has no service, and tierFailed has warned. Nothing to save with.
         }
         else if (alreadyThere) {
             log/* log */.R.info(`GitHub Actions Cache already has key "${config.primaryKey}"; not uploading it again.`);
@@ -75077,7 +75507,9 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
                     tierFailed('GitHub Actions Cache', outcome.error);
                     break;
                 case 'exists':
+                    break;
                 case 'skipped':
+                    skipReason ??= outcome.reason;
                     break;
                 default: {
                     const unreachable = outcome;
@@ -75092,7 +75524,7 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
     if (sources.length === 0) {
         return warnedError
             ? { sources: [], objectKey, transferMs, outcome: 'error', error: warnedError }
-            : { sources: [], objectKey, transferMs, outcome: 'skipped' };
+            : { sources: [], objectKey, transferMs, outcome: 'skipped', skipReason };
     }
     return {
         size,
@@ -75101,7 +75533,6 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
         transferMs,
         archiveMs,
         outcome: uploaded ? 'saved' : 'exists',
-        replaced: replaced ? true : undefined,
     };
 }
 async function saveImpl(stateProvider) {
@@ -75120,7 +75551,7 @@ async function saveImpl(stateProvider) {
         reported = true;
         const full = {
             ...metrics,
-            ...hostMetricsFields(compression, region),
+            ...hostMetricsFields(compression, region, 'save'),
             timestamp: new Date().toISOString(),
             durationMs: Date.now() - start,
         };
@@ -75130,9 +75561,14 @@ async function saveImpl(stateProvider) {
         }
         emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
     };
+    stepErrors = [];
+    // One summary per step: a throw after the summary must not write a second one.
+    let summarized = false;
+    // Warnings from shared code (the config, the S3 tier) also get the title of this step.
+    (0,log/* setWarningTitle */.h)(saveImpl_WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, saveImpl_WARNING_TITLE);
         }
         // In the post step the key and the paths come from state, so the preset does not hash again.
         config = await applyPreset(readCacheConfig(stateProvider), readPreset());
@@ -75159,23 +75595,24 @@ async function saveImpl(stateProvider) {
             return;
         }
         if (!config.primaryKey) {
-            log/* log */.R.warning('Key is not specified. Set key and path, or set preset. Skipping cache save.');
+            log/* log */.R.warning('Key is not specified. Set key and path, or set preset. Skipping cache save.', saveImpl_WARNING_TITLE);
             skip('no key');
             return;
         }
         if (config.paths.length === 0) {
-            log/* log */.R.warning('No paths specified to cache. Set path, or set preset. Skipping save.');
+            log/* log */.R.warning('No paths specified to cache. Set path, or set preset. Skipping save.', saveImpl_WARNING_TITLE);
             skip('no paths');
             return;
         }
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip. A skip never fails the step.
-        const cacheMode = getCacheMode();
-        if (!isCacheWritable(cacheMode)) {
+        const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
+        if (!(0,core_cacheMode/* isCacheWritable */.J)(cacheMode)) {
             log/* log */.R.info(`Cache save skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit writes.`);
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
             (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
             skip(`ACTIONS_CACHE_MODE=${cacheMode}`);
+            summarized = true;
             await writeSaveSummary({
                 jobSummary: config.jobSummary,
                 key: config.primaryKey,
@@ -75189,21 +75626,13 @@ async function saveImpl(stateProvider) {
         }
         const s3ExactHit = stateProvider.getState(constants/* State */.Uw.CacheS3ExactHit) === 'true';
         const githubExactHit = stateProvider.getState(constants/* State */.Uw.CacheGithubExactHit) === 'true';
-        // Set by the restore when the object of the primary key failed the integrity check.
-        const rejected = readRejected(stateProvider);
-        const s3Options = { rejected };
         const s3 = await saveImpl_setUpS3(config, stateProvider);
         provider = s3?.storage.providerConfig.provider;
         compression = s3?.compression.method;
         region = s3?.storage.providerConfig.region;
         const result = config.dualCache
-            ? await saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options)
-            : await saveSingleTier(config, s3, s3ExactHit, s3Options);
-        if (stateProvider.getState(constants/* State */.Uw.CacheS3RejectedKey) && result.sources.includes('s3')) {
-            // S3 now holds a replacement or another object of the key. A second save with the same
-            // state (a CLI state file) must not replace that object again.
-            stateProvider.setState(constants/* State */.Uw.CacheS3RejectedKey, '');
-        }
+            ? await saveBothTiers(config, s3, s3ExactHit, githubExactHit)
+            : await saveSingleTier(config, s3, s3ExactHit);
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(result.transferMs ?? 0));
         (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(result.size ?? 0));
@@ -75218,13 +75647,9 @@ async function saveImpl(stateProvider) {
             archiveDurationMs: result.archiveMs,
             streaming: config.streaming,
             outcome: result.outcome,
-            extra: result.error || result.replaced
-                ? {
-                    ...(result.error ? { error: result.error } : {}),
-                    ...(result.replaced ? { replaced: true } : {}),
-                }
-                : undefined,
+            extra: result.error ? { error: result.error } : undefined,
         });
+        summarized = true;
         await writeSaveSummary({
             jobSummary: config.jobSummary,
             key: config.primaryKey,
@@ -75233,6 +75658,11 @@ async function saveImpl(stateProvider) {
             durationMs: Date.now() - start,
             preset: config.preset,
             paths: config.paths,
+            outcome: result.outcome,
+            // An "exists" outcome after an exact restore hit means that no save was necessary.
+            exactHit: s3ExactHit || (config.dualCache && githubExactHit),
+            skipReason: result.skipReason,
+            errors: stepErrors,
         });
         return config.dualCache ? undefined : result.size;
     }
@@ -75251,8 +75681,24 @@ async function saveImpl(stateProvider) {
             (0,host/* getHost */.L)().setFailed(message);
         }
         else {
-            log/* log */.R.warning(`Save cache encountered error: ${message}`);
+            log/* log */.R.warning(`Save cache encountered error: ${message}`, saveImpl_WARNING_TITLE);
         }
+        // A save that throws (a strict tier error, no bucket) still writes its row and the error.
+        if (config !== undefined && !summarized) {
+            await writeSaveSummary({
+                jobSummary: config.jobSummary,
+                key: config.primaryKey,
+                savedTo: [],
+                durationMs: Date.now() - start,
+                preset: config.preset,
+                paths: config.paths,
+                outcome: 'error',
+                errors: [...stepErrors, message],
+            });
+        }
+    }
+    finally {
+        (0,log/* setWarningTitle */.h)(undefined);
     }
 }
 async function runSave(earlyExit = true) {

@@ -5,7 +5,9 @@ description: "Cache presets for npm, yarn, pnpm, bun, pip, poetry, uv, gradle, m
 # Cache Presets
 
 The `preset` input gives the cache `path`, `key` and `restore-keys` for one package manager. It
-works like the `cache:` input of `actions/setup-node`. Use one input instead of three:
+works like the `cache:` input of `actions/setup-node`. To replace that input, see
+[Migrate from `setup-*` caching](./migration.md#migrate-from-setup-caching). Use one input instead
+of three:
 
 ```yaml
 - name: Cache npm downloads
@@ -154,7 +156,7 @@ When you see this message, run `npm config get cache` or `pnpm store path` in th
 
 ## Explicit inputs win
 
-An explicit `path`, `key` or `restore-keys` input replaces the preset value for that one input:
+An explicit `path`, `key` or `restore-keys` input replaces the preset value for that one input. Setting `key` also turns off the preset `restore-keys`:
 
 | You set           | `path`              | `key`                    | `restore-keys`                                                |
 | ----------------- | ------------------- | ------------------------ | ------------------------------------------------------------- |
