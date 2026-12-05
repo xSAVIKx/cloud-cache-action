@@ -33,6 +33,7 @@ export const FLAG_GROUPS: Record<FlagGroup, readonly string[]> = {
     'fail-on-cache-miss',
     'lookup-only',
     'read-only',
+    'delete-corrupt-cache',
     'enableCrossOsArchive',
     'metadata',
     'tags',
