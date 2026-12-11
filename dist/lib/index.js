@@ -74978,8 +74978,8 @@ async function abortStaleUploads(client, bucket, prefix, isCandidate, options) {
         const listed = await listStaleUploads(client, bucket, prefix, isCandidate, cutoff);
         stale = listed.stale;
         if (listed.withoutAge > 0) {
-            // SeaweedFS lists uploads without an Initiated time, so this rule cannot work there.
-            log/* log */.R.warning(`Skipped ${listed.withoutAge} incomplete upload(s): the server lists them without an initiation time, so their age is unknown and they are not aborted. SeaweedFS is one such server.`);
+            // SeaweedFS 4.46 lists uploads without an Initiated time, so this rule cannot work there.
+            log/* log */.R.warning(`Skipped ${listed.withoutAge} incomplete upload(s): the server lists them without an initiation time, so their age is unknown and they are not aborted. SeaweedFS 4.46 is one such server.`);
         }
     }
     catch (err) {
