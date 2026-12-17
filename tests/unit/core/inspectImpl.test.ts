@@ -50,7 +50,7 @@ jest.unstable_mockModule('../../../src/core/metrics', () => ({
   emitMetrics: mockEmitMetrics,
 }));
 
-const { inspectImpl } = await import('../../../src/core/inspectImpl');
+const { inspectImpl, runInspect } = await import('../../../src/core/inspectImpl');
 
 const tier = {
   storage: {
@@ -317,5 +317,48 @@ describe('inspectImpl', () => {
     mockBuildExplainReport.mockRejectedValue(new Error('boom'));
     await inspectImpl();
     expect(mockSetFailed).toHaveBeenCalledWith('boom');
+  });
+
+  describe('runInspect', () => {
+    function spyExit(codes: Array<string | number | null | undefined>) {
+      return jest.spyOn(process, 'exit').mockImplementation(((code?: string | number | null) => {
+        codes.push(code);
+      }) as (code?: string | number | null) => never);
+    }
+
+    it('runs the lookup without exiting when earlyExit is false', async () => {
+      const codes: Array<string | number | null | undefined> = [];
+      const exitSpy = spyExit(codes);
+      try {
+        await expect(runInspect(false)).resolves.toBeUndefined();
+      } finally {
+        exitSpy.mockRestore();
+      }
+      expect(codes).toEqual([]);
+      expect(mockBuildExplainReport).toHaveBeenCalledTimes(1);
+    });
+
+    it('exits 0 after a successful lookup', async () => {
+      const codes: Array<string | number | null | undefined> = [];
+      const exitSpy = spyExit(codes);
+      try {
+        await runInspect(true);
+      } finally {
+        exitSpy.mockRestore();
+      }
+      expect(codes).toEqual([0]);
+    });
+
+    it('exits with the code that setFailed set after a failed lookup', async () => {
+      mockBuildExplainReport.mockRejectedValue(new Error('boom'));
+      const codes: Array<string | number | null | undefined> = [];
+      const exitSpy = spyExit(codes);
+      try {
+        await runInspect(true);
+      } finally {
+        exitSpy.mockRestore();
+      }
+      expect(codes).toEqual([1]);
+    });
   });
 });
