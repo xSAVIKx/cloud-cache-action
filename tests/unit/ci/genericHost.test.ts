@@ -289,6 +289,14 @@ describe('FileStateProvider', () => {
     expect(() => provider.reset()).not.toThrow();
   });
 
+  it('reads False and FALSE of scoped-to-repository as false, like the action inputs', () => {
+    const err = jest.spyOn(process.stderr, 'write').mockReturnValue(true);
+    for (const value of ['False', 'FALSE']) {
+      host({ inputs: { 'scoped-to-repository': value } }).context();
+    }
+    expect(err).not.toHaveBeenCalled();
+  });
+
   it('missing or corrupt state file reads as empty', () => {
     const missing = new FileStateProvider(join(dir, 'nope.json'));
     expect(missing.getState('x')).toBe('');

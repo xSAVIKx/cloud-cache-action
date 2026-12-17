@@ -1,5 +1,6 @@
 import { tmpdir } from 'node:os';
 import { refCandidates } from '../core/refs';
+import { parseBoolean } from '../utils/bool';
 import { runnerOs } from './env';
 import {
   GenericHost,
@@ -48,7 +49,7 @@ export class BitbucketHost extends GenericHost {
       (useOverride ? env.CLOUD_CACHE_REPOSITORY : undefined) || env.BITBUCKET_REPO_FULL_NAME || '';
     if (repository === '' && !this.emptyRepositoryWarned) {
       this.emptyRepositoryWarned = true;
-      if (this.input('scoped-to-repository') !== 'false') {
+      if (parseBoolean(this.input('scoped-to-repository')) !== false) {
         this.log.warning(
           'BITBUCKET_REPO_FULL_NAME is empty, so the cache keys have no repository part. ' +
             'Caches of all repositories that use this bucket and prefix are shared.'

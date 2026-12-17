@@ -5,6 +5,7 @@ import { runnerOs } from './env';
 import type { CiContext, CiHost, CiLogger, InputOptions, SummaryWriter } from './host';
 import { appendToOutputFile, formatOutput } from './outputsFile';
 import { FileStateProvider } from './stateFile';
+import { parseBoolean } from '../utils/bool';
 import { redactSecrets } from '../utils/redact';
 
 export interface GenericHostOptions {
@@ -91,7 +92,7 @@ export class GenericHost implements CiHost {
     const repository = env.CLOUD_CACHE_REPOSITORY ?? '';
     if (repository === '' && !this.repositoryWarned) {
       this.repositoryWarned = true;
-      if (this.input('scoped-to-repository') !== 'false') {
+      if (parseBoolean(this.input('scoped-to-repository')) !== false) {
         this.log.warning(
           'CLOUD_CACHE_REPOSITORY is empty, so the cache keys have no repository part. ' +
             'Caches of all repositories that use this bucket and prefix are shared.'

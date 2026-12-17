@@ -164,6 +164,18 @@ describe('BitbucketHost context', () => {
     expect(String(err.mock.calls[0]?.[0])).toContain('BITBUCKET_REPO_FULL_NAME');
   });
 
+  it('reads False and FALSE of scoped-to-repository as false, like the action inputs', () => {
+    spyOut();
+    const err = spyErr();
+    for (const value of ['False', 'FALSE']) {
+      host(
+        { BITBUCKET_BUILD_NUMBER: '1' },
+        { inputs: { 'scoped-to-repository': value } }
+      ).context();
+    }
+    expect(err).not.toHaveBeenCalled();
+  });
+
   it('ignores the override variables and warns once', () => {
     spyOut();
     const err = spyErr();
