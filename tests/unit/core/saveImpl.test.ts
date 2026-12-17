@@ -83,7 +83,7 @@ jest.unstable_mockModule('../../../src/core/metrics', () => ({
   hostMetricsFields: mockHostMetricsFields,
 }));
 
-const { runSave, runSaveOnly, saveImpl } = await import('../../../src/core/saveImpl');
+const { runSave, runSaveOnly, saveImpl, saveStep } = await import('../../../src/core/saveImpl');
 const { GitHubCacheUnavailableError } = await import('../../../src/core/cacheMode');
 
 const tier = {
@@ -294,6 +294,61 @@ describe('saveImpl', () => {
       expect(mockEmitMetrics.mock.calls[0][0]).toEqual(
         expect.objectContaining({ step: 'save', outcome: 'error', bytes: 0 })
       );
+    });
+  });
+
+  describe('saveStep', () => {
+    it('reports a successful save as not failed, with the size', async () => {
+      await expect(saveStep(state)).resolves.toEqual({ failed: false, size: 2048 });
+    });
+
+    it('reports an existing cache as not failed', async () => {
+      state.setState(State.CacheS3ExactHit, 'true');
+      await expect(saveStep(state)).resolves.toEqual({ failed: false, size: undefined });
+    });
+
+    it('reports a skipped save as not failed', async () => {
+      inputs.set(Inputs.ReadOnly, 'true');
+      await expect(saveStep(state)).resolves.toEqual({ failed: false });
+    });
+
+    it('reports an S3 error that was warned away as failed', async () => {
+      mockSaveToS3.mockResolvedValue(failure('SlowDown'));
+      await expect(saveStep(state)).resolves.toEqual({ failed: true, size: undefined });
+      expect(mockSetFailed).not.toHaveBeenCalled();
+    });
+
+    it('reports a thrown error as failed', async () => {
+      mockBuildS3Tier.mockRejectedValue(new Error('no credentials'));
+      await expect(saveStep(state)).resolves.toEqual({ failed: true });
+      expect(mockSetFailed).not.toHaveBeenCalled();
+    });
+
+    it('reports a strict dual-cache error as failed and fails the step', async () => {
+      inputs.set(Inputs.DualCache, 'true');
+      inputs.set(Inputs.DualCacheStrict, 'true');
+      mockSaveToS3.mockResolvedValue(failure('AccessDenied'));
+      await expect(saveStep(state)).resolves.toEqual({ failed: true });
+      expect(mockSetFailed).toHaveBeenCalledTimes(1);
+    });
+
+    it('reports a non-strict dual-cache save that saved to neither tier as failed', async () => {
+      inputs.set(Inputs.DualCache, 'true');
+      mockSaveToS3.mockResolvedValue(failure('AccessDenied'));
+      mockSaveToGitHub.mockResolvedValue(failure('cache service unavailable'));
+      await expect(saveStep(state)).resolves.toEqual({ failed: true, size: undefined });
+    });
+
+    it('reports a dual-cache save that reached one tier as not failed', async () => {
+      inputs.set(Inputs.DualCache, 'true');
+      mockSaveToS3.mockResolvedValue(failure('AccessDenied'));
+      await expect(saveStep(state)).resolves.toEqual({ failed: false, size: undefined });
+    });
+
+    it('leaves the return value of saveImpl as the size alone', async () => {
+      await expect(saveImpl(state)).resolves.toBe(2048);
+      mockSaveToS3.mockResolvedValue(failure('SlowDown'));
+      await expect(saveImpl(state)).resolves.toBeUndefined();
     });
   });
 
