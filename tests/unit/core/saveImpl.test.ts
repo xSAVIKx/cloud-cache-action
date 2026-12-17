@@ -688,6 +688,29 @@ describe('saveImpl', () => {
       expect(outputs.get('cache-saved-sources')).toBe('s3');
     });
 
+    it('keeps the S3 skip reason when GitHub skips too, and reports no saved source', async () => {
+      mockSaveToS3.mockResolvedValue({ kind: 'skipped', reason: 'no paths matched' });
+      mockSaveToGitHub.mockResolvedValue(githubSkipped);
+      await saveImpl(state);
+      expect(outputs.get('cache-saved-sources')).toBe('none');
+      expect(mockWriteSaveSummary).toHaveBeenCalledWith(
+        expect.objectContaining({ outcome: 'skipped', skipReason: 'no paths matched' })
+      );
+      expect(mockSetFailed).not.toHaveBeenCalled();
+    });
+
+    it('uses the GitHub skip reason when S3 gave none, and reports no saved source', async () => {
+      mockSaveToS3.mockResolvedValue(failure('SlowDown'));
+      mockSaveToGitHub.mockResolvedValue(githubSkipped);
+      await saveImpl(state);
+      expect(mockWarning).toHaveBeenCalledTimes(1);
+      expect(mockWarning).toHaveBeenCalledWith('Dual-cache S3 save error: SlowDown');
+      expect(outputs.get('cache-saved-sources')).toBe('none');
+      expect(mockEmitMetrics.mock.calls[0][0]).toEqual(
+        expect.objectContaining({ outcome: 'error', savedTo: [], extra: { error: 'SlowDown' } })
+      );
+    });
+
     it('does not fail the step in strict mode when GitHub skips because no paths matched', async () => {
       inputs.set(Inputs.DualCacheStrict, 'true');
       mockSaveToGitHub.mockResolvedValue({ kind: 'skipped', reason: 'no paths matched' });
