@@ -10,7 +10,7 @@ one. The newest release is first. The [Changelog](../changelog.md) lists every c
 release.
 
 `uses: xSAVIKx/cloud-cache-action@v1` always gets the newest `v1` release. To stay on one
-release, pin the action to a full tag, such as `@v1.10.1`, or to a commit SHA.
+release, pin the action to a full tag, such as `@v1.12.0`, or to a commit SHA.
 
 ## v1.8 and later
 

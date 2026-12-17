@@ -110,7 +110,7 @@ The [Storage Providers](https://xsavikx.github.io/cloud-cache-action/providers/)
 ## Documentation
 
 - [Getting Started](https://xsavikx.github.io/cloud-cache-action/guide/getting-started.html): paths, how a restore and a save work, metrics, and the job summary.
-- [Storage Providers](https://xsavikx.github.io/cloud-cache-action/providers/): compare the nine providers, their credentials and their endpoints.
+- [Storage Providers](https://xsavikx.github.io/cloud-cache-action/providers/): compare the ten providers, their credentials and their endpoints.
 - [Dual Caching](https://xsavikx.github.io/cloud-cache-action/guide/dual-caching.html): use the S3 bucket and the GitHub Actions cache together.
 - [S3 Key Templating](https://xsavikx.github.io/cloud-cache-action/guide/s3-key-patterns.html): change the object key layout.
 - [How Caches Are Stored](https://xsavikx.github.io/cloud-cache-action/guide/storage.html): checksums, concurrent saves, metadata and tags, and streaming.
