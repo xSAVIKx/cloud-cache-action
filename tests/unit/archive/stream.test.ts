@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import type { ArchiveCommand } from '../../../src/archive/tar';
 import {
   captureStderrTail,
@@ -7,6 +8,11 @@ import {
   waitForExit,
   waitForExitAfterKill,
 } from '../../../src/archive/stream';
+
+// Each test spawns real child processes and moves data through real pipes.
+// Under CPU contention a test can go past the default 5 s limit and fail with
+// "Exceeded timeout of 5000 ms". The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
 
 // The "tool" in every case is this Node binary itself, run with inline scripts, so these tests
 // exercise real child processes (spawning, piping, exit codes, signals) without depending on tar.

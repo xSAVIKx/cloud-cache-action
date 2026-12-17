@@ -1,9 +1,15 @@
+import { jest } from '@jest/globals';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createSha256Tap, sha256File } from '../../../src/archive/checksum';
+
+// Each test hashes real files, one of them 5 MiB, through real streams.
+// Under CPU contention a test can go past the default 5 s limit and fail with
+// "Exceeded timeout of 5000 ms". The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
 
 describe('sha256File', () => {
   it('matches the known sha256("abc") vector', async () => {

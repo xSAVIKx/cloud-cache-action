@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { mockClient } from 'aws-sdk-client-mock';
 import {
   S3Client,
@@ -24,6 +25,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
 import { Readable } from 'stream';
+
+// Many tests write and upload files of 12 MiB or more through real streams and hashing.
+// Under CPU contention a test can go past the default 5 s limit and fail with
+// "Exceeded timeout of 5000 ms". The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
 
 const s3Mock = mockClient(S3Client);
 /** 5 MiB parts, so a 12 MiB fixture goes through the multipart path. */

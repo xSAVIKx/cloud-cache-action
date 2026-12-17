@@ -33,6 +33,11 @@ const {
   shouldDownloadInParts,
 } = await import('../../../src/storage/parallelDownload');
 
+// Each test downloads and hashes data through real streams and files.
+// Under CPU contention a test can go past the default 5 s limit and fail with
+// "Exceeded timeout of 5000 ms". The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
+
 const s3Mock = mockClient(S3Client);
 const BUCKET = 'bucket';
 const KEY = 'repo/main/key/version/cache.tar.zst';

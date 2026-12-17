@@ -1,9 +1,15 @@
+import { jest } from '@jest/globals';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { sha256File } from '../../../src/archive/checksum';
 import { createPrefixHasher } from '../../../src/archive/prefixHasher';
 import { makeTempDir, removeDir } from '../../support/tempTree';
+
+// Each test hashes several MiB of random data from real files.
+// Under CPU contention a test can go past the default 5 s limit and fail with
+// "Exceeded timeout of 5000 ms". The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
 
 let tempDir: string;
 let filePath: string;
