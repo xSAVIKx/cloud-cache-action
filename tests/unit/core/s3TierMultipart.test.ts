@@ -97,6 +97,11 @@ jest.unstable_mockModule('../../../src/archive/stream', () => ({
 const { saveToS3 } = await import('../../../src/core/s3Tier');
 type S3Tier = Parameters<typeof saveToS3>[0];
 
+// Each test moves 12 MiB or more through real streams and hashing (the 501 tests do it twice).
+// Under CPU contention one test took up to 4.6 s, and some runs went past the default 5 s limit.
+// The tests are slow, not hung, so they get a longer limit.
+jest.setTimeout(30_000);
+
 const s3Mock = mockClient(S3Client);
 const zstd: CompressionConfig = { method: 'zstd', archiveFilename: 'cache.tar.zst' };
 
