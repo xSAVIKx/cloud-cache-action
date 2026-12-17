@@ -38,7 +38,9 @@ jest.unstable_mockModule('../../../src/core/metrics', () => ({
   emitMetrics: mockEmitMetrics,
 }));
 
-const { pruneImpl, runPrune } = await import('../../../src/core/pruneImpl');
+const { buildPruneTier, pruneImpl, readPruneConfig, runPrune } = await import(
+  '../../../src/core/pruneImpl'
+);
 
 const storage: StorageContext = {
   client: {} as StorageContext['client'],
@@ -365,5 +367,43 @@ describe('pruneImpl', () => {
       exitSpy.mockRestore();
     }
     expect(exitCodes).toEqual([1]);
+  });
+});
+
+describe('buildPruneTier', () => {
+  beforeEach(() => {
+    inputs.clear();
+    jest.clearAllMocks();
+    process.env.GITHUB_REPOSITORY = 'octo/app';
+    inputs.set(Inputs.Bucket, 'bucket');
+    inputs.set(Inputs.OlderThanDays, '7');
+    mockCreateStorageContext.mockReturnValue(storage);
+  });
+
+  it('reads the repository from a caller env object instead of the live environment', () => {
+    const tier = buildPruneTier(readPruneConfig(), { GITHUB_REPOSITORY: 'other/repo' });
+    expect(tier.template.objectKey('refs/heads/main', 'k')).toBe(
+      'other/repo/refs%2Fheads%2Fmain/k/cache.tar.zst'
+    );
+  });
+
+  it('reads the live environment when env is process.env', () => {
+    const tier = buildPruneTier(readPruneConfig(), process.env);
+    expect(tier.template.objectKey('refs/heads/main', 'k')).toBe(
+      'octo/app/refs%2Fheads%2Fmain/k/cache.tar.zst'
+    );
+  });
+
+  it('allows one more attempt than the retry count', () => {
+    inputs.set(Inputs.RetryCount, '4');
+    buildPruneTier(readPruneConfig());
+    expect(mockCreateStorageContext).toHaveBeenCalledWith({ maxAttempts: 5 });
+  });
+
+  it('allows a single attempt when retry is off', () => {
+    inputs.set(Inputs.Retry, 'false');
+    inputs.set(Inputs.RetryCount, '4');
+    buildPruneTier(readPruneConfig());
+    expect(mockCreateStorageContext).toHaveBeenCalledWith({ maxAttempts: 1 });
   });
 });
