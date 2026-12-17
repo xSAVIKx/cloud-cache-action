@@ -10,19 +10,19 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '4.56';
+const VERSION = '4.57';
 const ASSETS: Record<string, { name: string; sha256: string }> = {
   'linux-x64': {
     name: 'linux_amd64.tar.gz',
-    sha256: 'a8e88eddf8d3d11bcc1ed9da13f005a62f30d2c960d0f33e1ad1c34642223a77',
+    sha256: 'e20d33496bb982551add00186127794731c61933f49d50e3c37ffbc80853cee9',
   },
   'darwin-arm64': {
     name: 'darwin_arm64.tar.gz',
-    sha256: '46186e35caa72780d563b6f1f6bdb56d4fc0d4f0d6d2fa62085baca29a3e3f62',
+    sha256: '4c0c2682a7202dc748209c160a783f95a630aea0626e5646d81696a1f7b1baa7',
   },
   'win32-x64': {
     name: 'windows_amd64.zip',
-    sha256: 'b794397c569fbfc8395db88473a48cc8d28442d2f59156455f4d33159fba2fd1',
+    sha256: '460b9256bfbb5cdb9c90010c3e171be57d3695088fa2dda8051770c091372525',
   },
 };
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
