@@ -8,6 +8,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 Conventional Commit messages on `main`. Entries up to v1.9.0 follow
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.1](https://github.com/xSAVIKx/cloud-cache-action/compare/v1.12.0...v1.12.1) (2026-12-11)
+
+
+### Dependencies
+
+* bump the npm-dev group across 1 directory with 4 updates ([#87](https://github.com/xSAVIKx/cloud-cache-action/issues/87)) ([6816236](https://github.com/xSAVIKx/cloud-cache-action/commit/6816236c8351399b28dec1bc562c38599219be5c))
+* bump the npm-runtime group across 1 directory with 2 updates ([#84](https://github.com/xSAVIKx/cloud-cache-action/issues/84)) ([2b97094](https://github.com/xSAVIKx/cloud-cache-action/commit/2b970947a6dcb5627c72c882fe3de6433833b992))
+
 ## [1.12.0](https://github.com/xSAVIKx/cloud-cache-action/compare/v1.11.1...v1.12.0) (2026-12-05)
 
 
