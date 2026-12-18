@@ -71636,15 +71636,26 @@ function logSdkRetries(client, maxAttempts) {
     };
 }
 function createStorageContext(options) {
-    const bucket = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Bucket, ['AWS_S3_BUCKET', 'S3_BUCKET']);
+    // After the input, each storage setting reads its CLOUD_CACHE_* variable, which a workflow can
+    // set one time in the job `env:`. The AWS_* variables come last, as before.
+    const bucket = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Bucket, [
+        'CLOUD_CACHE_BUCKET',
+        'AWS_S3_BUCKET',
+        'S3_BUCKET',
+    ]);
     if (!bucket) {
-        throw new Error('Bucket name is required. Please set "bucket" input or AWS_S3_BUCKET environment variable.');
+        throw new Error('Bucket name is required. Please set "bucket" input or the CLOUD_CACHE_BUCKET or AWS_S3_BUCKET environment variable.');
     }
     const endpointInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Endpoint, [
+        'CLOUD_CACHE_ENDPOINT',
         'AWS_ENDPOINT_URL_S3',
         'AWS_ENDPOINT_URL',
     ]);
-    const regionInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Region, ['AWS_REGION', 'AWS_DEFAULT_REGION']);
+    const regionInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Region, [
+        'CLOUD_CACHE_REGION',
+        'AWS_REGION',
+        'AWS_DEFAULT_REGION',
+    ]);
     const providerInput = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Provider);
     if (providerInput && !isKnownProvider(providerInput)) {
         log/* log */.R.warning(`Unknown provider "${providerInput}"; using generic S3-compatible defaults.`);
@@ -71652,9 +71663,9 @@ function createStorageContext(options) {
     const forcePathStyleRaw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.ForcePathStyle);
     const forcePathStyleInput = forcePathStyleRaw !== '' ? (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ForcePathStyle) : undefined;
     const providerConfig = resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, providerInput);
-    const accessKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.AccessKey, ['AWS_ACCESS_KEY_ID'], constants/* Inputs */.G0.AccessKeyCamel);
-    const secretKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SecretKey, ['AWS_SECRET_ACCESS_KEY'], constants/* Inputs */.G0.SecretKeyCamel);
-    const sessionToken = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SessionToken, ['AWS_SESSION_TOKEN'], constants/* Inputs */.G0.SessionTokenCamel);
+    const accessKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.AccessKey, ['CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'], constants/* Inputs */.G0.AccessKeyCamel);
+    const secretKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SecretKey, ['CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'], constants/* Inputs */.G0.SecretKeyCamel);
+    const sessionToken = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SessionToken, ['CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'], constants/* Inputs */.G0.SessionTokenCamel);
     const maxAttempts = Math.max(1, options.maxAttempts);
     const timeouts = storageTimeouts();
     const clientConfig = {
