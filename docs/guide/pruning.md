@@ -47,19 +47,19 @@ Set at least one of `older-than-days`, `keep-latest`, `max-total-size` and `abor
 
 | Input                             | Required |          Default          | Description                                                                 |
 | ---------------------------------- | :------: | :------------------------: | ---------------------------------------------------------------------------- |
-| `bucket`                           | **Yes**  |             —              | Name of the S3 bucket                                                        |
+| `bucket`                           | **Yes**, unless `CLOUD_CACHE_BUCKET`, `AWS_S3_BUCKET` or `S3_BUCKET` is set | `CLOUD_CACHE_BUCKET`, then `AWS_S3_BUCKET`, then `S3_BUCKET` | Name of the S3 bucket |
 | `older-than-days`                  |    No    |             —              | Delete cache archives whose last-modified time is older than this many days |
 | `keep-latest`                      |    No    |             —              | Positive integer. In each ref, never delete the N most recently modified archives. Alone, it deletes every other archive of the ref |
 | `max-total-size`                   |    No    |             —              | Total size budget in bytes (a plain integer). Delete the oldest archives until the total fits |
 | `abort-uploads-older-than-hours`   |    No    |             —              | Positive integer. Abort incomplete multipart uploads in the prune scope that started more than this many hours ago. Deletes no archive. Set it above the duration of your longest save. Has no effect on MinIO and on SeaweedFS 4.46 (see below) |
 | `ref`                               |    No    |     _(every ref)_          | Prune only caches under this full Git ref (`refs/heads/main`); empty means every ref |
 | `dry-run`                           |    No    |          `false`           | List cache archives that would be pruned without deleting anything          |
-| `endpoint`                         |    No    |          Auto/AWS          | Custom S3-compatible endpoint URL                                           |
-| `region`                           |    No    |      Auto/`us-east-1`      | AWS or S3 provider region                                                    |
+| `endpoint`                         |    No    | `CLOUD_CACHE_ENDPOINT`, then `AWS_ENDPOINT_URL_S3`, then `AWS_ENDPOINT_URL`, else Auto/AWS | Custom S3-compatible endpoint URL                                           |
+| `region`                           |    No    | `CLOUD_CACHE_REGION`, then `AWS_REGION` or `AWS_DEFAULT_REGION`, else Auto/`us-east-1` | AWS or S3 provider region                                                    |
 | `provider`                         |    No    |            Auto            | Preset: `aws`, `r2`, `gcs`, `b2`, `fastly`, `garage`, `seaweedfs`, `minio`, `rustfs`  |
-| `access-key` / `accessKey`         |    No    |    `AWS_ACCESS_KEY_ID`     | S3 Access Key ID                                                             |
-| `secret-key` / `secretKey`         |    No    |  `AWS_SECRET_ACCESS_KEY`   | S3 Secret Access Key                                                         |
-| `session-token` / `sessionToken`   |    No    |    `AWS_SESSION_TOKEN`     | S3 Session Token                                                             |
+| `access-key` / `accessKey`         |    No    | `CLOUD_CACHE_ACCESS_KEY`, then `AWS_ACCESS_KEY_ID` | S3 Access Key ID                                                             |
+| `secret-key` / `secretKey`         |    No    | `CLOUD_CACHE_SECRET_KEY`, then `AWS_SECRET_ACCESS_KEY` | S3 Secret Access Key                                                         |
+| `session-token` / `sessionToken`   |    No    | `CLOUD_CACHE_SESSION_TOKEN`, then `AWS_SESSION_TOKEN` | S3 Session Token                                                             |
 | `force-path-style`                 |    No    |            Auto            | Force path-style S3 URLs                                                    |
 | `prefix`                           |    No    |            `""`            | Subfolder prefix path inside the bucket                                     |
 | `s3-key-pattern`                   |    No    | same default as the main action | Template for the S3 object key (see [S3 Key Templating](./s3-key-patterns.md)) |

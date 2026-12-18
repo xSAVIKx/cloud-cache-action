@@ -75,7 +75,7 @@ Two related messages:
 - `Only one of access-key and secret-key is set; ignoring it and using the default AWS credential chain.`
   One of the two secrets is empty. Examine the secret names.
 - `Bucket name is required. Please set "bucket" input or the CLOUD_CACHE_BUCKET or AWS_S3_BUCKET environment variable.`
-  The `bucket` input is empty, for example because it comes from a secret. This error fails the
+  The `bucket` input and the bucket variables are empty, for example because the input comes from a secret. This error fails the
   step, unless `use-fallback: true` is set, or `dual-cache: true` without `dual-cache-strict`.
 
 ## Wrong AWS region

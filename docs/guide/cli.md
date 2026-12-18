@@ -105,6 +105,8 @@ The CLI reads each input in this order:
 
 Three inputs also read standard AWS variables when the flag and the `CLOUD_CACHE_*` variable are not set. `bucket` reads `AWS_S3_BUCKET` or `S3_BUCKET`. `endpoint` reads `AWS_ENDPOINT_URL_S3`, then `AWS_ENDPOINT_URL`. `region` reads `AWS_REGION` or `AWS_DEFAULT_REGION`.
 
+The GitHub action reads the same `CLOUD_CACHE_*` names for its six storage inputs: `bucket`, `endpoint`, `region`, `access-key`, `secret-key` and `session-token`. See [Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job).
+
 The default values are the same as the `default:` values in the action manifest of the command. For the meaning of each input, run `cloud-cache <command> --help` or read [Inputs and Outputs](./reference.md).
 
 Follow these rules for flag values:

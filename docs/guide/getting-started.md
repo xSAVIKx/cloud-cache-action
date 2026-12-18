@@ -72,6 +72,46 @@ To cache other files, set `path`, `key` and `restore-keys`, as with `actions/cac
 
 The examples cache `~/.npm`, not `node_modules`. The command `npm ci` deletes `node_modules` before it installs ([npm docs](https://docs.npmjs.com/cli/commands/npm-ci)). A restored `node_modules` then gives no benefit.
 
+## Set the storage one time for a job
+
+A job with several cache steps can set the storage one time, in the `env:` of the job. Each cache step and each sub-action in the job then reads it.
+
+::: warning The job env gives the secrets to each step
+A variable in the job `env:` goes to each step of the job, also to `run` steps and third-party actions. An input goes to one step only. The inputs on each cache step, as in the [Quickstart](#quickstart), are the safe default. Use the job `env:` only when you trust each step of the job. See [Credentials in the job `env:`](./security.md#credentials-in-the-job-env).
+:::
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CLOUD_CACHE_BUCKET: my-ci-cache-bucket
+      CLOUD_CACHE_ENDPOINT: https://<account-id>.r2.cloudflarestorage.com
+      CLOUD_CACHE_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
+      CLOUD_CACHE_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: xSAVIKx/cloud-cache-action@v1
+        with:
+          preset: npm
+
+      - uses: xSAVIKx/cloud-cache-action@v1
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('**/package-lock.json') }}
+```
+
+The action reads six variables: `CLOUD_CACHE_BUCKET`, `CLOUD_CACHE_ENDPOINT`, `CLOUD_CACHE_REGION`, `CLOUD_CACHE_ACCESS_KEY`, `CLOUD_CACHE_SECRET_KEY` and `CLOUD_CACHE_SESSION_TOKEN`. The [CLI](./cli.md#inputs-flags-and-environment-variables) uses the same names.
+
+The action reads each of these settings in this order:
+
+1. The input of the step.
+2. The `CLOUD_CACHE_*` variable.
+3. The `AWS_*` variable, for example `AWS_S3_BUCKET` or `AWS_ENDPOINT_URL_S3`.
+
+An input on one step thus overrides the job `env:` for that step only. Use the `CLOUD_CACHE_*` names, not the `AWS_*` names. The AWS CLI and the AWS SDKs also read `AWS_ENDPOINT_URL` and the `AWS_*` keys. An `aws s3 cp` step in the same job then goes to the cache endpoint with the cache key. [Inputs and Outputs](./reference.md#inputs) gives the variables of each input.
+
 ## Check that it works
 
 1. Run the workflow on the default branch. The first run has no cache. The restore step logs `Cache not found for input keys: <keys>`. The post step logs `Cache saved to S3 with key: <key>`.

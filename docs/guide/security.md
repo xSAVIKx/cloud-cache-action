@@ -73,6 +73,24 @@ If you give a job the read-only key and do not set `read-only: true`, the save g
 `AccessDenied`. The step then logs a warning that names `read-only: true`, and the job does not
 fail. In strict dual-cache mode, the step fails.
 
+## Credentials in the job `env:`
+
+The action reads the storage settings also from the `CLOUD_CACHE_*` variables, for example
+`CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY` (see
+[Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job)).
+A variable in the job `env:` goes to each step of the job. A third-party action or a `run` step
+in the job can then read the key. An input goes to the cache step only.
+
+Follow these rules:
+
+1. Give the keys as inputs on each cache step. This is the safe default.
+2. Put the keys in the job `env:` only when you trust each step of the job.
+3. Do not put a write key in the job `env:` of a job that runs pull request code.
+
+GitHub masks a secret in the log, from an input and from a variable alike. The action logs neither
+key. It removes the user part of an endpoint URL from its log lines, from an input and from a
+variable alike.
+
 ## Which S3 calls the action makes
 
 The table lists every S3 call in the code. Each row names the policy action and the feature that
