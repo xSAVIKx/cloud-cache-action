@@ -6,7 +6,7 @@ description: "The cloud-cache CLI runs the Cloud Cache Action engine in any CI s
 
 ## What it is
 
-`cloud-cache` is a command line tool. It runs the same cache engine as the GitHub Action. Use it in any CI system or on a local machine.
+`cloud-cache` is a command line tool. It runs the same cache engine as the GitHub Action. Use it in GitHub Actions, in Bitbucket Pipelines, or on a local machine. Other CI systems can use the generic mode, but the project did not test them. See [Other CI systems](#other-ci-systems-generic-mode-not-tested).
 
 The CLI has four commands. They match the action and its sub-actions: `restore`, `save`, `inspect` and `prune`. The flags have the names of the action inputs. The cache keys and the S3 object keys are the same as the keys of the action.
 
@@ -274,6 +274,160 @@ node cloud-cache.mjs save --key "$KEY" --path node_modules
 `save` takes the key and the paths from the state file of the `restore` before it. `save` skips the upload when `restore` found an exact hit. Use one state file for each cache, and for each job that runs at the same time on one machine.
 
 To save the cache when the build fails, run `cloud-cache save` in a step that always runs. The syntax depends on the CI system.
+
+## Other CI systems (generic mode, not tested)
+
+The project supports and tests two CI systems: GitHub Actions and Bitbucket Pipelines.
+
+The CLI also has a generic mode. It reads the context from the `CLOUD_CACHE_*` variables. See [Context variables](#context-variables). The generic mode works on any system that runs Node.js 24 and a shell. The project did not test the generic mode on GitLab CI, Jenkins, CircleCI or Buildkite. These samples are not tested. Check them in your own CI system before you rely on them.
+
+Each sample does these steps:
+
+1. Download `cloud-cache.mjs` and `SHA256SUMS`, and check the checksum.
+2. Run `cloud-cache restore` before the build.
+3. Run the build.
+4. Run `cloud-cache save` after the build.
+
+In each sample, replace `<version>` with the version of a release that has the `cloud-cache.mjs` asset. Each sample reads the access key and the secret key from the secret store of the CI system, in the variables `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`. The Node.js 24 runtime, `tar` and `zstd` must be available on the runner. See [Requirements](#requirements).
+
+### GitLab CI
+
+Add the two secrets as masked CI/CD variables in the project settings. Use the names `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`. GitLab gives them to the job as environment variables.
+
+```yaml
+# .gitlab-ci.yml
+build:
+  image: node:24
+  variables:
+    VERSION: "<version>"
+    CLOUD_CACHE_REPOSITORY: $CI_PROJECT_PATH
+    CLOUD_CACHE_REF: $CI_COMMIT_REF_NAME
+    CLOUD_CACHE_DEFAULT_BRANCH: $CI_DEFAULT_BRANCH
+    CLOUD_CACHE_BUCKET: my-cache-bucket
+    CLOUD_CACHE_ENDPOINT: https://s3.example.com
+  script:
+    - BASE="https://github.com/xSAVIKx/cloud-cache-action/releases/download/v${VERSION}"
+    - curl -fsSLO "${BASE}/cloud-cache.mjs"
+    - curl -fsSLO "${BASE}/SHA256SUMS"
+    - sha256sum -c SHA256SUMS
+    - node cloud-cache.mjs restore --key "deps-{hash:package-lock.json}" --restore-keys deps- --path node_modules
+    - npm ci
+    - npm test
+    - node cloud-cache.mjs save
+```
+
+### Jenkins
+
+Add the keys as one "Username with password" credential. The sample uses the credential ID `cloud-cache-s3`. The username is the access key, and the password is the secret key. `BRANCH_NAME` is set in a multibranch pipeline. Node.js 24 must be on the agent.
+
+```groovy
+// Jenkinsfile
+pipeline {
+  agent any
+  environment {
+    VERSION = '<version>'
+    CLOUD_CACHE_REPOSITORY = 'my-org/my-project'
+    CLOUD_CACHE_REF = "${env.BRANCH_NAME}"
+    CLOUD_CACHE_DEFAULT_BRANCH = 'main'
+    CLOUD_CACHE_BUCKET = 'my-cache-bucket'
+    CLOUD_CACHE_ENDPOINT = 'https://s3.example.com'
+  }
+  stages {
+    stage('Build') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'cloud-cache-s3',
+                                          usernameVariable: 'CLOUD_CACHE_ACCESS_KEY',
+                                          passwordVariable: 'CLOUD_CACHE_SECRET_KEY')]) {
+          sh '''
+            BASE="https://github.com/xSAVIKx/cloud-cache-action/releases/download/v${VERSION}"
+            curl -fsSLO "${BASE}/cloud-cache.mjs"
+            curl -fsSLO "${BASE}/SHA256SUMS"
+            sha256sum -c SHA256SUMS
+            node cloud-cache.mjs restore --key "deps-{hash:package-lock.json}" --restore-keys deps- --path node_modules
+            npm ci
+            npm test
+            node cloud-cache.mjs save
+          '''
+        }
+      }
+    }
+  }
+}
+```
+
+### CircleCI
+
+Add the two secrets as environment variables of the project, or of a context. Use the names `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`. CircleCI does not expand variables in the `environment` key. The sample sets the context variables in a shell step instead.
+
+```yaml
+# .circleci/config.yml
+version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/node:24.0
+    steps:
+      - checkout
+      - run:
+          name: Set the cache context
+          command: |
+            {
+              echo 'export CLOUD_CACHE_REPOSITORY="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"'
+              echo 'export CLOUD_CACHE_REF="$CIRCLE_BRANCH"'
+              echo 'export CLOUD_CACHE_DEFAULT_BRANCH=main'
+              echo 'export CLOUD_CACHE_BUCKET=my-cache-bucket'
+              echo 'export CLOUD_CACHE_ENDPOINT=https://s3.example.com'
+            } >> "$BASH_ENV"
+      - run:
+          name: Install cloud-cache
+          command: |
+            VERSION="<version>"
+            BASE="https://github.com/xSAVIKx/cloud-cache-action/releases/download/v${VERSION}"
+            curl -fsSLO "${BASE}/cloud-cache.mjs"
+            curl -fsSLO "${BASE}/SHA256SUMS"
+            sha256sum -c SHA256SUMS
+      - run:
+          name: Restore the cache
+          command: node cloud-cache.mjs restore --key "deps-{hash:package-lock.json}" --restore-keys deps- --path node_modules
+      - run: npm ci
+      - run: npm test
+      - run:
+          name: Save the cache
+          command: node cloud-cache.mjs save
+workflows:
+  main:
+    jobs:
+      - build:
+          context: cloud-cache
+```
+
+### Buildkite
+
+The sample reads the two secrets with `buildkite-agent secret get`. Store them as Buildkite secrets with the names `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`. You can also set them in an agent environment hook. Node.js 24 must be on the agent. In `pipeline.yml`, `$$` stops Buildkite from replacing the variable when it uploads the pipeline.
+
+```yaml
+# .buildkite/pipeline.yml
+steps:
+  - label: "Build"
+    env:
+      VERSION: "<version>"
+      CLOUD_CACHE_DEFAULT_BRANCH: main
+      CLOUD_CACHE_BUCKET: my-cache-bucket
+      CLOUD_CACHE_ENDPOINT: https://s3.example.com
+    command: |
+      export CLOUD_CACHE_REPOSITORY="$$BUILDKITE_ORGANIZATION_SLUG/$$BUILDKITE_PIPELINE_SLUG"
+      export CLOUD_CACHE_REF="$$BUILDKITE_BRANCH"
+      export CLOUD_CACHE_ACCESS_KEY="$$(buildkite-agent secret get CLOUD_CACHE_ACCESS_KEY)"
+      export CLOUD_CACHE_SECRET_KEY="$$(buildkite-agent secret get CLOUD_CACHE_SECRET_KEY)"
+      BASE="https://github.com/xSAVIKx/cloud-cache-action/releases/download/v$${VERSION}"
+      curl -fsSLO "$${BASE}/cloud-cache.mjs"
+      curl -fsSLO "$${BASE}/SHA256SUMS"
+      sha256sum -c SHA256SUMS
+      node cloud-cache.mjs restore --key "deps-{hash:package-lock.json}" --restore-keys deps- --path node_modules
+      npm ci
+      npm test
+      node cloud-cache.mjs save
+```
 
 ## Limits
 
