@@ -276,6 +276,20 @@ ${fn}(true);
     }
   });
 
+  it('makes bucket optional on all five manifests and names its variables', () => {
+    // The storage client reads CLOUD_CACHE_BUCKET, AWS_S3_BUCKET and S3_BUCKET when the input is empty.
+    for (const [file, manifest] of allManifests) {
+      const bucket = manifest.inputs[Inputs.Bucket];
+      expect({ file, required: bucket.required }).toEqual({ file, required: false });
+      for (const name of ['CLOUD_CACHE_BUCKET', 'AWS_S3_BUCKET', 'S3_BUCKET']) {
+        expect({ file, description: bucket.description }).toEqual({
+          file,
+          description: expect.stringContaining(name),
+        });
+      }
+    }
+  });
+
   it('declares the metrics outputs on the root, restore and save manifests', () => {
     for (const name of [
       Outputs.CacheRestoreDurationMs,

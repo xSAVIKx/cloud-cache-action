@@ -22,17 +22,20 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     'delete-corrupt-cache':
       'Delete the S3 object of the exact primary key when it fails the sha256 integrity check on restore, so that a later save can write a good cache.',
     'read-only': 'Restore cache but do not save cache in post step',
-    bucket: 'The S3 bucket name where cache archives are stored',
+    bucket: 'The S3 bucket name where cache archives are stored.',
     endpoint:
       'Custom S3-compatible endpoint URL (e.g., https://<account_id>.r2.cloudflarestorage.com or https://storage.googleapis.com)',
     region: 'AWS or S3 provider region (e.g., us-east-1, auto, etc.)',
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
-    'access-key': 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC)',
+    'access-key':
+      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
     accessKey: 'Alias for access-key',
-    'secret-key': 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY)',
+    'secret-key':
+      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
     secretKey: 'Alias for secret-key',
-    'session-token': 'S3 Session Token (falls back to AWS_SESSION_TOKEN)',
+    'session-token':
+      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',
@@ -87,17 +90,20 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     'delete-corrupt-cache':
       'Delete the S3 object of the exact primary key when it fails the sha256 integrity check on restore, so that a later save can write a good cache.',
     'read-only': 'Restore cache but do not save cache in post step',
-    bucket: 'The S3 bucket name where cache archives are stored',
+    bucket: 'The S3 bucket name where cache archives are stored.',
     endpoint:
       'Custom S3-compatible endpoint URL (e.g., https://<account_id>.r2.cloudflarestorage.com or https://storage.googleapis.com)',
     region: 'AWS or S3 provider region (e.g., us-east-1, auto, etc.)',
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
-    'access-key': 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC)',
+    'access-key':
+      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
     accessKey: 'Alias for access-key',
-    'secret-key': 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY)',
+    'secret-key':
+      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
     secretKey: 'Alias for secret-key',
-    'session-token': 'S3 Session Token (falls back to AWS_SESSION_TOKEN)',
+    'session-token':
+      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',
@@ -141,7 +147,7 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     enableCrossOsArchive:
       'An optional boolean when enabled, allows windows runners to restore caches that were saved on other platforms',
     'fail-on-cache-miss': 'Fail the workflow if cache entry is not found',
-    bucket: 'The S3 bucket name where cache archives are stored',
+    bucket: 'The S3 bucket name where cache archives are stored.',
     endpoint: 'Custom S3-compatible endpoint URL',
     region: 'AWS or S3 provider region',
     provider:
@@ -173,17 +179,20 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
       'Append one JSON line of timings and sizes for this step to this file (relative to the workspace)',
   },
   prune: {
-    bucket: 'The S3 bucket name where cache archives are stored',
+    bucket: 'The S3 bucket name where cache archives are stored.',
     endpoint:
       'Custom S3-compatible endpoint URL (e.g., https://<account_id>.r2.cloudflarestorage.com or https://storage.googleapis.com)',
     region: 'AWS or S3 provider region (e.g., us-east-1, auto, etc.)',
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
-    'access-key': 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC)',
+    'access-key':
+      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
     accessKey: 'Alias for access-key',
-    'secret-key': 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY)',
+    'secret-key':
+      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
     secretKey: 'Alias for secret-key',
-    'session-token': 'S3 Session Token (falls back to AWS_SESSION_TOKEN)',
+    'session-token':
+      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',

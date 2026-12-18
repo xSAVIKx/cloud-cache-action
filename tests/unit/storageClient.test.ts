@@ -127,6 +127,167 @@ describe('Storage Client Context Factory', () => {
     });
   });
 
+  describe('CLOUD_CACHE_* job variables', () => {
+    const STORAGE_ENV = [
+      'CLOUD_CACHE_BUCKET',
+      'CLOUD_CACHE_ENDPOINT',
+      'CLOUD_CACHE_REGION',
+      'CLOUD_CACHE_ACCESS_KEY',
+      'CLOUD_CACHE_SECRET_KEY',
+      'CLOUD_CACHE_SESSION_TOKEN',
+      'AWS_S3_BUCKET',
+      'S3_BUCKET',
+      'AWS_ENDPOINT_URL',
+      'AWS_ENDPOINT_URL_S3',
+      'AWS_REGION',
+      'AWS_DEFAULT_REGION',
+      'AWS_ACCESS_KEY_ID',
+      'AWS_SECRET_ACCESS_KEY',
+      'AWS_SESSION_TOKEN',
+    ];
+
+    beforeEach(() => {
+      for (const name of STORAGE_ENV) delete process.env[name];
+    });
+
+    type Ctx = ReturnType<typeof createStorageContext>;
+    const reads: Record<string, (ctx: Ctx) => Promise<string | undefined>> = {
+      bucket: async (ctx) => ctx.bucket,
+      endpoint: async (ctx) => {
+        const endpoint = await ctx.client.config.endpoint?.();
+        return endpoint && `${endpoint.protocol}//${endpoint.hostname}`;
+      },
+      region: async (ctx) => ctx.providerConfig.region,
+      'access-key': async (ctx) => (await ctx.client.config.credentials()).accessKeyId,
+      'secret-key': async (ctx) => (await ctx.client.config.credentials()).secretAccessKey,
+      'session-token': async (ctx) => (await ctx.client.config.credentials()).sessionToken,
+    };
+    /** A value for the input that tells where it came from. An endpoint must be a URL. */
+    const valueOf = (input: string, source: string): string =>
+      input === 'endpoint' ? `https://${source.toLowerCase().replace(/_/g, '-')}.test` : source;
+
+    /** The input, its CLOUD_CACHE_* variable, and its first AWS_* variable. */
+    const NAMES: [string, string, string][] = [
+      ['bucket', 'CLOUD_CACHE_BUCKET', 'AWS_S3_BUCKET'],
+      ['endpoint', 'CLOUD_CACHE_ENDPOINT', 'AWS_ENDPOINT_URL_S3'],
+      ['region', 'CLOUD_CACHE_REGION', 'AWS_REGION'],
+      ['access-key', 'CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'],
+      ['secret-key', 'CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'],
+      ['session-token', 'CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'],
+    ];
+
+    /** Inputs that make a valid context, without the input under test. */
+    const baseInputs = (without: string): Record<string, string> => {
+      const inputs: Record<string, string> = {
+        [Inputs.Bucket]: 'base-bucket',
+        [Inputs.AccessKey]: 'BASE_KEY',
+        [Inputs.SecretKey]: 'BASE_SECRET',
+      };
+      delete inputs[without];
+      return inputs;
+    };
+
+    it.each(NAMES)('reads %s from %s when the input is not set', async (input, cloud) => {
+      mockGetInput.mockImplementation(inputsOf(baseInputs(input)));
+      process.env[cloud] = valueOf(input, cloud);
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe(valueOf(input, cloud));
+    });
+
+    it.each(NAMES)('prefers the %s input over %s', async (input, cloud) => {
+      const inputs = baseInputs(input);
+      inputs[input] = valueOf(input, 'FROM_INPUT');
+      mockGetInput.mockImplementation(inputsOf(inputs));
+      process.env[cloud] = valueOf(input, cloud);
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe(valueOf(input, 'FROM_INPUT'));
+    });
+
+    it.each(NAMES)('for %s, prefers %s over %s', async (input, cloud, aws) => {
+      mockGetInput.mockImplementation(inputsOf(baseInputs(input)));
+      process.env[cloud] = valueOf(input, cloud);
+      process.env[aws] = valueOf(input, aws);
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe(valueOf(input, cloud));
+    });
+
+    it.each(NAMES)('for %s, ignores an empty %s and reads %s', async (input, cloud, aws) => {
+      mockGetInput.mockImplementation(inputsOf(baseInputs(input)));
+      process.env[cloud] = '';
+      process.env[aws] = valueOf(input, aws);
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe(valueOf(input, aws));
+    });
+
+    it.each([
+      [Inputs.AccessKeyCamel, 'access-key', 'CLOUD_CACHE_ACCESS_KEY'],
+      [Inputs.SecretKeyCamel, 'secret-key', 'CLOUD_CACHE_SECRET_KEY'],
+      [Inputs.SessionTokenCamel, 'session-token', 'CLOUD_CACHE_SESSION_TOKEN'],
+    ])('prefers the %s alias input over %s', async (alias, input, cloud) => {
+      const inputs = baseInputs(input);
+      inputs[alias] = 'FROM_ALIAS';
+      mockGetInput.mockImplementation(inputsOf(inputs));
+      process.env[cloud] = cloud;
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe('FROM_ALIAS');
+    });
+
+    it('names CLOUD_CACHE_BUCKET in the error when no bucket is set', () => {
+      expect(() => createStorageContext({ maxAttempts: 1 })).toThrow('CLOUD_CACHE_BUCKET');
+    });
+
+    it('logs no credential from the CLOUD_CACHE_* variables', () => {
+      process.env.CLOUD_CACHE_BUCKET = 'env-bucket';
+      process.env.CLOUD_CACHE_ENDPOINT = 'https://user:endpoint-password@r2.test';
+      process.env.CLOUD_CACHE_ACCESS_KEY = 'ENV_ACCESS_KEY_VALUE';
+      process.env.CLOUD_CACHE_SECRET_KEY = 'ENV_SECRET_KEY_VALUE';
+      process.env.CLOUD_CACHE_SESSION_TOKEN = 'ENV_SESSION_TOKEN_VALUE';
+      createStorageContext({ maxAttempts: 1 });
+      const logged = [...mockDebug.mock.calls, ...mockInfo.mock.calls, ...mockWarning.mock.calls]
+        .map(([message]) => message)
+        .join('\n');
+      expect(logged).toContain('r2.test');
+      for (const secret of [
+        'endpoint-password',
+        'ENV_ACCESS_KEY_VALUE',
+        'ENV_SECRET_KEY_VALUE',
+        'ENV_SESSION_TOKEN_VALUE',
+      ]) {
+        expect(logged).not.toContain(secret);
+      }
+    });
+
+    it('redacts an endpoint from CLOUD_CACHE_ENDPOINT as it redacts the input', () => {
+      const endpoint = 'https://user:endpoint-password@r2.test';
+      const debugText = (): string => mockDebug.mock.calls.map(([message]) => message).join('\n');
+
+      mockGetInput.mockImplementation(
+        inputsOf({ [Inputs.Bucket]: 'bucket', [Inputs.Endpoint]: endpoint })
+      );
+      createStorageContext({ maxAttempts: 1 });
+      const fromInput = debugText();
+
+      mockDebug.mockClear();
+      mockGetInput.mockImplementation(inputsOf({ [Inputs.Bucket]: 'bucket' }));
+      process.env.CLOUD_CACHE_ENDPOINT = endpoint;
+      createStorageContext({ maxAttempts: 1 });
+
+      expect(fromInput).toContain('r2.test');
+      expect(fromInput).not.toContain('endpoint-password');
+      expect(debugText()).toBe(fromInput);
+    });
+
+    it('warns without the value when only CLOUD_CACHE_SECRET_KEY is set', () => {
+      process.env.CLOUD_CACHE_BUCKET = 'env-bucket';
+      process.env.CLOUD_CACHE_SECRET_KEY = 'ENV_SECRET_KEY_VALUE';
+      createStorageContext({ maxAttempts: 1 });
+      expect(mockWarning).toHaveBeenCalledWith(
+        expect.stringContaining('Only one of access-key and secret-key is set')
+      );
+      expect(mockWarning.mock.calls.flat().join('\n')).not.toContain('ENV_SECRET_KEY_VALUE');
+    });
+  });
+
   describe('region redirects', () => {
     it('follows them on AWS when no endpoint is set', () => {
       delete process.env.AWS_ENDPOINT_URL;

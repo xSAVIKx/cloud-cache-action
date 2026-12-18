@@ -32,8 +32,8 @@ inputs:
 
   # S3 Storage inputs
   bucket:
-    description: 'The S3 bucket name where cache archives are stored'
-    required: true
+    description: 'The S3 bucket name where cache archives are stored. Necessary, unless CLOUD_CACHE_BUCKET, AWS_S3_BUCKET or S3_BUCKET is set.'
+    required: false
   endpoint:
     description: 'Custom S3-compatible endpoint URL'
     required: false

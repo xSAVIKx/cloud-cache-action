@@ -361,18 +361,29 @@ export interface StorageClientOptions {
 }
 
 export function createStorageContext(options: StorageClientOptions): StorageContext {
-  const bucket = getInputWithEnv(Inputs.Bucket, ['AWS_S3_BUCKET', 'S3_BUCKET']);
+  // After the input, each storage setting reads its CLOUD_CACHE_* variable, which a workflow can
+  // set one time in the job `env:`. The AWS_* variables come last, as before.
+  const bucket = getInputWithEnv(Inputs.Bucket, [
+    'CLOUD_CACHE_BUCKET',
+    'AWS_S3_BUCKET',
+    'S3_BUCKET',
+  ]);
   if (!bucket) {
     throw new Error(
-      'Bucket name is required. Please set "bucket" input or AWS_S3_BUCKET environment variable.'
+      'Bucket name is required. Please set "bucket" input or the CLOUD_CACHE_BUCKET or AWS_S3_BUCKET environment variable.'
     );
   }
 
   const endpointInput = getInputWithEnv(Inputs.Endpoint, [
+    'CLOUD_CACHE_ENDPOINT',
     'AWS_ENDPOINT_URL_S3',
     'AWS_ENDPOINT_URL',
   ]);
-  const regionInput = getInputWithEnv(Inputs.Region, ['AWS_REGION', 'AWS_DEFAULT_REGION']);
+  const regionInput = getInputWithEnv(Inputs.Region, [
+    'CLOUD_CACHE_REGION',
+    'AWS_REGION',
+    'AWS_DEFAULT_REGION',
+  ]);
   const providerInput = getHost().input(Inputs.Provider);
   if (providerInput && !isKnownProvider(providerInput)) {
     log.warning(`Unknown provider "${providerInput}"; using generic S3-compatible defaults.`);
@@ -389,15 +400,19 @@ export function createStorageContext(options: StorageClientOptions): StorageCont
     providerInput
   );
 
-  const accessKey = getInputWithEnv(Inputs.AccessKey, ['AWS_ACCESS_KEY_ID'], Inputs.AccessKeyCamel);
+  const accessKey = getInputWithEnv(
+    Inputs.AccessKey,
+    ['CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'],
+    Inputs.AccessKeyCamel
+  );
   const secretKey = getInputWithEnv(
     Inputs.SecretKey,
-    ['AWS_SECRET_ACCESS_KEY'],
+    ['CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'],
     Inputs.SecretKeyCamel
   );
   const sessionToken = getInputWithEnv(
     Inputs.SessionToken,
-    ['AWS_SESSION_TOKEN'],
+    ['CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'],
     Inputs.SessionTokenCamel
   );
 
