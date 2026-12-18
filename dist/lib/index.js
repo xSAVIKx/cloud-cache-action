@@ -6271,7 +6271,7 @@ var WriteGetObjectResponse$ = [9, n0, _WGOR,
 class CreateSessionCommand extends command(_ep4, _mw0, "CreateSession", CreateSession$) {
 }
 
-var version = "3.1191.0";
+var version = "3.1188.0";
 var packageInfo = {
 	version: version};
 
@@ -63017,6 +63017,11 @@ function runnerOs(env = process.env, platform = process.platform) {
 /***/ 6418
 (__unused_webpack_module, __webpack_exports__, __nccwpck_require__) {
 
+
+// EXPORTS
+__nccwpck_require__.d(__webpack_exports__, {
+  p: () => (/* binding */ GitHubActionsHost)
+});
 
 // EXTERNAL MODULE: external "node:os"
 var external_node_os_ = __nccwpck_require__(6674);
