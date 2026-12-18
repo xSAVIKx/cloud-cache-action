@@ -13,7 +13,7 @@ function seconds(ms: number): string {
 
 /**
  * Returns `Timings: lookup …, download … (… MiB/s), extract …, total …` for a hit, or the
- * archive and upload phases for a save. Phases a step did not measure are left out. `total` is
+ * archive and upload phases for a save. The rate is left out when the transfer is below 1 MiB. Phases a step did not measure are left out. `total` is
  * the whole step, and the transfer time includes retries. Returns undefined when the step moved
  * no bytes through S3.
  */
@@ -22,8 +22,12 @@ export function formatTimings(metrics: StepMetrics): string | undefined {
   if (transferMs === undefined || transferMs <= 0) {
     return undefined;
   }
-  const rate = `${(metrics.bytes / MiB / (transferMs / 1000)).toFixed(1)} MiB/s`;
-  const transfer = `${metrics.step === 'save' ? 'upload' : 'download'} ${seconds(transferMs)} (${rate})`;
+  // A rate for less than 1 MiB is not useful (it prints as 0.0 MiB/s), so the line leaves it out.
+  const rate =
+    metrics.bytes >= MiB
+      ? ` (${(metrics.bytes / MiB / (transferMs / 1000)).toFixed(1)} MiB/s)`
+      : '';
+  const transfer = `${metrics.step === 'save' ? 'upload' : 'download'} ${seconds(transferMs)}${rate}`;
   const parts = [
     metrics.lookupDurationMs === undefined
       ? undefined

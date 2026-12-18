@@ -3,6 +3,8 @@ import type { InputOptions } from '../ci/host';
 import { log } from '../ci/log';
 import { parseBoolean } from './bool';
 
+export { formatSize } from './formatSize';
+
 export function getInputAsArray(name: string, options?: InputOptions): string[] {
   return getHost()
     .input(name, options)
@@ -121,19 +123,6 @@ export function escapeKey(key: string): string {
     /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g,
     (char) => NAMED_ESCAPES[char] ?? `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`
   );
-}
-
-export function formatSize(bytes?: number): string {
-  if (bytes === undefined || bytes === null || isNaN(bytes)) {
-    return '0 B';
-  }
-  if (bytes === 0) return '0 B';
-
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  const unitIndex = Math.min(i, units.length - 1);
-  const size = (bytes / Math.pow(1024, unitIndex)).toFixed(2);
-  return `${size} ${units[unitIndex]}`;
 }
 
 /** Reads an optional input that must be an integer of 0 or more; empty gives undefined. */

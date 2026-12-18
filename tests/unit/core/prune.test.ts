@@ -690,10 +690,10 @@ describe('pruneCaches count and size rules', () => {
     expect(result.prunedBytes).toBe(200);
     expect(result.keptCount).toBe(2);
     const lines = mockInfo.mock.calls.map((call) => String(call[0]));
-    expect(lines).toContain(`Would prune ${MAIN_KEY('b')} (100.00 B, 60d old, age)`);
-    expect(lines).toContain(`Would prune ${FEATURE_KEY('a')} (100.00 B, 20d old, size budget)`);
+    expect(lines).toContain(`Would prune ${MAIN_KEY('b')} (100 B, 60d old, age)`);
+    expect(lines).toContain(`Would prune ${FEATURE_KEY('a')} (100 B, 20d old, size budget)`);
     expect(lines.at(-1)).toBe(
-      'Would prune 2 cache object(s) totaling 200.00 B (1 by age, 1 by size budget).'
+      'Would prune 2 cache object(s) totaling 200 B (1 by age, 1 by size budget).'
     );
     expect(deleted()).toEqual([]);
   });
@@ -707,9 +707,7 @@ describe('pruneCaches count and size rules', () => {
       { storage, template: templateFor() },
       { keepLatest: 1, maxTotalSize: 40, dryRun: true, now: NOW }
     );
-    expect(mockWarning).toHaveBeenCalledWith(
-      expect.stringContaining('60.00 B over "max-total-size"')
-    );
+    expect(mockWarning).toHaveBeenCalledWith(expect.stringContaining('60 B over "max-total-size"'));
   });
 
   it('refuses to run with no rule', async () => {

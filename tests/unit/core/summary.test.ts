@@ -51,7 +51,7 @@ describe('writeRestoreSummary / writeSaveSummary', () => {
     expect(content).toContain('Source');
     expect(content).toContain('s3');
     expect(content).toContain('Size');
-    expect(content).toContain('2.00 KB');
+    expect(content).toContain('2.0 KiB');
     expect(content).toContain('Duration');
     expect(content).toContain('1.24 s');
   });
@@ -151,7 +151,7 @@ describe('writeRestoreSummary / writeSaveSummary', () => {
     expect(content).toContain('Saved to');
     expect(content).toContain('s3, github');
     expect(content).toContain('Size');
-    expect(content).toContain('4.00 KB');
+    expect(content).toContain('4.0 KiB');
     expect(content).toContain('Duration');
     expect(content).toContain('2.00 s');
   });
@@ -319,7 +319,7 @@ describe('the Result column and the error lines', () => {
     const content = fs.readFileSync(summaryFile, 'utf8');
     expect(content).toContain(restoreHeader);
     expect(content).toContain(
-      '<tr><td>exact hit</td><td>Linux-npm-abc</td><td>Linux-npm-abc</td><td>s3</td><td>2.00 KB</td><td>0.41 s</td></tr>'
+      '<tr><td>exact hit</td><td>Linux-npm-abc</td><td>Linux-npm-abc</td><td>s3</td><td>2.0 KiB</td><td>0.41 s</td></tr>'
     );
     expect(content).not.toContain('Error:');
   });
@@ -333,7 +333,7 @@ describe('the Result column and the error lines', () => {
       size: 2048,
     });
     expect(fs.readFileSync(summaryFile, 'utf8')).toContain(
-      '<tr><td>partial hit (restore key)</td><td>Linux-npm-abc</td><td>Linux-npm-old</td><td>s3</td><td>2.00 KB</td><td>0.41 s</td></tr>'
+      '<tr><td>partial hit (restore key)</td><td>Linux-npm-abc</td><td>Linux-npm-old</td><td>s3</td><td>2.0 KiB</td><td>0.41 s</td></tr>'
     );
   });
 

@@ -62688,6 +62688,41 @@ function parseBoolean(value) {
 
 /***/ }),
 
+/***/ 8699:
+/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   X: () => (/* binding */ formatSize)
+/* harmony export */ });
+/**
+ * The one formatter for a byte size in a log line, a summary, or a CLI report. It has no imports,
+ * so any CI front end can use it.
+ */
+const SIZE_UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
+/**
+ * Formats a byte count for people. The units are binary (1 KiB is 1024 B). A value in bytes has
+ * no decimal. Any other unit has one decimal. A missing or invalid value gives `0 B`.
+ */
+function formatSize(bytes) {
+    if (bytes === undefined || bytes === null || !Number.isFinite(bytes) || bytes <= 0) {
+        return '0 B';
+    }
+    if (bytes < 1024) {
+        return `${Math.round(bytes)} B`;
+    }
+    let unitIndex = Math.min(Math.floor(Math.log2(bytes) / 10), SIZE_UNITS.length - 1);
+    let value = bytes / Math.pow(1024, unitIndex);
+    // A value such as 1023.97 KiB rounds to 1024.0. Use the next unit in that case.
+    if (value.toFixed(1) === '1024.0' && unitIndex < SIZE_UNITS.length - 1) {
+        unitIndex += 1;
+        value = bytes / Math.pow(1024, unitIndex);
+    }
+    return `${value.toFixed(1)} ${SIZE_UNITS[unitIndex]}`;
+}
+
+
+/***/ }),
+
 /***/ 632:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
@@ -62697,7 +62732,7 @@ function parseBoolean(value) {
 /* harmony export */   FR: () => (/* binding */ isValidEvent),
 /* harmony export */   Gd: () => (/* binding */ getInputAsInt),
 /* harmony export */   Js: () => (/* binding */ parseOptionalNonNegativeInt),
-/* harmony export */   Xq: () => (/* binding */ formatSize),
+/* harmony export */   Xq: () => (/* reexport safe */ _formatSize__WEBPACK_IMPORTED_MODULE_2__.X),
 /* harmony export */   jv: () => (/* binding */ escapeKey),
 /* harmony export */   of: () => (/* binding */ isExactKeyMatch),
 /* harmony export */   oh: () => (/* binding */ getInputWithEnv),
@@ -62707,7 +62742,9 @@ function parseBoolean(value) {
 /* harmony export */ });
 /* harmony import */ var _ci_host__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6068);
 /* harmony import */ var _ci_log__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(9098);
-/* harmony import */ var _bool__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(1665);
+/* harmony import */ var _bool__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(1665);
+/* harmony import */ var _formatSize__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(8699);
+
 
 
 
@@ -62723,7 +62760,7 @@ function getInputAsBool(name, defaultValue = false, options) {
     if (!value) {
         return defaultValue;
     }
-    const parsed = (0,_bool__WEBPACK_IMPORTED_MODULE_2__/* .parseBoolean */ .yG)(value);
+    const parsed = (0,_bool__WEBPACK_IMPORTED_MODULE_3__/* .parseBoolean */ .yG)(value);
     if (parsed !== undefined) {
         return parsed;
     }
@@ -62796,18 +62833,6 @@ function escapeKey(key) {
     return key.replace(
     // eslint-disable-next-line no-control-regex
     /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, (char) => NAMED_ESCAPES[char] ?? `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
-}
-function formatSize(bytes) {
-    if (bytes === undefined || bytes === null || isNaN(bytes)) {
-        return '0 B';
-    }
-    if (bytes === 0)
-        return '0 B';
-    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(1024));
-    const unitIndex = Math.min(i, units.length - 1);
-    const size = (bytes / Math.pow(1024, unitIndex)).toFixed(2);
-    return `${size} ${units[unitIndex]}`;
 }
 /** Reads an optional input that must be an integer of 0 or more; empty gives undefined. */
 function parseOptionalNonNegativeInt(raw, name) {
@@ -72566,6 +72591,8 @@ async function openObjectPartsStream(client, bucket, key, options) {
     return { body, metadata, tagCount, parts: source.parts.length };
 }
 
+// EXTERNAL MODULE: ./src/utils/formatSize.ts
+var formatSize = __nccwpck_require__(8699);
 ;// CONCATENATED MODULE: ./src/core/transferTuning.ts
 /**
  * The `transfer-tuning: auto` rules: the part size and the concurrency for one transfer, from the
@@ -72573,6 +72600,7 @@ async function openObjectPartsStream(client, bucket, key, options) {
  * from the size sweep in benchmark run 39905131759 (128, 512 and 2048 MiB on AWS S3, Cloudflare
  * R2 and Google Cloud Storage, on a 4-CPU runner); the benchmark page lists the measurements.
  */
+
 const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
 /** S3 accepts at most this many parts in one multipart upload. */
@@ -72665,14 +72693,12 @@ function budgetConcurrency(partSize, freeMemoryBytes) {
     return Math.max(1, Math.floor(memoryBudget(freeMemoryBytes) / partSize) - 1);
 }
 /**
- * `Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB`. A value that the
+ * `Transfer tuning: auto selected 16 x 16.0 MiB for the download of 2.0 GiB`. A value that the
  * workflow set is marked `(set)`. A set part size that the 10,000-part limit raised is marked
- * `(raised from the set 5 MiB)`.
+ * `(raised from the set 5.0 MiB)`.
  */
 function formatTuning(direction, settings, sizeBytes, fixed = {}) {
-    const size = sizeBytes >= GiB
-        ? `${(sizeBytes / GiB).toFixed(1)} GiB`
-        : `${(sizeBytes / MiB).toFixed(0)} MiB`;
+    const size = (0,formatSize/* formatSize */.X)(sizeBytes);
     const concurrencyMark = fixed.concurrency === undefined
         ? ''
         : settings.concurrency === fixed.concurrency
@@ -72683,8 +72709,8 @@ function formatTuning(direction, settings, sizeBytes, fixed = {}) {
         ? ''
         : settings.partSize === fixed.partSize
             ? ' (set)'
-            : ` (raised from the set ${fixed.partSize / MiB} MiB)`;
-    const partSize = `${settings.partSize / MiB} MiB${mark}`;
+            : ` (raised from the set ${(0,formatSize/* formatSize */.X)(fixed.partSize)})`;
+    const partSize = `${(0,formatSize/* formatSize */.X)(settings.partSize)}${mark}`;
     return `Transfer tuning: auto selected ${concurrency} x ${partSize} for the ${direction} of ${size}`;
 }
 
@@ -75271,7 +75297,7 @@ function timings_seconds(ms) {
 }
 /**
  * Returns `Timings: lookup …, download … (… MiB/s), extract …, total …` for a hit, or the
- * archive and upload phases for a save. Phases a step did not measure are left out. `total` is
+ * archive and upload phases for a save. The rate is left out when the transfer is below 1 MiB. Phases a step did not measure are left out. `total` is
  * the whole step, and the transfer time includes retries. Returns undefined when the step moved
  * no bytes through S3.
  */
@@ -75280,8 +75306,11 @@ function formatTimings(metrics) {
     if (transferMs === undefined || transferMs <= 0) {
         return undefined;
     }
-    const rate = `${(metrics.bytes / timings_MiB / (transferMs / 1000)).toFixed(1)} MiB/s`;
-    const transfer = `${metrics.step === 'save' ? 'upload' : 'download'} ${timings_seconds(transferMs)} (${rate})`;
+    // A rate for less than 1 MiB is not useful (it prints as 0.0 MiB/s), so the line leaves it out.
+    const rate = metrics.bytes >= timings_MiB
+        ? ` (${(metrics.bytes / timings_MiB / (transferMs / 1000)).toFixed(1)} MiB/s)`
+        : '';
+    const transfer = `${metrics.step === 'save' ? 'upload' : 'download'} ${timings_seconds(transferMs)}${rate}`;
     const parts = [
         metrics.lookupDurationMs === undefined
             ? undefined

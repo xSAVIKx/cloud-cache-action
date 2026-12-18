@@ -1328,7 +1328,7 @@ describe('saveToS3', () => {
     expect(mockCreateArchive.mock.calls[0][5]).toBe(27);
     expect(windowLines()).toEqual([
       [
-        'Memory is 1.00 GB, less than the 1.50 GB that zstd --long=30 needs. This save uses zstd --long=27. The archive can be larger, and it restores in the same way.',
+        'Memory is 1.0 GiB, less than the 1.5 GiB that zstd --long=30 needs. This save uses zstd --long=27. The archive can be larger, and it restores in the same way.',
       ],
     ]);
   });
@@ -3085,7 +3085,7 @@ describe('restoreFromS3 parallel download', () => {
     expect(mockDownloadFile).not.toHaveBeenCalled();
     expect(mockExtractArchive).toHaveBeenCalledWith(target, zstd, '/ws');
     expect(mockInfo).toHaveBeenCalledWith(
-      'Downloading 20.00 MB in 3 parts of 8.00 MB, 3 at a time'
+      'Downloading 20.0 MiB in 3 parts of 8.0 MiB, 3 at a time'
     );
   });
 
@@ -3137,7 +3137,7 @@ describe('restoreFromS3 parallel download', () => {
     const [, , , , options] = mockDownloadFileInParts.mock.calls[0];
     expect(options).toMatchObject({ size: 20 * MiB + 1, partSize: 16 * MiB, concurrency: 2 });
     expect(mockInfo).toHaveBeenCalledWith(
-      'Transfer tuning: auto selected 2 x 16 MiB for the download of 20 MiB'
+      'Transfer tuning: auto selected 2 x 16.0 MiB for the download of 20.0 MiB'
     );
   });
 
@@ -3206,7 +3206,7 @@ describe('restoreFromS3 parallel download', () => {
     const [, , , , settings] = mockUploadFile.mock.calls[0];
     expect(settings).toEqual({ concurrency: 16, partSize: 16 * MiB });
     expect(mockInfo).toHaveBeenCalledWith(
-      'Transfer tuning: auto selected 16 x 16 MiB for the upload of 128 MiB'
+      'Transfer tuning: auto selected 16 x 16.0 MiB for the upload of 128.0 MiB'
     );
   });
 
@@ -3224,7 +3224,7 @@ describe('restoreFromS3 parallel download', () => {
     // 1 GiB budget / 64 MiB parts = 16 parts, one of them read ahead.
     expect(settings).toEqual({ concurrency: 15, partSize: 64 * MiB });
     expect(mockInfo).toHaveBeenCalledWith(
-      'Transfer tuning: auto selected 15 x 64 MiB (set) for the upload of 2.0 GiB'
+      'Transfer tuning: auto selected 15 x 64.0 MiB (set) for the upload of 2.0 GiB'
     );
   });
 
@@ -3298,7 +3298,7 @@ describe('restoreFromS3 parallel download', () => {
       const [, , , , settings] = mockUploadFile.mock.calls[0];
       expect(settings).toEqual({ concurrency: 8, partSize: 7 * MiB });
       expect(partLimitWarning()).toEqual([
-        'Input "upload-chunk-size" is 5.00 MB, so the 60.00 GB archive needs more than 10,000 parts, the S3 limit; using 7.00 MB.',
+        'Input "upload-chunk-size" is 5.0 MiB, so the 60.0 GiB archive needs more than 10,000 parts, the S3 limit; using 7.0 MiB.',
       ]);
     });
 
@@ -3316,10 +3316,10 @@ describe('restoreFromS3 parallel download', () => {
       const [, , , , settings] = mockUploadFile.mock.calls[0];
       expect(settings).toEqual({ concurrency: 16, partSize: 7 * MiB });
       expect(partLimitWarning()).toEqual([
-        'Input "upload-chunk-size" is 5.00 MB, so the 60.00 GB archive needs more than 10,000 parts, the S3 limit; using 7.00 MB.',
+        'Input "upload-chunk-size" is 5.0 MiB, so the 60.0 GiB archive needs more than 10,000 parts, the S3 limit; using 7.0 MiB.',
       ]);
       expect(mockInfo).toHaveBeenCalledWith(
-        'Transfer tuning: auto selected 16 x 7 MiB (raised from the set 5 MiB) for the upload of 60.0 GiB'
+        'Transfer tuning: auto selected 16 x 7.0 MiB (raised from the set 5.0 MiB) for the upload of 60.0 GiB'
       );
     });
 
@@ -3329,7 +3329,7 @@ describe('restoreFromS3 parallel download', () => {
       const [, , , , settings] = mockUploadFile.mock.calls[0];
       expect(settings).toEqual({ concurrency: 8, partSize: 72 * MiB });
       expect(partLimitWarning()).toEqual([
-        'The upload part size is 64.00 MB, so the 700.00 GB archive needs more than 10,000 parts, the S3 limit; using 72.00 MB.',
+        'The upload part size is 64.0 MiB, so the 700.0 GiB archive needs more than 10,000 parts, the S3 limit; using 72.0 MiB.',
       ]);
     });
 
@@ -3366,7 +3366,7 @@ describe('restoreFromS3 parallel download', () => {
       );
       expect(outcome).toMatchObject({ kind: 'error' });
       expect((outcome as { error: Error }).error.message).toBe(
-        'The 200.00 GB archive needs upload parts of at least 20.48 MB to stay within the S3 limit of 10,000 parts, but provider "seaweedfs" accepts at most 16.00 MB in one part. The save stops before the upload.'
+        'The 200.0 GiB archive needs upload parts of at least 20.5 MiB to stay within the S3 limit of 10,000 parts, but provider "seaweedfs" accepts at most 16.0 MiB in one part. The save stops before the upload.'
       );
       expect(mockUploadFile).not.toHaveBeenCalled();
     });
@@ -3407,7 +3407,7 @@ describe('restoreFromS3 parallel download', () => {
         inBudget(settings as unknown as { concurrency: number; partSize: number }, 128 * MiB)
       ).toBe(true);
       expect(partLimitWarning()).toEqual([
-        'Input "upload-chunk-size" is 5.00 MB, so the 100.00 GB archive needs more than 10,000 parts, the S3 limit; using 11.00 MB, 10 at a time instead of 32 to stay within the 128.00 MB memory budget.',
+        'Input "upload-chunk-size" is 5.0 MiB, so the 100.0 GiB archive needs more than 10,000 parts, the S3 limit; using 11.0 MiB, 10 at a time instead of 32 to stay within the 128.0 MiB memory budget.',
       ]);
     });
 
@@ -3423,7 +3423,7 @@ describe('restoreFromS3 parallel download', () => {
         inBudget(settings as unknown as { concurrency: number; partSize: number }, 1024 * MiB)
       ).toBe(true);
       expect(partLimitWarning()).toEqual([
-        'The upload part size is 64.00 MB, so the 1.00 TB archive needs more than 10,000 parts, the S3 limit; using 105.00 MB, 8 at a time instead of 32 to stay within the 1.00 GB memory budget.',
+        'The upload part size is 64.0 MiB, so the 1.0 TiB archive needs more than 10,000 parts, the S3 limit; using 105.0 MiB, 8 at a time instead of 32 to stay within the 1.0 GiB memory budget.',
       ]);
     });
 
@@ -3444,10 +3444,10 @@ describe('restoreFromS3 parallel download', () => {
         inBudget(settings as unknown as { concurrency: number; partSize: number }, 1024 * MiB)
       ).toBe(true);
       expect(mockInfo).toHaveBeenCalledWith(
-        'Transfer tuning: auto selected 3 (lowered from the set 32) x 210 MiB for the upload of 2048.0 GiB'
+        'Transfer tuning: auto selected 3 (lowered from the set 32) x 210.0 MiB for the upload of 2.0 TiB'
       );
       expect(partLimitWarning()).toEqual([
-        'The upload part size is 32.00 MB, so the 2.00 TB archive needs more than 10,000 parts, the S3 limit; using 210.00 MB, 3 at a time instead of 32 to stay within the 1.00 GB memory budget.',
+        'The upload part size is 32.0 MiB, so the 2.0 TiB archive needs more than 10,000 parts, the S3 limit; using 210.0 MiB, 3 at a time instead of 32 to stay within the 1.0 GiB memory budget.',
       ]);
     });
 
@@ -3482,7 +3482,7 @@ describe('restoreFromS3 parallel download', () => {
       mockGetArchiveSize.mockReturnValue(50 * 1024 * 1024 * MiB);
       const outcome = await saveToS3(tier(), 'k', ['node_modules']);
       expect((outcome as { error: Error }).error.message).toBe(
-        'The 50.00 TB archive needs upload parts of at least 5.12 GB to stay within the S3 limit of 10,000 parts, but S3 accepts at most 5.00 GB in one part. The save stops before the upload.'
+        'The 50.0 TiB archive needs upload parts of at least 5.1 GiB to stay within the S3 limit of 10,000 parts, but S3 accepts at most 5.0 GiB in one part. The save stops before the upload.'
       );
       expect(mockUploadFile).not.toHaveBeenCalled();
     });

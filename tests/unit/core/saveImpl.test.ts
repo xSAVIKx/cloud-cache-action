@@ -166,7 +166,7 @@ describe('saveImpl', () => {
       const timingLines = mockInfo.mock.calls.filter(([line]) => line.startsWith('Timings: '));
       expect(timingLines).toHaveLength(1);
       expect(timingLines[0][0]).toMatch(
-        /^Timings: archive 0\.02 s, upload 0\.01 s \(.+ MiB\/s\), total \d+\.\d{2} s$/
+        /^Timings: archive 0\.02 s, upload 0\.01 s, total \d+\.\d{2} s$/
       );
     });
 

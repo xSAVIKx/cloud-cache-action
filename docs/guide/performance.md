@@ -202,7 +202,7 @@ and the provider:
 - A streaming save does not know the archive size in advance, so it keeps the fixed settings.
   When a streaming save falls back to file mode, the file-mode save is tuned.
 - The step logs the selection, for example
-  `Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB`. A value that you
+  `Transfer tuning: auto selected 16 x 16.0 MiB for the download of 2.0 GiB`. A value that you
   set is marked `(set)`.
 - The default is `transfer-tuning: fixed`, which does not change the settings.
 

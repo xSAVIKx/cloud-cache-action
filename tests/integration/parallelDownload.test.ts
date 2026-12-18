@@ -214,7 +214,7 @@ describe('parallel download', () => {
       const size = Number(outputs['cache-size']);
       const parts = Math.ceil(size / MiB);
       expect(parts).toBeGreaterThanOrEqual(4);
-      expect(log).toContain(`in ${parts} parts of 1.00 MB, 3 at a time`);
+      expect(log).toContain(`in ${parts} parts of 1.0 MiB, 3 at a time`);
       expect(log).not.toContain('does not support ranged GET');
       expect(metricsLine(log)).toMatchObject({
         outcome: 'hit',

@@ -202,28 +202,28 @@ describe('minUploadPartSize', () => {
 describe('formatTuning', () => {
   it('names the settings, the direction and the size', () => {
     expect(formatTuning('download', { concurrency: 16, partSize: 16 * MiB }, 2 * GiB)).toBe(
-      'Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB'
+      'Transfer tuning: auto selected 16 x 16.0 MiB for the download of 2.0 GiB'
     );
     expect(formatTuning('upload', { concurrency: 16, partSize: 16 * MiB }, 128 * MiB)).toBe(
-      'Transfer tuning: auto selected 16 x 16 MiB for the upload of 128 MiB'
+      'Transfer tuning: auto selected 16 x 16.0 MiB for the upload of 128.0 MiB'
     );
   });
 
   it('marks the values that the workflow set', () => {
     expect(
       formatTuning('download', { concurrency: 5, partSize: 16 * MiB }, 2 * GiB, { concurrency: 5 })
-    ).toBe('Transfer tuning: auto selected 5 (set) x 16 MiB for the download of 2.0 GiB');
+    ).toBe('Transfer tuning: auto selected 5 (set) x 16.0 MiB for the download of 2.0 GiB');
     expect(
       formatTuning('upload', { concurrency: 7, partSize: 128 * MiB }, 2 * GiB, {
         partSize: 128 * MiB,
       })
-    ).toBe('Transfer tuning: auto selected 7 x 128 MiB (set) for the upload of 2.0 GiB');
+    ).toBe('Transfer tuning: auto selected 7 x 128.0 MiB (set) for the upload of 2.0 GiB');
     expect(
       formatTuning('upload', { concurrency: 16, partSize: 7 * MiB }, 60 * GiB, {
         partSize: 5 * MiB,
       })
     ).toBe(
-      'Transfer tuning: auto selected 16 x 7 MiB (raised from the set 5 MiB) for the upload of 60.0 GiB'
+      'Transfer tuning: auto selected 16 x 7.0 MiB (raised from the set 5.0 MiB) for the upload of 60.0 GiB'
     );
   });
 
@@ -237,6 +237,11 @@ describe('formatTuning', () => {
     );
     const imports = source.split('\n').filter((line) => /^import\s/.test(line));
     expect(imports.length).toBeGreaterThan(0);
-    expect(imports.every((line) => line.startsWith('import type '))).toBe(true);
+    // The one allowed value import is the formatter, which has no imports of its own.
+    expect(
+      imports.every(
+        (line) => line.startsWith('import type ') || line.endsWith("from '../utils/formatSize';")
+      )
+    ).toBe(true);
   });
 });

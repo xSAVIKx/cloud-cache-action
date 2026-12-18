@@ -6,6 +6,7 @@
  */
 
 import type { StorageProvider } from '../storage/providers';
+import { formatSize } from '../utils/formatSize';
 
 const MiB = 1024 * 1024;
 const GiB = 1024 * MiB;
@@ -131,9 +132,9 @@ export function budgetConcurrency(partSize: number, freeMemoryBytes: number): nu
 }
 
 /**
- * `Transfer tuning: auto selected 16 x 16 MiB for the download of 2.0 GiB`. A value that the
+ * `Transfer tuning: auto selected 16 x 16.0 MiB for the download of 2.0 GiB`. A value that the
  * workflow set is marked `(set)`. A set part size that the 10,000-part limit raised is marked
- * `(raised from the set 5 MiB)`.
+ * `(raised from the set 5.0 MiB)`.
  */
 export function formatTuning(
   direction: 'upload' | 'download',
@@ -141,10 +142,7 @@ export function formatTuning(
   sizeBytes: number,
   fixed: Partial<TransferSettings> = {}
 ): string {
-  const size =
-    sizeBytes >= GiB
-      ? `${(sizeBytes / GiB).toFixed(1)} GiB`
-      : `${(sizeBytes / MiB).toFixed(0)} MiB`;
+  const size = formatSize(sizeBytes);
   const concurrencyMark =
     fixed.concurrency === undefined
       ? ''
@@ -157,7 +155,7 @@ export function formatTuning(
       ? ''
       : settings.partSize === fixed.partSize
         ? ' (set)'
-        : ` (raised from the set ${fixed.partSize / MiB} MiB)`;
-  const partSize = `${settings.partSize / MiB} MiB${mark}`;
+        : ` (raised from the set ${formatSize(fixed.partSize)})`;
+  const partSize = `${formatSize(settings.partSize)}${mark}`;
   return `Transfer tuning: auto selected ${concurrency} x ${partSize} for the ${direction} of ${size}`;
 }

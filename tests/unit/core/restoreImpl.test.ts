@@ -840,7 +840,7 @@ describe('restoreImpl', () => {
     const timingLines = mockCoreInfo.mock.calls.filter(([line]) => line.startsWith('Timings: '));
     expect(timingLines).toHaveLength(1);
     expect(timingLines[0][0]).toMatch(
-      /^Timings: lookup 0\.03 s, download 0\.01 s \(.+ MiB\/s\), extract 0\.04 s, total \d+\.\d{2} s$/
+      /^Timings: lookup 0\.03 s, download 0\.01 s, extract 0\.04 s, total \d+\.\d{2} s$/
     );
   });
 

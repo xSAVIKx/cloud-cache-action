@@ -17,6 +17,27 @@ const sample = (overrides: Partial<StepMetrics> = {}): StepMetrics => ({
 });
 
 describe('formatTimings', () => {
+  it('leaves out the rate when the transfer is smaller than 1 MiB', () => {
+    expect(
+      formatTimings(
+        sample({
+          step: 'save',
+          outcome: 'saved',
+          bytes: 254,
+          archiveDurationMs: 50,
+          transferDurationMs: 210,
+          durationMs: 310,
+        })
+      )
+    ).toBe('Timings: archive 0.05 s, upload 0.21 s, total 0.31 s');
+  });
+
+  it('prints the rate for a transfer of exactly 1 MiB', () => {
+    expect(formatTimings(sample({ bytes: MiB, transferDurationMs: 1000 }))).toContain(
+      'download 1.00 s (1.0 MiB/s)'
+    );
+  });
+
   it('lists the restore phases with the download rate', () => {
     expect(formatTimings(sample({ lookupDurationMs: 210, extractDurationMs: 1020 }))).toBe(
       'Timings: lookup 0.21 s, download 3.20 s (160.0 MiB/s), extract 1.02 s, total 4.50 s'

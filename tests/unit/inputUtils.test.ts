@@ -170,11 +170,33 @@ describe('Input Utilities', () => {
     });
 
     it('formats bytes, KB, MB, GB, TB appropriately', () => {
-      expect(formatSize(512)).toBe('512.00 B');
-      expect(formatSize(1024)).toBe('1.00 KB');
-      expect(formatSize(1024 * 1024 * 5.5)).toBe('5.50 MB');
-      expect(formatSize(1024 * 1024 * 1024 * 2.25)).toBe('2.25 GB');
-      expect(formatSize(1024 * 1024 * 1024 * 1024 * 3.1)).toBe('3.10 TB');
+      expect(formatSize(1)).toBe('1 B');
+      expect(formatSize(254)).toBe('254 B');
+      expect(formatSize(512)).toBe('512 B');
+      expect(formatSize(1023)).toBe('1023 B');
+      expect(formatSize(1024)).toBe('1.0 KiB');
+      expect(formatSize(1536)).toBe('1.5 KiB');
+      expect(formatSize(1024 * 1024 * 5.5)).toBe('5.5 MiB');
+      expect(formatSize(32 * 1024 * 1024)).toBe('32.0 MiB');
+      expect(formatSize(1024 * 1024 * 1024 * 2.25)).toBe('2.3 GiB');
+      expect(formatSize(1024 * 1024 * 1024 * 1024 * 3.1)).toBe('3.1 TiB');
+      expect(formatSize(1024 ** 5)).toBe('1024.0 TiB');
+    });
+
+    it('uses the next unit when a value rounds up to 1024', () => {
+      expect(formatSize(1024 * 1024 - 1)).toBe('1.0 MiB');
+      expect(formatSize(1024 * 1023.96)).toBe('1.0 MiB');
+    });
+
+    it('rounds to one decimal', () => {
+      expect(formatSize(1024 * 1.04)).toBe('1.0 KiB');
+      expect(formatSize(1024 * 1.06)).toBe('1.1 KiB');
+      expect(formatSize(100 * 1024 * 1024 + 51 * 1024)).toBe('100.0 MiB');
+    });
+
+    it('gives 0 B for a negative or infinite value', () => {
+      expect(formatSize(-5)).toBe('0 B');
+      expect(formatSize(Infinity)).toBe('0 B');
     });
   });
 });
