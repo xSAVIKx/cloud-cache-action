@@ -21,6 +21,10 @@ hero:
       link: /providers/
 
 features:
+  - title: Your bucket, your limits
+    details: The GitHub Actions cache gives each repository 10 GB and removes entries that no job used for 7 days. Your bucket has the limits and the prices of your storage provider.
+    link: /guide/comparison
+    linkText: Compare with actions/cache
   - title: Same inputs as actions/cache
     details: The inputs, outputs, key matching and branch isolation of actions/cache v4 to v6, on the Node 24 runtime. Change the uses line, add a bucket, and keep your keys.
     link: /guide/migration
@@ -37,10 +41,6 @@ features:
     details: A sha256 checksum on every save, verified on restore. Conditional writes stop two concurrent saves of one key from overwriting each other.
     link: /guide/storage
     linkText: How caches are stored
-  - title: Full cache lifecycle
-    details: Package manager presets, separate restore and save actions, scheduled pruning, lookup inspection, metrics, and dual caching with the GitHub Actions cache.
-    link: /guide/presets
-    linkText: Cache presets
   - title: CLI for other CI systems
     details: The cloud-cache command runs the same cache engine outside GitHub Actions, with the same flags as the action inputs.
     link: /guide/cli
