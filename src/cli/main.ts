@@ -233,9 +233,11 @@ async function runOnHost(
       ? setupBitbucketOidc({
           env: process.env,
           roleArn: args.roleArn,
+          // GenericHost does not read CLOUD_CACHE_ACCESS_KEY as an input, so check it here.
           hasAccessKey:
             host.input('access-key') !== '' ||
             host.input('accessKey') !== '' ||
+            !!process.env.CLOUD_CACHE_ACCESS_KEY?.trim() ||
             !!process.env.AWS_ACCESS_KEY_ID,
           log: host.log,
         })

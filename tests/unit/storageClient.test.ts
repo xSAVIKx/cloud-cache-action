@@ -290,7 +290,9 @@ describe('Storage Client Context Factory', () => {
 
       it('does not pair CLOUD_CACHE_SECRET_KEY with AWS_ACCESS_KEY_ID', async () => {
         const ctx = run({}, { CLOUD_CACHE_SECRET_KEY: 'CC_SECRET', ...AWS_SET });
-        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        expect(mockWarning).toHaveBeenCalledWith(
+          expect.stringContaining('CLOUD_CACHE_SECRET_KEY is set without CLOUD_CACHE_ACCESS_KEY')
+        );
         // The SDK default chain then reads the AWS_* set from the environment, as one set.
         await expect(credentialsOf(ctx)).resolves.toEqual({
           accessKeyId: 'AWS_KEY',
@@ -301,17 +303,32 @@ describe('Storage Client Context Factory', () => {
 
       it('does not pair CLOUD_CACHE_ACCESS_KEY with AWS_SECRET_ACCESS_KEY', async () => {
         const ctx = run({}, { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', ...AWS_SET });
-        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        expect(mockWarning).toHaveBeenCalledWith(
+          expect.stringContaining('CLOUD_CACHE_ACCESS_KEY is set without CLOUD_CACHE_SECRET_KEY')
+        );
+        expect(mockWarning).not.toHaveBeenCalledWith(ONLY_ONE);
         await expect(credentialsOf(ctx)).resolves.toMatchObject({ accessKeyId: 'AWS_KEY' });
       });
 
-      it('does not fill a single key input from the CLOUD_CACHE_* variables', async () => {
+      it('fills a single key input from AWS_*, not from CLOUD_CACHE_*', async () => {
         const ctx = run({ [Inputs.AccessKey]: 'IN_KEY' }, { ...CLOUD_PAIR, ...AWS_SET });
-        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
-        await expect(credentialsOf(ctx)).resolves.toMatchObject({
-          accessKeyId: 'AWS_KEY',
+        expect(mockWarning).not.toHaveBeenCalled();
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'IN_KEY',
           secretAccessKey: 'AWS_SECRET',
+          sessionToken: 'AWS_TOKEN',
         });
+      });
+
+      it('ignores the session-token input with the CLOUD_CACHE_* key pair', async () => {
+        const ctx = run({ [Inputs.SessionToken]: 'IN_TOKEN' }, { ...CLOUD_PAIR, ...AWS_SET });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'CC_KEY',
+          secretAccessKey: 'CC_SECRET',
+          sessionToken: undefined,
+        });
+        expect(mockWarning).toHaveBeenCalledWith(expect.stringContaining('ignoring session-token'));
+        expect(mockWarning.mock.calls.flat().join('\n')).not.toContain('IN_TOKEN');
       });
 
       it('takes the key inputs over the CLOUD_CACHE_* set, without its token', async () => {
@@ -348,9 +365,7 @@ describe('Storage Client Context Factory', () => {
         });
       });
 
-      // main sent AWS_SESSION_TOKEN with the key inputs, and the session-token description says
-      // that it falls back to AWS_SESSION_TOKEN. The input set keeps this fallback.
-      it('sends AWS_SESSION_TOKEN with the key inputs, as main does', async () => {
+      it('sends AWS_SESSION_TOKEN with the key inputs', async () => {
         const ctx = run(INPUT_PAIR, { AWS_SESSION_TOKEN: 'AWS_TOKEN' });
         await expect(credentialsOf(ctx)).resolves.toEqual({
           accessKeyId: 'IN_KEY',
@@ -371,20 +386,63 @@ describe('Storage Client Context Factory', () => {
         );
       });
 
-      it('does not send the session-token input with the AWS_* key pair', async () => {
-        const ctx = run(
-          { [Inputs.SessionToken]: 'IN_TOKEN' },
-          { AWS_ACCESS_KEY_ID: 'AWS_KEY', AWS_SECRET_ACCESS_KEY: 'AWS_SECRET' }
-        );
-        await expect(credentialsOf(ctx)).resolves.toEqual({
-          accessKeyId: 'AWS_KEY',
-          secretAccessKey: 'AWS_SECRET',
-          sessionToken: undefined,
+      // The inputs and the AWS_* variables mix value by value. Setups that work with this stay.
+      describe('mixed inputs and AWS_* variables', () => {
+        it('sends the session-token input with the AWS_* key pair', async () => {
+          const ctx = run(
+            { [Inputs.SessionToken]: 'IN_TOKEN' },
+            { AWS_ACCESS_KEY_ID: 'AWS_KEY', AWS_SECRET_ACCESS_KEY: 'AWS_SECRET' }
+          );
+          await expect(credentialsOf(ctx)).resolves.toEqual({
+            accessKeyId: 'AWS_KEY',
+            secretAccessKey: 'AWS_SECRET',
+            sessionToken: 'IN_TOKEN',
+          });
+          expect(mockWarning).not.toHaveBeenCalled();
         });
-        expect(mockWarning).toHaveBeenCalledWith(
-          expect.stringContaining('session-token is set without')
-        );
-        expect(mockWarning.mock.calls.flat().join('\n')).not.toContain('IN_TOKEN');
+
+        it('sends the access-key input with AWS_SECRET_ACCESS_KEY', async () => {
+          const ctx = run(
+            { [Inputs.AccessKey]: 'IN_KEY' },
+            { AWS_SECRET_ACCESS_KEY: 'AWS_SECRET' }
+          );
+          await expect(credentialsOf(ctx)).resolves.toEqual({
+            accessKeyId: 'IN_KEY',
+            secretAccessKey: 'AWS_SECRET',
+            sessionToken: undefined,
+          });
+          expect(mockWarning).not.toHaveBeenCalled();
+        });
+
+        it('sends the secret-key input with AWS_ACCESS_KEY_ID and AWS_SESSION_TOKEN', async () => {
+          const ctx = run(
+            { [Inputs.SecretKey]: 'IN_SECRET' },
+            { AWS_ACCESS_KEY_ID: 'AWS_KEY', AWS_SESSION_TOKEN: 'AWS_TOKEN' }
+          );
+          await expect(credentialsOf(ctx)).resolves.toEqual({
+            accessKeyId: 'AWS_KEY',
+            secretAccessKey: 'IN_SECRET',
+            sessionToken: 'AWS_TOKEN',
+          });
+        });
+
+        it('fills a key input from AWS_* also when the CLOUD_CACHE_* pair is set', async () => {
+          const ctx = run(
+            { [Inputs.SecretKey]: 'IN_SECRET' },
+            { ...CLOUD_PAIR, CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN', ...AWS_SET }
+          );
+          await expect(credentialsOf(ctx)).resolves.toEqual({
+            accessKeyId: 'AWS_KEY',
+            secretAccessKey: 'IN_SECRET',
+            sessionToken: 'AWS_TOKEN',
+          });
+          expect(mockWarning).not.toHaveBeenCalled();
+        });
+
+        it('warns for one key input when AWS_* has no partner', () => {
+          run({ [Inputs.AccessKey]: 'IN_KEY' }, {});
+          expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        });
       });
 
       it('trims the CLOUD_CACHE_* keys', async () => {
@@ -462,7 +520,7 @@ describe('Storage Client Context Factory', () => {
       process.env.CLOUD_CACHE_SECRET_KEY = 'ENV_SECRET_KEY_VALUE';
       createStorageContext({ maxAttempts: 1 });
       expect(mockWarning).toHaveBeenCalledWith(
-        expect.stringContaining('Only one of access-key and secret-key is set')
+        expect.stringContaining('CLOUD_CACHE_SECRET_KEY is set without CLOUD_CACHE_ACCESS_KEY')
       );
       expect(mockWarning.mock.calls.flat().join('\n')).not.toContain('ENV_SECRET_KEY_VALUE');
     });

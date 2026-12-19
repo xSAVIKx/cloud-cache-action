@@ -121,13 +121,14 @@ describe('CLI flag help', () => {
           const inputs = { ...base };
           delete inputs[name];
           const value = name === 'endpoint' ? 'https://s3.example.test' : `env-${envName}`;
-          // The key pair resolves as one set, so the env var of a key needs its partner.
+          // The CLOUD_CACHE_* credentials are one set, read only without a key flag. Thus a
+          // CLOUD_CACHE_* credential needs both CLOUD_CACHE_* keys and no key flag.
           const partner: Record<string, string> = {};
-          if (name === 'access-key' || name === 'secret-key') {
+          if (envName.startsWith('CLOUD_CACHE_')) {
             delete inputs['access-key'];
             delete inputs['secret-key'];
-            partner.AWS_ACCESS_KEY_ID = 'env-partner';
-            partner.AWS_SECRET_ACCESS_KEY = 'env-partner';
+            partner.CLOUD_CACHE_ACCESS_KEY = 'env-partner';
+            partner.CLOUD_CACHE_SECRET_KEY = 'env-partner';
           }
           setHost(
             new GenericHost({
@@ -144,5 +145,61 @@ describe('CLI flag help', () => {
     } finally {
       setHost(undefined);
     }
+  });
+
+  describe('the CLOUD_CACHE_* credentials on the CLI', () => {
+    const credentialsOf = async (
+      inputs: Record<string, string>,
+      env: Record<string, string>
+    ): Promise<{ accessKeyId?: string; secretAccessKey?: string; sessionToken?: string }> => {
+      setHost(
+        new GenericHost({
+          inputs: { bucket: 'flag-bucket', ...inputs },
+          defaults: {},
+          env: { CLOUD_CACHE_REPOSITORY: 'o/r', ...env },
+          stateFile: path.join(ROOT, 'no-such-state.json'),
+        })
+      );
+      try {
+        const ctx = createStorageContext({ maxAttempts: 1 });
+        if (!ctx.client.config.credentials) return {};
+        const { accessKeyId, secretAccessKey, sessionToken } =
+          await ctx.client.config.credentials();
+        return { accessKeyId, secretAccessKey, sessionToken };
+      } finally {
+        setHost(undefined);
+      }
+    };
+    const AWS_SET = {
+      AWS_ACCESS_KEY_ID: 'AWS_KEY',
+      AWS_SECRET_ACCESS_KEY: 'AWS_SECRET',
+      AWS_SESSION_TOKEN: 'AWS_TOKEN',
+    };
+
+    it('does not send AWS_SESSION_TOKEN with a CLOUD_CACHE_* key pair', async () => {
+      await expect(
+        credentialsOf(
+          {},
+          { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', CLOUD_CACHE_SECRET_KEY: 'CC_SECRET', ...AWS_SET }
+        )
+      ).resolves.toEqual({
+        accessKeyId: 'CC_KEY',
+        secretAccessKey: 'CC_SECRET',
+        sessionToken: undefined,
+      });
+    });
+
+    it('sends AWS_SESSION_TOKEN with the key flags', async () => {
+      await expect(
+        credentialsOf(
+          { 'access-key': 'FLAG_KEY', 'secret-key': 'FLAG_SECRET' },
+          { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', CLOUD_CACHE_SECRET_KEY: 'CC_SECRET', ...AWS_SET }
+        )
+      ).resolves.toEqual({
+        accessKeyId: 'FLAG_KEY',
+        secretAccessKey: 'FLAG_SECRET',
+        sessionToken: 'AWS_TOKEN',
+      });
+    });
   });
 });

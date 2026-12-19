@@ -60,19 +60,19 @@ inputs:
     description: 'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator'
     required: false
   access-key:
-    description: 'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)'
+    description: 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)'
     required: false
   accessKey:
     description: 'Alias for access-key'
     required: false
   secret-key:
-    description: 'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)'
+    description: 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)'
     required: false
   secretKey:
     description: 'Alias for secret-key'
     required: false
   session-token:
-    description: 'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)'
+    description: 'S3 Session Token (falls back to AWS_SESSION_TOKEN; with the CLOUD_CACHE_* set, only CLOUD_CACHE_SESSION_TOKEN)'
     required: false
   sessionToken:
     description: 'Alias for session-token'

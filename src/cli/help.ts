@@ -1,3 +1,4 @@
+import { CLOUD_CACHE_CREDENTIAL_ENV } from '../constants';
 import { CLI_FLAGS } from './args';
 import { BOOLEAN_INPUTS, type CliCommand, INPUT_DEFAULTS, MULTILINE_INPUTS } from './defaults';
 import { FLAG_DESCRIPTIONS } from './flagDescriptions';
@@ -80,16 +81,18 @@ const GROUP_TITLES: Record<FlagGroup, string> = {
 };
 
 /**
- * Env vars that hold the context of the run. GenericHost does not read an input from them, so the
- * prune input `ref` reads only its flag. The same list is in src/ci/generic.ts.
+ * Env vars that GenericHost does not read as an input. The context vars hold the context of the
+ * run, so the prune input `ref` reads only its flag. The storage client reads the credential vars
+ * as one set (FALLBACK_ENV). The same list is in src/ci/generic.ts.
  */
-const CONTEXT_ENV_NAMES: ReadonlySet<string> = new Set([
+const NOT_INPUT_ENV_NAMES: ReadonlySet<string> = new Set([
   'CLOUD_CACHE_REF',
   'CLOUD_CACHE_REPOSITORY',
   'CLOUD_CACHE_BASE_REF',
   'CLOUD_CACHE_DEFAULT_BRANCH',
   'CLOUD_CACHE_WORKSPACE',
   'CLOUD_CACHE_EVENT_NAME',
+  ...CLOUD_CACHE_CREDENTIAL_ENV,
 ]);
 
 /**
@@ -100,10 +103,14 @@ export const FALLBACK_ENV: Readonly<Record<string, readonly string[]>> = {
   bucket: ['AWS_S3_BUCKET', 'S3_BUCKET'],
   endpoint: ['AWS_ENDPOINT_URL_S3', 'AWS_ENDPOINT_URL'],
   region: ['AWS_REGION', 'AWS_DEFAULT_REGION'],
-  'access-key': ['AWS_ACCESS_KEY_ID'],
-  'secret-key': ['AWS_SECRET_ACCESS_KEY'],
-  'session-token': ['AWS_SESSION_TOKEN'],
+  'access-key': ['CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'],
+  'secret-key': ['CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'],
+  'session-token': ['CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'],
 };
+
+const CREDENTIAL_NOTE =
+  'CLOUD_CACHE_ACCESS_KEY, CLOUD_CACHE_SECRET_KEY and CLOUD_CACHE_SESSION_TOKEN are one set. ' +
+  'When no key flag is set and the set has a key, all three values come from the set, not from AWS_*.';
 
 const GITHUB_ONLY =
   'GitHub Actions only: the CLI has no GitHub Actions cache service. Do not set it on the CLI.';
@@ -127,6 +134,9 @@ export const CLI_NOTES: Readonly<Record<string, string>> = {
   'scoped-to-repository': 'On the CLI, the repository comes from CLOUD_CACHE_REPOSITORY.',
   's3-key-pattern': 'On the CLI, ${GITHUB_REPOSITORY} is the value of CLOUD_CACHE_REPOSITORY.',
   enableCrossOsArchive: 'On the CLI, this applies to a Windows host.',
+  'access-key': CREDENTIAL_NOTE,
+  'secret-key': CREDENTIAL_NOTE,
+  'session-token': CREDENTIAL_NOTE,
 };
 
 /** True when a manifest description gives the default value itself, for example "(default: 20)". */
@@ -138,7 +148,7 @@ export function descriptionGivesDefault(description: string, value: string): boo
 /** The env var that an unset input flag reads, or undefined when the flag has none. */
 export function inputEnvName(name: string): string | undefined {
   const envName = `CLOUD_CACHE_${name.toUpperCase().replace(/-/g, '_')}`;
-  return CONTEXT_ENV_NAMES.has(envName) ? undefined : envName;
+  return NOT_INPUT_ENV_NAMES.has(envName) ? undefined : envName;
 }
 
 /** The column where the description starts. */
@@ -212,7 +222,7 @@ export function inputFlagText(command: CliCommand, name: string): string {
   const env = inputEnvName(name);
   const fallback = FALLBACK_ENV[name];
   if (env === undefined) {
-    parts.push('Env: none.');
+    parts.push(fallback ? `Env: ${fallback.join(', then ')}.` : 'Env: none.');
   } else {
     parts.push(`Env: ${env}${fallback ? `, then ${fallback.join(' or ')}` : ''}.`);
   }

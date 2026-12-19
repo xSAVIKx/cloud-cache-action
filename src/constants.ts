@@ -64,6 +64,16 @@ export enum Inputs {
   MetricsFile = 'metrics-file',
 }
 
+/**
+ * The CLOUD_CACHE_* credential variables: access key, secret key and session token, in this order.
+ * The storage client reads them as one set. The CLI host does not read them as inputs.
+ */
+export const CLOUD_CACHE_CREDENTIAL_ENV = [
+  'CLOUD_CACHE_ACCESS_KEY',
+  'CLOUD_CACHE_SECRET_KEY',
+  'CLOUD_CACHE_SESSION_TOKEN',
+] as const;
+
 export enum Outputs {
   CacheHit = 'cache-hit',
   CachePrimaryKey = 'cache-primary-key',

@@ -29,13 +29,13 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
     'access-key':
-      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
+      'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     accessKey: 'Alias for access-key',
     'secret-key':
-      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
+      'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     secretKey: 'Alias for secret-key',
     'session-token':
-      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
+      'S3 Session Token (falls back to AWS_SESSION_TOKEN; with the CLOUD_CACHE_* set, only CLOUD_CACHE_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',
@@ -97,13 +97,13 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
     'access-key':
-      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
+      'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     accessKey: 'Alias for access-key',
     'secret-key':
-      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
+      'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     secretKey: 'Alias for secret-key',
     'session-token':
-      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
+      'S3 Session Token (falls back to AWS_SESSION_TOKEN; with the CLOUD_CACHE_* set, only CLOUD_CACHE_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',
@@ -186,13 +186,13 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     provider:
       'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
     'access-key':
-      'S3 Access Key ID (falls back to CLOUD_CACHE_ACCESS_KEY, then AWS_ACCESS_KEY_ID or IAM/OIDC)',
+      'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     accessKey: 'Alias for access-key',
     'secret-key':
-      'S3 Secret Access Key (falls back to CLOUD_CACHE_SECRET_KEY, then AWS_SECRET_ACCESS_KEY)',
+      'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY; with no key input, a CLOUD_CACHE_ACCESS_KEY or CLOUD_CACHE_SECRET_KEY selects the CLOUD_CACHE_* set)',
     secretKey: 'Alias for secret-key',
     'session-token':
-      'S3 Session Token (falls back to CLOUD_CACHE_SESSION_TOKEN, then AWS_SESSION_TOKEN)',
+      'S3 Session Token (falls back to AWS_SESSION_TOKEN; with the CLOUD_CACHE_* set, only CLOUD_CACHE_SESSION_TOKEN)',
     sessionToken: 'Alias for session-token',
     'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
     prefix: 'Subfolder prefix path within the bucket',

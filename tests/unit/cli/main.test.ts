@@ -257,6 +257,21 @@ describe('main', () => {
       expect(await main(['inspect', '--access-key', 'AKIA', '--role-arn', 'arn:x'])).toBe(0);
       expect(seen).toBeUndefined();
     });
+
+    it('skips OIDC when CLOUD_CACHE_ACCESS_KEY is set', async () => {
+      oidcEnv();
+      process.env.CLOUD_CACHE_ACCESS_KEY = 'AKIA';
+      let seen: string | undefined = 'unset';
+      inspectImpl.mockImplementation(async () => {
+        seen = process.env.AWS_WEB_IDENTITY_TOKEN_FILE;
+      });
+      try {
+        expect(await main(['inspect', '--role-arn', 'arn:x'])).toBe(0);
+      } finally {
+        delete process.env.CLOUD_CACHE_ACCESS_KEY;
+      }
+      expect(seen).toBeUndefined();
+    });
   });
 
   it('exit code follows process.exitCode', async () => {

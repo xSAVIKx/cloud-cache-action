@@ -30,7 +30,7 @@ the full definition (see [Action Metadata Definitions](./how-it-works.md#action-
 
 ## Inputs
 
-The six storage inputs also read a `CLOUD_CACHE_*` variable, which a job can set one time in its `env:`. The input wins over the variable. The access key, the secret key and the session token resolve as one set, from one source. See [Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job).
+The six storage inputs also read a `CLOUD_CACHE_*` variable, which a job can set one time in its `env:`. The input wins over the variable. The `CLOUD_CACHE_*` credentials are one set, which the action uses only when no key input is set. See [Credentials](./getting-started.md#credentials).
 
 <div class="reference-table">
 
@@ -44,9 +44,9 @@ The six storage inputs also read a `CLOUD_CACHE_*` variable, which a job can set
 | `endpoint` | Custom S3 endpoint URL | No | `CLOUD_CACHE_ENDPOINT`, then `AWS_ENDPOINT_URL_S3`, then `AWS_ENDPOINT_URL`, else Auto/AWS |
 | `region` | AWS or S3 provider region | No | `CLOUD_CACHE_REGION`, then `AWS_REGION` or `AWS_DEFAULT_REGION`, else Auto/`us-east-1` |
 | `provider` | Preset: `aws`, `r2`, `gcs`, `b2`, `fastly`, `garage`, `seaweedfs`, `minio`, `rustfs`, `aws-emulator` | No | Auto |
-| `access-key` / `accessKey` | S3 Access Key ID | No | `CLOUD_CACHE_ACCESS_KEY`, then `AWS_ACCESS_KEY_ID` |
-| `secret-key` / `secretKey` | S3 Secret Access Key | No | `CLOUD_CACHE_SECRET_KEY`, then `AWS_SECRET_ACCESS_KEY` |
-| `session-token` / `sessionToken` | S3 Session Token | No | `CLOUD_CACHE_SESSION_TOKEN`, then `AWS_SESSION_TOKEN` |
+| `access-key` / `accessKey` | S3 Access Key ID | No | `AWS_ACCESS_KEY_ID`; without a key input, the `CLOUD_CACHE_*` set first (see [Credentials](./getting-started.md#credentials)) |
+| `secret-key` / `secretKey` | S3 Secret Access Key | No | `AWS_SECRET_ACCESS_KEY`; without a key input, the `CLOUD_CACHE_*` set first |
+| `session-token` / `sessionToken` | S3 Session Token | No | `AWS_SESSION_TOKEN`; with the `CLOUD_CACHE_*` set, only `CLOUD_CACHE_SESSION_TOKEN` |
 | `force-path-style` | Force path-style S3 URLs | No | Auto |
 | `prefix` | Subfolder prefix path inside bucket | No | `""` |
 | `s3-key-pattern` | Custom S3 key template pattern (supports `${ENV_VARS}`) | No | See below the table |

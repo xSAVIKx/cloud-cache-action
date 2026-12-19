@@ -104,23 +104,31 @@ jobs:
 
 The action reads six variables: `CLOUD_CACHE_BUCKET`, `CLOUD_CACHE_ENDPOINT`, `CLOUD_CACHE_REGION`, `CLOUD_CACHE_ACCESS_KEY`, `CLOUD_CACHE_SECRET_KEY` and `CLOUD_CACHE_SESSION_TOKEN`. The [CLI](./cli.md#inputs-flags-and-environment-variables) uses the same names.
 
-The action reads each of these settings in this order:
+The action reads the bucket, the endpoint and the region in this order:
 
 1. The input of the step.
 2. The `CLOUD_CACHE_*` variable.
 3. The `AWS_*` variable, for example `AWS_S3_BUCKET` or `AWS_ENDPOINT_URL_S3`.
 
-The access key, the secret key and the session token are one set. The action takes the set from the first source that has an access key or a secret key:
-
-1. The `access-key` and `secret-key` inputs, with `session-token`. When `session-token` is not set, the action reads `AWS_SESSION_TOKEN`.
-2. `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`, with `CLOUD_CACHE_SESSION_TOKEN`.
-3. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, with `AWS_SESSION_TOKEN`.
-
-The action does not mix the sources. For example, a `CLOUD_CACHE_*` key pair does not go with the `AWS_SESSION_TOKEN` that `aws-actions/configure-aws-credentials` sets for a different role. When the source has only one of the two keys, the action logs a warning. It then ignores that key and uses the default AWS credential chain. When no source has a key, the action also uses the default AWS credential chain, for example for OIDC.
-
 The action removes the spaces and line breaks at the start and at the end of each variable, as it does for an input. A variable that has only spaces is not set.
 
 An input on one step overrides the job `env:` for that step only. Use the `CLOUD_CACHE_*` names, not the `AWS_*` names. The AWS CLI and the AWS SDKs also read `AWS_ENDPOINT_URL` and the `AWS_*` keys. An `aws s3 cp` step in the same job then goes to the cache endpoint with the cache key. [Inputs and Outputs](./reference.md#inputs) gives the variables of each input.
+
+### Credentials
+
+The action reads the access key, the secret key and the session token by these rules:
+
+1. When the step sets the `access-key` or the `secret-key` input, the action ignores the `CLOUD_CACHE_*` credentials. Each value comes from its input, else from its `AWS_*` variable: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` or `AWS_SESSION_TOKEN`.
+2. Else, when `CLOUD_CACHE_ACCESS_KEY` or `CLOUD_CACHE_SECRET_KEY` is set, the action uses the `CLOUD_CACHE_*` set. It takes the two keys and the session token only from `CLOUD_CACHE_ACCESS_KEY`, `CLOUD_CACHE_SECRET_KEY` and `CLOUD_CACHE_SESSION_TOKEN`.
+3. Else, each value comes from its input, else from its `AWS_*` variable, as in rule 1.
+
+Rules 1 and 3 are the rules of the versions before the `CLOUD_CACHE_*` variables. A workflow that works with them works in the same way now. One exception: an `AWS_*` variable that has only spaces is now not set.
+
+The `CLOUD_CACHE_*` set takes no `AWS_*` value. Thus a `CLOUD_CACHE_*` key pair does not go with the `AWS_SESSION_TOKEN` that `aws-actions/configure-aws-credentials` sets for a different role. With the `CLOUD_CACHE_*` set, the action also ignores the `session-token` input and logs a warning.
+
+When the `CLOUD_CACHE_*` set has only one of the two keys, the action logs a warning that gives the names, not the values. It does not fill the other key from an `AWS_*` variable. It uses the default AWS credential chain. When no source has a key, the action also uses the default AWS credential chain, for example for OIDC.
+
+The [CLI](./cli.md#inputs-flags-and-environment-variables) uses the same rules. Its `--access-key` and `--secret-key` flags are the key inputs.
 
 ## Check that it works
 

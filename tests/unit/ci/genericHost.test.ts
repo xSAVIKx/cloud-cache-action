@@ -213,6 +213,26 @@ describe('GenericHost', () => {
     expect(host().summary).toBeUndefined();
   });
 
+  it('does not read the CLOUD_CACHE_* credentials as inputs', () => {
+    // The storage client reads them as one set, so they must not act as a key input.
+    const env = {
+      CLOUD_CACHE_ACCESS_KEY: 'env-key',
+      CLOUD_CACHE_SECRET_KEY: 'env-secret',
+      CLOUD_CACHE_SESSION_TOKEN: 'env-token',
+      CLOUD_CACHE_BUCKET: 'env-bucket',
+    };
+    const fromEnv = host({}, env);
+    expect(fromEnv.input('access-key')).toBe('');
+    expect(fromEnv.input('secret-key')).toBe('');
+    expect(fromEnv.input('session-token')).toBe('');
+    expect(fromEnv.input('bucket')).toBe('env-bucket');
+
+    const flags = { 'access-key': 'flag-key', 'secret-key': 'flag-secret' };
+    const fromFlags = host({ inputs: flags }, env);
+    expect(fromFlags.input('access-key')).toBe('flag-key');
+    expect(fromFlags.input('secret-key')).toBe('flag-secret');
+  });
+
   it('inputs named like a context variable read only their flag', () => {
     const env = {
       CLOUD_CACHE_REF: 'refs/heads/feature',

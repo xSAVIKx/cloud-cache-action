@@ -3,7 +3,7 @@ import { getHost } from '../ci/host';
 import { log } from '../ci/log';
 import { ProviderConfig, isKnownProvider, resolveProviderDefaults } from './providers';
 import { getEnv, getInputAsBool, getInputWithEnv } from '../utils/inputUtils';
-import { Inputs } from '../constants';
+import { CLOUD_CACHE_CREDENTIAL_ENV, Inputs } from '../constants';
 import { annotateS3Error, s3ErrorReason, s3RequestLabel, type S3Request } from './errors';
 
 export interface StorageContext {
@@ -355,62 +355,70 @@ function logSdkRetries(client: S3Client, maxAttempts: number): void {
   };
 }
 
-interface CredentialSet {
-  /** The name of the session token in this source, for a warning. A warning never gives a value. */
-  tokenName: string;
+interface Credentials {
   accessKey: string;
   secretKey: string;
   sessionToken: string;
 }
 
 /**
- * Reads the access key, the secret key and the session token as one set. The set comes from the
- * first source that has an access key or a secret key: the inputs (with their camelCase aliases),
- * then the CLOUD_CACHE_* variables, then the AWS_* variables. A value from one source never goes
- * with a value from a different source. Thus a static CLOUD_CACHE_* key pair does not go with the
- * AWS_SESSION_TOKEN that configure-aws-credentials exports for a different role.
+ * Reads the access key, the secret key and the session token.
  *
- * Exception: with the key inputs, the session token falls back to AWS_SESSION_TOKEN, as on main.
+ * The inputs (with their camelCase aliases) and the AWS_* variables work as before the
+ * CLOUD_CACHE_* variables: each value comes from its input, else from its AWS_* variable. Thus a key input can go with
+ * AWS_SECRET_ACCESS_KEY or AWS_SESSION_TOKEN.
+ *
+ * The CLOUD_CACHE_* variables are one set. When no key input is set and CLOUD_CACHE_ACCESS_KEY or
+ * CLOUD_CACHE_SECRET_KEY is set, all three values come from the CLOUD_CACHE_* variables only.
+ * Thus a static CLOUD_CACHE_* key pair does not go with the AWS_SESSION_TOKEN that
+ * configure-aws-credentials exports for a different role. A warning gives names, never values.
  */
-function resolveCredentials(): CredentialSet {
+function resolveCredentials(): Credentials {
   const host = getHost();
   const input = (name: string, alias: string): string => host.input(name) || host.input(alias);
-  const sources: CredentialSet[] = [
-    {
-      tokenName: 'session-token',
-      accessKey: input(Inputs.AccessKey, Inputs.AccessKeyCamel),
-      secretKey: input(Inputs.SecretKey, Inputs.SecretKeyCamel),
-      sessionToken: input(Inputs.SessionToken, Inputs.SessionTokenCamel),
-    },
-    {
-      tokenName: 'CLOUD_CACHE_SESSION_TOKEN',
-      accessKey: getEnv('CLOUD_CACHE_ACCESS_KEY'),
-      secretKey: getEnv('CLOUD_CACHE_SECRET_KEY'),
-      sessionToken: getEnv('CLOUD_CACHE_SESSION_TOKEN'),
-    },
-    {
-      tokenName: 'AWS_SESSION_TOKEN',
-      accessKey: getEnv('AWS_ACCESS_KEY_ID'),
-      secretKey: getEnv('AWS_SECRET_ACCESS_KEY'),
-      sessionToken: getEnv('AWS_SESSION_TOKEN'),
-    },
-  ];
-  const index = sources.findIndex((source) => source.accessKey || source.secretKey);
-  if (index === -1) {
-    return { tokenName: '', accessKey: '', secretKey: '', sessionToken: '' };
-  }
-  for (const skipped of sources.slice(0, index)) {
-    if (skipped.sessionToken) {
+  const accessInput = input(Inputs.AccessKey, Inputs.AccessKeyCamel);
+  const secretInput = input(Inputs.SecretKey, Inputs.SecretKeyCamel);
+  const tokenInput = input(Inputs.SessionToken, Inputs.SessionTokenCamel);
+  const [cloudAccess, cloudSecret, cloudToken] = CLOUD_CACHE_CREDENTIAL_ENV.map(getEnv);
+
+  if (!accessInput && !secretInput && (cloudAccess || cloudSecret)) {
+    if (tokenInput) {
       log.warning(
-        `${skipped.tokenName} is set without access-key and secret-key from the same source; ignoring it.`
+        'session-token is set, but the keys come from the CLOUD_CACHE_* variables; ignoring session-token.'
       );
     }
+    if (!cloudAccess || !cloudSecret) {
+      const [set, unset] = cloudAccess
+        ? ['CLOUD_CACHE_ACCESS_KEY', 'CLOUD_CACHE_SECRET_KEY']
+        : ['CLOUD_CACHE_SECRET_KEY', 'CLOUD_CACHE_ACCESS_KEY'];
+      log.warning(
+        `${set} is set without ${unset}; ignoring the CLOUD_CACHE_* credentials and using the default AWS credential chain.`
+      );
+      return { accessKey: '', secretKey: '', sessionToken: '' };
+    }
+    return { accessKey: cloudAccess, secretKey: cloudSecret, sessionToken: cloudToken };
   }
-  const chosen = sources[index];
-  if (index === 0 && !chosen.sessionToken) {
-    return { ...chosen, sessionToken: getEnv('AWS_SESSION_TOKEN') };
+
+  // An input on one step overrides the job env, so this is no warning.
+  if (cloudAccess || cloudSecret) {
+    log.debug(
+      'The key inputs are set; ignoring CLOUD_CACHE_ACCESS_KEY and CLOUD_CACHE_SECRET_KEY.'
+    );
   }
-  return chosen;
+  if (cloudToken) {
+    const message =
+      'CLOUD_CACHE_SESSION_TOKEN is set without CLOUD_CACHE_ACCESS_KEY and CLOUD_CACHE_SECRET_KEY; ignoring it.';
+    if (accessInput || secretInput) {
+      log.debug(message);
+    } else {
+      log.warning(message);
+    }
+  }
+  return {
+    accessKey: accessInput || getEnv('AWS_ACCESS_KEY_ID'),
+    secretKey: secretInput || getEnv('AWS_SECRET_ACCESS_KEY'),
+    sessionToken: tokenInput || getEnv('AWS_SESSION_TOKEN'),
+  };
 }
 
 export interface StorageClientOptions {

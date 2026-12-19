@@ -57,9 +57,9 @@ Set at least one of `older-than-days`, `keep-latest`, `max-total-size` and `abor
 | `endpoint`                         |    No    | `CLOUD_CACHE_ENDPOINT`, then `AWS_ENDPOINT_URL_S3`, then `AWS_ENDPOINT_URL`, else Auto/AWS | Custom S3-compatible endpoint URL                                           |
 | `region`                           |    No    | `CLOUD_CACHE_REGION`, then `AWS_REGION` or `AWS_DEFAULT_REGION`, else Auto/`us-east-1` | AWS or S3 provider region                                                    |
 | `provider`                         |    No    |            Auto            | Preset: `aws`, `r2`, `gcs`, `b2`, `fastly`, `garage`, `seaweedfs`, `minio`, `rustfs`  |
-| `access-key` / `accessKey`         |    No    | `CLOUD_CACHE_ACCESS_KEY`, then `AWS_ACCESS_KEY_ID` | S3 Access Key ID                                                             |
-| `secret-key` / `secretKey`         |    No    | `CLOUD_CACHE_SECRET_KEY`, then `AWS_SECRET_ACCESS_KEY` | S3 Secret Access Key                                                         |
-| `session-token` / `sessionToken`   |    No    | `CLOUD_CACHE_SESSION_TOKEN`, then `AWS_SESSION_TOKEN` | S3 Session Token                                                             |
+| `access-key` / `accessKey`         |    No    | `AWS_ACCESS_KEY_ID`; without a key input, the `CLOUD_CACHE_*` set first (see [Credentials](./getting-started.md#credentials)) | S3 Access Key ID                                                             |
+| `secret-key` / `secretKey`         |    No    | `AWS_SECRET_ACCESS_KEY`; without a key input, the `CLOUD_CACHE_*` set first | S3 Secret Access Key                                                         |
+| `session-token` / `sessionToken`   |    No    | `AWS_SESSION_TOKEN`; with the `CLOUD_CACHE_*` set, only `CLOUD_CACHE_SESSION_TOKEN` | S3 Session Token                                                             |
 | `force-path-style`                 |    No    |            Auto            | Force path-style S3 URLs                                                    |
 | `prefix`                           |    No    |            `""`            | Subfolder prefix path inside the bucket                                     |
 | `s3-key-pattern`                   |    No    | same default as the main action | Template for the S3 object key (see [S3 Key Templating](./s3-key-patterns.md)) |

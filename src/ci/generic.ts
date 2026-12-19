@@ -1,4 +1,5 @@
 import * as os from 'node:os';
+import { CLOUD_CACHE_CREDENTIAL_ENV } from '../constants';
 import { refCandidates } from '../core/refs';
 import type { IStateProvider } from '../state';
 import { runnerOs } from './env';
@@ -56,6 +57,16 @@ const CONTEXT_ENV_NAMES: ReadonlySet<string> = new Set([
   'CLOUD_CACHE_DEFAULT_BRANCH',
   'CLOUD_CACHE_WORKSPACE',
   'CLOUD_CACHE_EVENT_NAME',
+]);
+
+/**
+ * Env vars that are not an input either: the storage client reads the CLOUD_CACHE_* credentials
+ * as one set (see resolveCredentials in src/storage/client.ts). As an input, CLOUD_CACHE_ACCESS_KEY
+ * would go with AWS_SESSION_TOKEN, as a key input does.
+ */
+const NOT_INPUT_ENV_NAMES: ReadonlySet<string> = new Set([
+  ...CONTEXT_ENV_NAMES,
+  ...CLOUD_CACHE_CREDENTIAL_ENV,
 ]);
 
 /** The host for the cloud-cache CLI. It reads inputs from flags, then env, then defaults. */
@@ -117,7 +128,7 @@ export class GenericHost implements CiHost {
 
   input(name: string, options?: InputOptions): string {
     const envName = `CLOUD_CACHE_${name.toUpperCase().replace(/-/g, '_')}`;
-    const fromEnv = CONTEXT_ENV_NAMES.has(envName) ? undefined : this.env[envName];
+    const fromEnv = NOT_INPUT_ENV_NAMES.has(envName) ? undefined : this.env[envName];
     const value = this.options.inputs[name] ?? fromEnv ?? this.options.defaults[name] ?? '';
     if (options?.required && value === '') {
       throw new Error(`Input required and not supplied: ${name}`);

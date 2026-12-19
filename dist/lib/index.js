@@ -62363,6 +62363,7 @@ const log = {
 /* harmony export */   G0: () => (/* binding */ Inputs),
 /* harmony export */   Hw: () => (/* binding */ Defaults),
 /* harmony export */   Uw: () => (/* binding */ State),
+/* harmony export */   p: () => (/* binding */ CLOUD_CACHE_CREDENTIAL_ENV),
 /* harmony export */   tY: () => (/* binding */ Outputs)
 /* harmony export */ });
 /* unused harmony export Events */
@@ -62425,6 +62426,15 @@ var Inputs;
     // Metrics input
     Inputs["MetricsFile"] = "metrics-file";
 })(Inputs || (Inputs = {}));
+/**
+ * The CLOUD_CACHE_* credential variables: access key, secret key and session token, in this order.
+ * The storage client reads them as one set. The CLI host does not read them as inputs.
+ */
+const CLOUD_CACHE_CREDENTIAL_ENV = [
+    'CLOUD_CACHE_ACCESS_KEY',
+    'CLOUD_CACHE_SECRET_KEY',
+    'CLOUD_CACHE_SESSION_TOKEN',
+];
 var Outputs;
 (function (Outputs) {
     Outputs["CacheHit"] = "cache-hit";
@@ -71644,51 +71654,55 @@ function logSdkRetries(client, maxAttempts) {
     };
 }
 /**
- * Reads the access key, the secret key and the session token as one set. The set comes from the
- * first source that has an access key or a secret key: the inputs (with their camelCase aliases),
- * then the CLOUD_CACHE_* variables, then the AWS_* variables. A value from one source never goes
- * with a value from a different source. Thus a static CLOUD_CACHE_* key pair does not go with the
- * AWS_SESSION_TOKEN that configure-aws-credentials exports for a different role.
+ * Reads the access key, the secret key and the session token.
  *
- * Exception: with the key inputs, the session token falls back to AWS_SESSION_TOKEN, as on main.
+ * The inputs (with their camelCase aliases) and the AWS_* variables work as before the
+ * CLOUD_CACHE_* variables: each value comes from its input, else from its AWS_* variable. Thus a key input can go with
+ * AWS_SECRET_ACCESS_KEY or AWS_SESSION_TOKEN.
+ *
+ * The CLOUD_CACHE_* variables are one set. When no key input is set and CLOUD_CACHE_ACCESS_KEY or
+ * CLOUD_CACHE_SECRET_KEY is set, all three values come from the CLOUD_CACHE_* variables only.
+ * Thus a static CLOUD_CACHE_* key pair does not go with the AWS_SESSION_TOKEN that
+ * configure-aws-credentials exports for a different role. A warning gives names, never values.
  */
 function resolveCredentials() {
     const host = (0,ci_host/* getHost */.L)();
     const input = (name, alias) => host.input(name) || host.input(alias);
-    const sources = [
-        {
-            tokenName: 'session-token',
-            accessKey: input(constants/* Inputs */.G0.AccessKey, constants/* Inputs */.G0.AccessKeyCamel),
-            secretKey: input(constants/* Inputs */.G0.SecretKey, constants/* Inputs */.G0.SecretKeyCamel),
-            sessionToken: input(constants/* Inputs */.G0.SessionToken, constants/* Inputs */.G0.SessionTokenCamel),
-        },
-        {
-            tokenName: 'CLOUD_CACHE_SESSION_TOKEN',
-            accessKey: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_ACCESS_KEY'),
-            secretKey: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_SECRET_KEY'),
-            sessionToken: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_SESSION_TOKEN'),
-        },
-        {
-            tokenName: 'AWS_SESSION_TOKEN',
-            accessKey: (0,inputUtils/* getEnv */._$)('AWS_ACCESS_KEY_ID'),
-            secretKey: (0,inputUtils/* getEnv */._$)('AWS_SECRET_ACCESS_KEY'),
-            sessionToken: (0,inputUtils/* getEnv */._$)('AWS_SESSION_TOKEN'),
-        },
-    ];
-    const index = sources.findIndex((source) => source.accessKey || source.secretKey);
-    if (index === -1) {
-        return { tokenName: '', accessKey: '', secretKey: '', sessionToken: '' };
+    const accessInput = input(constants/* Inputs */.G0.AccessKey, constants/* Inputs */.G0.AccessKeyCamel);
+    const secretInput = input(constants/* Inputs */.G0.SecretKey, constants/* Inputs */.G0.SecretKeyCamel);
+    const tokenInput = input(constants/* Inputs */.G0.SessionToken, constants/* Inputs */.G0.SessionTokenCamel);
+    const [cloudAccess, cloudSecret, cloudToken] = constants/* CLOUD_CACHE_CREDENTIAL_ENV */.p.map(inputUtils/* getEnv */._$);
+    if (!accessInput && !secretInput && (cloudAccess || cloudSecret)) {
+        if (tokenInput) {
+            log/* log */.R.warning('session-token is set, but the keys come from the CLOUD_CACHE_* variables; ignoring session-token.');
+        }
+        if (!cloudAccess || !cloudSecret) {
+            const [set, unset] = cloudAccess
+                ? ['CLOUD_CACHE_ACCESS_KEY', 'CLOUD_CACHE_SECRET_KEY']
+                : ['CLOUD_CACHE_SECRET_KEY', 'CLOUD_CACHE_ACCESS_KEY'];
+            log/* log */.R.warning(`${set} is set without ${unset}; ignoring the CLOUD_CACHE_* credentials and using the default AWS credential chain.`);
+            return { accessKey: '', secretKey: '', sessionToken: '' };
+        }
+        return { accessKey: cloudAccess, secretKey: cloudSecret, sessionToken: cloudToken };
     }
-    for (const skipped of sources.slice(0, index)) {
-        if (skipped.sessionToken) {
-            log/* log */.R.warning(`${skipped.tokenName} is set without access-key and secret-key from the same source; ignoring it.`);
+    // An input on one step overrides the job env, so this is no warning.
+    if (cloudAccess || cloudSecret) {
+        log/* log */.R.debug('The key inputs are set; ignoring CLOUD_CACHE_ACCESS_KEY and CLOUD_CACHE_SECRET_KEY.');
+    }
+    if (cloudToken) {
+        const message = 'CLOUD_CACHE_SESSION_TOKEN is set without CLOUD_CACHE_ACCESS_KEY and CLOUD_CACHE_SECRET_KEY; ignoring it.';
+        if (accessInput || secretInput) {
+            log/* log */.R.debug(message);
+        }
+        else {
+            log/* log */.R.warning(message);
         }
     }
-    const chosen = sources[index];
-    if (index === 0 && !chosen.sessionToken) {
-        return { ...chosen, sessionToken: (0,inputUtils/* getEnv */._$)('AWS_SESSION_TOKEN') };
-    }
-    return chosen;
+    return {
+        accessKey: accessInput || (0,inputUtils/* getEnv */._$)('AWS_ACCESS_KEY_ID'),
+        secretKey: secretInput || (0,inputUtils/* getEnv */._$)('AWS_SECRET_ACCESS_KEY'),
+        sessionToken: tokenInput || (0,inputUtils/* getEnv */._$)('AWS_SESSION_TOKEN'),
+    };
 }
 function createStorageContext(options) {
     // After the input, each storage setting reads its CLOUD_CACHE_* variable, which a workflow can
