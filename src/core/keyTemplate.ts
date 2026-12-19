@@ -49,10 +49,7 @@ export interface KeyTemplateOptions {
  *   told apart from other objects.
  */
 export type ScopeProblem =
-  | 'no-archive-filename'
-  | 'repository-shares-segment'
-  | 'ref-shares-segment'
-  | 'no-ref';
+  'no-archive-filename' | 'repository-shares-segment' | 'ref-shares-segment' | 'no-ref';
 
 export interface KeyTemplate {
   objectKey(ref: string, key: string): string;
