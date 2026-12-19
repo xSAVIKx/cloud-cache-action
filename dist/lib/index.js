@@ -73523,12 +73523,18 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
         }
     }
 }
-/** True for a 404 or a `NoSuchKey`/`NotFound` error: the object is not there. */
+/**
+ * True for a `NoSuchKey`/`NotFound` error, or a 404 that is not `NoSuchBucket`: the object is not
+ * there. A `NoSuchBucket` 404 means the bucket is missing, so the object is not "already gone".
+ */
 function isNotFound(err) {
     if (typeof err !== 'object' || err === null) {
         return false;
     }
     const error = err;
+    if (error.name === 'NoSuchBucket') {
+        return false;
+    }
     return (error.$metadata?.httpStatusCode === 404 ||
         error.name === 'NoSuchKey' ||
         error.name === 'NotFound');
@@ -73561,6 +73567,8 @@ async function deleteRejectedObject(tier, rejected, primaryKey) {
         log/* log */.R.info(`${where} changed after the integrity check failed, so delete-corrupt-cache keeps it.`);
         return 'changed';
     };
+    // The step that runs, so a 403 names the permission of that step.
+    let step = 'HEAD';
     try {
         const current = await checkObjectExists(client, bucket, rejected.objectKey);
         if (current === null) {
@@ -73569,6 +73577,7 @@ async function deleteRejectedObject(tier, rejected, primaryKey) {
         if (current.etag === undefined || current.etag !== rejected.etag) {
             return changed();
         }
+        step = 'delete';
         await deleteObject(client, bucket, rejected.objectKey, conditional ? rejected.etag : undefined);
         log/* log */.R.info(`Deleted ${where}, because it failed the integrity check (delete-corrupt-cache).`);
         return 'deleted';
@@ -73582,7 +73591,7 @@ async function deleteRejectedObject(tier, rejected, primaryKey) {
             return changed();
         }
         const reason = isAccessDeniedError(err)
-            ? 'Grant s3:DeleteObject on the cache keys, or set delete-corrupt-cache: false.'
+            ? `Grant ${step === 'HEAD' ? 's3:GetObject' : 's3:DeleteObject'} on the cache keys, or set delete-corrupt-cache: false.`
             : 'The object stays.';
         log/* log */.R.warning(`Could not delete ${where}, which failed the integrity check: ${(0,outcomes/* toError */.i)(err).message}. ${reason}`);
         return 'failed';

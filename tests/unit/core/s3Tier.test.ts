@@ -916,6 +916,34 @@ describe('deleteRejectedObject', () => {
       );
     });
 
+    it('only warns, and does not call the object gone, when the delete answers NoSuchBucket', async () => {
+      const objectKey = put(FEATURE, 'k', 1);
+      mockDeleteObject.mockRejectedValue(
+        Object.assign(new Error('The specified bucket does not exist.'), {
+          name: 'NoSuchBucket',
+          $metadata: { httpStatusCode: 404 },
+        })
+      );
+      await expect(deleteRejectedObject(awsTier(), { objectKey, etag: '"k"' }, 'k')).resolves.toBe(
+        'failed'
+      );
+      expect(mockInfo).not.toHaveBeenCalledWith(expect.stringContaining('already gone'));
+      expect(mockWarning).toHaveBeenCalledWith(expect.stringContaining('Could not delete'));
+    });
+
+    it('names s3:GetObject, not s3:DeleteObject, when the HEAD is denied', async () => {
+      const objectKey = put(FEATURE, 'k', 1);
+      mockCheckObjectExists.mockRejectedValueOnce(accessDenied());
+      await expect(deleteRejectedObject(awsTier(), { objectKey, etag: '"k"' }, 'k')).resolves.toBe(
+        'failed'
+      );
+      expect(mockDeleteObject).not.toHaveBeenCalled();
+      expect(mockWarning).toHaveBeenCalledWith(
+        `Could not delete s3://bucket/${objectKey}, which failed the integrity check: Access Denied. Grant s3:GetObject on the cache keys, or set delete-corrupt-cache: false.`
+      );
+      expect(mockWarning).not.toHaveBeenCalledWith(expect.stringContaining('s3:DeleteObject'));
+    });
+
     it('only warns when the server refuses the conditional delete with a 501', async () => {
       const objectKey = put(FEATURE, 'k', 1);
       mockDeleteObject.mockRejectedValue(

@@ -781,12 +781,18 @@ export async function restoreFromS3(
 /** How `deleteRejectedObject` ended. */
 export type RejectedDeleteResult = 'deleted' | 'changed' | 'gone' | 'other-ref' | 'failed';
 
-/** True for a 404 or a `NoSuchKey`/`NotFound` error: the object is not there. */
+/**
+ * True for a `NoSuchKey`/`NotFound` error, or a 404 that is not `NoSuchBucket`: the object is not
+ * there. A `NoSuchBucket` 404 means the bucket is missing, so the object is not "already gone".
+ */
 function isNotFound(err: unknown): boolean {
   if (typeof err !== 'object' || err === null) {
     return false;
   }
   const error = err as { name?: string; $metadata?: { httpStatusCode?: number } };
+  if (error.name === 'NoSuchBucket') {
+    return false;
+  }
   return (
     error.$metadata?.httpStatusCode === 404 ||
     error.name === 'NoSuchKey' ||
@@ -830,6 +836,8 @@ export async function deleteRejectedObject(
     );
     return 'changed';
   };
+  // The step that runs, so a 403 names the permission of that step.
+  let step: 'HEAD' | 'delete' = 'HEAD';
   try {
     const current = await checkObjectExists(client, bucket, rejected.objectKey);
     if (current === null) {
@@ -838,6 +846,7 @@ export async function deleteRejectedObject(
     if (current.etag === undefined || current.etag !== rejected.etag) {
       return changed();
     }
+    step = 'delete';
     await deleteObject(client, bucket, rejected.objectKey, conditional ? rejected.etag : undefined);
     log.info(`Deleted ${where}, because it failed the integrity check (delete-corrupt-cache).`);
     return 'deleted';
@@ -850,7 +859,7 @@ export async function deleteRejectedObject(
       return changed();
     }
     const reason = isAccessDeniedError(err)
-      ? 'Grant s3:DeleteObject on the cache keys, or set delete-corrupt-cache: false.'
+      ? `Grant ${step === 'HEAD' ? 's3:GetObject' : 's3:DeleteObject'} on the cache keys, or set delete-corrupt-cache: false.`
       : 'The object stays.';
     log.warning(
       `Could not delete ${where}, which failed the integrity check: ${toError(err).message}. ${reason}`
