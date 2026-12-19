@@ -28,6 +28,10 @@ Use biome and eslint for formatting and lint (`npm run format:check`, `npm run l
 `dist/` only from a clean `npm ci` install. The CI job compares `dist/` with a fresh build and
 fails when they are different.
 
+`npm run build` runs ncc with `--no-cache`. The ncc build cache (`~/.cache/ncc`) can keep code
+from a build with other dependency versions. With ncc 0.45.1 such a stale cache dropped an
+export from `dist/lib/index.js`, and every action step failed with "is not a constructor".
+
 ## Releasing
 
 Releases are made by [release-please](https://github.com/googleapis/release-please), from [Conventional Commit](https://www.conventionalcommits.org/) messages on `main`. Do not edit [CHANGELOG.md](CHANGELOG.md) or the version in `package.json` by hand.

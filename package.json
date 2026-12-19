@@ -5,7 +5,7 @@
   "main": "dist/restore/index.js",
   "type": "module",
   "scripts": {
-    "build": "ncc build --transpile-only -o dist/lib src/main.ts && node scripts/writeEntries.ts",
+    "build": "ncc build --no-cache --transpile-only -o dist/lib src/main.ts && node scripts/writeEntries.ts",
     "build:cli": "node scripts/buildCli.ts",
     "pack:cli": "node scripts/packCli.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
