@@ -8,7 +8,7 @@ description: "The cloud-cache CLI runs the Cloud Cache Action engine in any CI s
 
 `cloud-cache` is a command line tool. It runs the same cache engine as the GitHub Action. Use it in any CI system or on a local machine.
 
-The CLI has four commands. They match the action and its sub-actions: `restore`, `save`, `inspect` and `prune`. The flags have the names of the action inputs. The cache keys and the S3 object keys are the same as the keys of the action.
+The CLI has five commands. They match the action and its sub-actions: `restore`, `save`, `inspect`, `prune` and `check`. The flags have the names of the action inputs. The cache keys and the S3 object keys are the same as the keys of the action.
 
 ## Requirements
 
@@ -66,6 +66,7 @@ cloud-cache <command> [flags]
 | `save`    | Saves a cache. After a `restore`, it reads the state of that restore. | `xSAVIKx/cloud-cache-action/save` |
 | `inspect` | Shows which cache a restore would pick. It downloads nothing. | `xSAVIKx/cloud-cache-action/inspect`   |
 | `prune`   | Deletes old caches.                                         | `xSAVIKx/cloud-cache-action/prune`       |
+| `check`   | Checks the storage setup: list, write, read and delete one small object. See [Checking the Setup](./checking.md). | `xSAVIKx/cloud-cache-action/check` |
 
 Run `cloud-cache --help` to see the commands and the flags of the CLI itself.
 

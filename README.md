@@ -104,6 +104,7 @@ The [Storage Providers](https://xsavikx.github.io/cloud-cache-action/providers/)
 | `xSAVIKx/cloud-cache-action/save@v1` | Saves only, for example with `if: always()` after a failed step. |
 | `xSAVIKx/cloud-cache-action/prune@v1` | Deletes old caches on a schedule. See [Pruning](https://xsavikx.github.io/cloud-cache-action/guide/pruning.html). |
 | `xSAVIKx/cloud-cache-action/inspect@v1` | Tells which cache a restore would use, and why, without a restore. See [Inspecting](https://xsavikx.github.io/cloud-cache-action/guide/inspecting.html). |
+| `xSAVIKx/cloud-cache-action/check@v1` | Checks the storage setup in one run: list, write, read and delete one small object. See [Checking](https://xsavikx.github.io/cloud-cache-action/guide/checking.html). |
 
 [Inputs and Outputs](https://xsavikx.github.io/cloud-cache-action/guide/reference.html) lists every input and every output.
 

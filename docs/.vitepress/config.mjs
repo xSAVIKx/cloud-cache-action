@@ -280,6 +280,7 @@ export default defineConfig({
         text: 'Start',
         items: [
           { text: 'Getting Started', link: '/guide/getting-started' },
+          { text: 'Checking the Setup', link: '/guide/checking' },
           { text: 'Cache Presets', link: '/guide/presets' },
           { text: 'Migrate from actions/cache', link: '/guide/migration' },
           { text: 'Troubleshooting', link: '/guide/troubleshooting' },

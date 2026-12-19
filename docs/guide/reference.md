@@ -14,8 +14,8 @@ The `restore` and `save` sub-actions take the same inputs, with these exceptions
   `delete-corrupt-cache`, `read-only`, `restore-priority`, `explain`, `download-concurrency` and
   `download-chunk-size`.
 
-The [`prune`](./pruning.md#inputs) and [`inspect`](./inspecting.md#outputs) sub-actions
-have their own inputs and outputs, on their own pages. The `action.yml` file of each action is
+The [`prune`](./pruning.md#inputs), [`inspect`](./inspecting.md#outputs) and
+[`check`](./checking.md#inputs) sub-actions have their own inputs and outputs, on their own pages. The `action.yml` file of each action is
 the full definition (see [Action Metadata Definitions](./how-it-works.md#action-metadata-definitions)).
 
 ## Sub-actions
@@ -27,6 +27,7 @@ the full definition (see [Action Metadata Definitions](./how-it-works.md#action-
 | `xSAVIKx/cloud-cache-action/save@v1` | Saves only. Use it with `if: always()` to save after a failed step (see [Saving after failed steps](./getting-started.md#saving-after-failed-steps)). |
 | `xSAVIKx/cloud-cache-action/prune@v1` | Deletes old cache archives, for example on a schedule. See [Pruning Caches](./pruning.md). |
 | `xSAVIKx/cloud-cache-action/inspect@v1` | Reports which object a restore would use, and why, without a restore. See [Inspecting Lookups](./inspecting.md). |
+| `xSAVIKx/cloud-cache-action/check@v1` | Checks the bucket, the endpoint, the region and the key pair in one run. It fails when a required check fails. See [Checking the Setup](./checking.md). |
 
 ## Inputs
 

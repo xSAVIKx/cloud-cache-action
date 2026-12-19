@@ -74,6 +74,23 @@ The examples cache `~/.npm`, not `node_modules`. The command `npm ci` deletes `n
 
 ## Check that it works
 
+First, check the storage setup in one run. Add the [`check`](./checking.md) step with the storage
+inputs of your cache step:
+
+```yaml
+- uses: xSAVIKx/cloud-cache-action/check@v1
+  with:
+    bucket: my-ci-cache-bucket
+    access-key: ${{ secrets.S3_ACCESS_KEY }}
+    secret-key: ${{ secrets.S3_SECRET_KEY }}
+```
+
+The step lists the bucket, writes a small object, reads it, and deletes it. It fails when the key,
+the bucket, the region or the policy is not correct, and it tells the cause. When each check
+passes, you can remove the step.
+
+Then prove the full round trip with two runs:
+
 1. Run the workflow on the default branch. The first run has no cache. The restore step logs `Cache not found for input keys: <keys>`. The post step logs `Cache saved to S3 with key: <key>`.
 2. Run the workflow again. The restore step logs `Cache restored from s3 with key: <key>` and one `Timings:` line, for example:
 

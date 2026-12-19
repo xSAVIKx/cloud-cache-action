@@ -11,6 +11,9 @@ this page for the text of your log.
 A failed S3 restore does not fail the job. The step logs a warning, and the restore counts as a
 cache miss. With `dual-cache: true` and `dual-cache-strict: true`, the step fails.
 
+To find a setup problem in one run, use the [`check`](./checking.md) step. It tests the list, the
+write, the read and the delete, and it fails with the cause of each failed check.
+
 ## `HeadObject ... returned HTTP 403 Forbidden`
 
 ```text
@@ -212,6 +215,7 @@ and for when it is safe to set `cache-mode: write`.
 
 ## More help
 
-If your log text is not on this page, set `explain: true` for a restore problem. Then open an
+If your log text is not on this page, run the [`check`](./checking.md) step for a storage problem,
+or set `explain: true` for a restore problem. Then open an
 [issue](https://github.com/xSAVIKx/cloud-cache-action/issues) with the warning line of the step.
 Remove secret values and private names from the text first.

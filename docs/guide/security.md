@@ -101,6 +101,11 @@ A restore needs `s3:ListBucket`, `s3:GetObject` and `s3:GetObjectTagging`. A sav
 Only `prune` needs `s3:ListBucketMultipartUploads`. Only `prune` and the optional
 `delete-corrupt-cache` input need `s3:DeleteObject`. Give `prune` its own credential.
 
+The [`check`](./checking.md) step sends `ListObjectsV2`, `PutObject`, `HeadObject`, `GetObject`,
+`CreateMultipartUpload`, `AbortMultipartUpload` and `DeleteObject` for its own check objects
+under `<repository>/<prefix>`. It reports a refused `DeleteObject` as `info`, not as a failure.
+With `read-only: true`, it sends only `ListObjectsV2` and `HeadObject`.
+
 When S3 refuses a call with `403`, the warning names the call, the object, the HTTP status and the
 policy action from this table. A `403` on `HeadObject` has no response body, so the warning cannot
 tell a wrong secret from a policy without `s3:ListBucket`. It asks you to check both:
