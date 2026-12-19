@@ -17,9 +17,13 @@ jest.unstable_mockModule('@actions/core', () => ({
 
 const { CompleteMultipartUploadCommand, GetObjectCommand, HeadObjectCommand, UploadPartCommand } =
   await import('@aws-sdk/client-s3');
-const { createStorageContext, storageTimeouts, useSdkChecksums, useUnsignedPayload } = await import(
-  '../../src/storage/client'
-);
+const {
+  createStorageContext,
+  credentialSources,
+  storageTimeouts,
+  useSdkChecksums,
+  useUnsignedPayload,
+} = await import('../../src/storage/client');
 
 describe('Storage Client Context Factory', () => {
   const originalEnv = process.env;
@@ -467,6 +471,103 @@ describe('Storage Client Context Factory', () => {
           secretAccessKey: 'AWS_SECRET',
           sessionToken: 'AWS_TOKEN',
         });
+      });
+    });
+
+    describe('credentialSources', () => {
+      const sourcesOf = (inputs: Record<string, string>, env: Record<string, string>) => {
+        mockGetInput.mockImplementation(inputsOf(inputs));
+        Object.assign(process.env, env);
+        return credentialSources();
+      };
+      const NONE = { accessKey: '', secretKey: '', sessionToken: '' };
+
+      it('names the inputs for the key inputs, and AWS_SESSION_TOKEN for the token', () => {
+        expect(
+          sourcesOf(
+            { [Inputs.AccessKey]: 'IN_KEY', [Inputs.SecretKey]: 'IN_SECRET' },
+            { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', CLOUD_CACHE_SECRET_KEY: 'CC_SECRET' }
+          )
+        ).toEqual({ accessKey: 'access-key', secretKey: 'secret-key', sessionToken: '' });
+        expect(
+          sourcesOf(
+            {
+              [Inputs.AccessKey]: 'IN_KEY',
+              [Inputs.SecretKey]: 'IN_SECRET',
+              [Inputs.SessionToken]: 'IN_TOKEN',
+            },
+            {}
+          )
+        ).toEqual({
+          accessKey: 'access-key',
+          secretKey: 'secret-key',
+          sessionToken: 'session-token',
+        });
+      });
+
+      it('names the CLOUD_CACHE_* variables when the pair is set', () => {
+        expect(
+          sourcesOf(
+            {},
+            {
+              CLOUD_CACHE_ACCESS_KEY: 'CC_KEY',
+              CLOUD_CACHE_SECRET_KEY: 'CC_SECRET',
+              CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN',
+              AWS_SESSION_TOKEN: 'AWS_TOKEN',
+            }
+          )
+        ).toEqual({
+          accessKey: 'CLOUD_CACHE_ACCESS_KEY',
+          secretKey: 'CLOUD_CACHE_SECRET_KEY',
+          sessionToken: 'CLOUD_CACHE_SESSION_TOKEN',
+        });
+      });
+
+      it('gives no token name for the CLOUD_CACHE_* pair without a CLOUD_CACHE_* token', () => {
+        expect(
+          sourcesOf(
+            {},
+            {
+              CLOUD_CACHE_ACCESS_KEY: 'CC_KEY',
+              CLOUD_CACHE_SECRET_KEY: 'CC_SECRET',
+              AWS_SESSION_TOKEN: 'AWS_TOKEN',
+            }
+          ).sessionToken
+        ).toBe('');
+      });
+
+      it('names the AWS_* variables when only they are set', () => {
+        expect(
+          sourcesOf(
+            {},
+            {
+              AWS_ACCESS_KEY_ID: 'AWS_KEY',
+              AWS_SECRET_ACCESS_KEY: 'AWS_SECRET',
+              AWS_SESSION_TOKEN: 'AWS_TOKEN',
+            }
+          )
+        ).toEqual({
+          accessKey: 'AWS_ACCESS_KEY_ID',
+          secretKey: 'AWS_SECRET_ACCESS_KEY',
+          sessionToken: 'AWS_SESSION_TOKEN',
+        });
+      });
+
+      it('names no source when nothing is set', () => {
+        expect(sourcesOf({}, {})).toEqual(NONE);
+      });
+
+      it('names no source for a CLOUD_CACHE_* key without its partner', () => {
+        expect(sourcesOf({}, { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY' })).toEqual(NONE);
+      });
+
+      it('logs nothing', () => {
+        sourcesOf(
+          { [Inputs.SessionToken]: 'IN_TOKEN' },
+          { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN' }
+        );
+        expect(mockWarning).not.toHaveBeenCalled();
+        expect(mockDebug).not.toHaveBeenCalled();
       });
     });
 
