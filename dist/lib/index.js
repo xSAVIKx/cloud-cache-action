@@ -70024,6 +70024,8 @@ __nccwpck_require__.d(__webpack_exports__, {
 
 // EXTERNAL MODULE: ./node_modules/@aws-sdk/client-s3/dist-cjs/index.js
 var dist_cjs = __nccwpck_require__(3711);
+// EXTERNAL MODULE: external "node:crypto"
+var external_node_crypto_ = __nccwpck_require__(7598);
 // EXTERNAL MODULE: ./src/ci/host.ts
 var ci_host = __nccwpck_require__(6068);
 // EXTERNAL MODULE: ./src/ci/log.ts
@@ -70749,6 +70751,310 @@ function createStorageContext(options) {
     };
 }
 
+;// CONCATENATED MODULE: ./src/core/keyTemplate.ts
+/**
+ * Turns `s3-key-pattern` into object keys, listing prefixes and key extraction.
+ *
+ * The pattern is split around its single `${key}`. The text before it (the base) and after it
+ * (the suffix) is resolved without the key, so a key is inserted verbatim and can be read back
+ * by slicing the base and suffix off an object key, even when the key contains `/` or `$`.
+ */
+const SPECIAL_VARIABLES = new Set([
+    'GITHUB_REPOSITORY',
+    'repository',
+    'prefix',
+    'ref',
+    'key',
+    'version',
+    'archive_filename',
+]);
+const KEY_PLACEHOLDER = '${key}';
+const RESOLVED_PLACEHOLDERS = /\$\{(GITHUB_REPOSITORY|prefix|ref|version|archive_filename)\}/g;
+/** Wraps a wildcard's name in scope text; it never occurs in a pattern or an object key. */
+const MARK = '\u0000';
+/** Every encoded full Git ref (refs/...) starts with this, and a repository name cannot. */
+const ENCODED_REF_START = 'refs%2F';
+const ARCHIVE_FILENAME_PATTERN = '(?:cache\\.tar\\.zst|cache\\.tar\\.gz)';
+function escapeRegExp(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+/** Encodes a Git ref as one path segment: refs/heads/main becomes refs%2Fheads%2Fmain. */
+function encodeRef(ref) {
+    return encodeURIComponent(ref);
+}
+/** Forward slashes, no leading slash, and a trailing slash when non-empty. */
+function normalizePrefix(prefix) {
+    const trimmed = prefix.trim().replace(/\\/g, '/').replace(/^\/+/, '');
+    return trimmed && !trimmed.endsWith('/') ? `${trimmed}/` : trimmed;
+}
+/**
+ * Expands `${env.NAME}`, `${NAME}` and `$NAME` in a single pass, so an expanded value is never
+ * expanded again. Unset braced names become empty; unset bare names stay literal. Special
+ * variables such as `${key}` are left for compileKeyTemplate. A bare special variable (`$ref`
+ * rather than `${ref}`) is never expanded from the environment either; its name is recorded in
+ * `bareSpecialUses` so the caller can warn about it.
+ */
+function expandEnvironment(text, env, bareSpecialUses) {
+    return text.replace(/\$\{([A-Za-z0-9_.-]+)\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (match, braced, bare) => {
+        if (braced !== undefined) {
+            if (SPECIAL_VARIABLES.has(braced)) {
+                return match;
+            }
+            const name = braced.startsWith('env.') ? braced.slice(4) : braced;
+            return env[name] ?? '';
+        }
+        if (SPECIAL_VARIABLES.has(bare)) {
+            bareSpecialUses?.add(bare);
+            return match;
+        }
+        return env[bare] ?? match;
+    });
+}
+/**
+ * Removes `${name}`. When it is a whole path segment (a `/` or the start of the pattern before it,
+ * and a `/` or the end after it), one adjacent `/` goes with it: the one that follows it when
+ * present, otherwise the one that precedes it, so no leading, doubled or trailing slash is left
+ * behind. Inside a segment, such as `${ref}-${key}`, only the placeholder text is removed.
+ */
+function removePlaceholder(pattern, name) {
+    const placeholder = `\${${name}}`;
+    let result = pattern;
+    let from = 0;
+    for (let at = result.indexOf(placeholder, from); at !== -1; at = result.indexOf(placeholder, from)) {
+        const after = at + placeholder.length;
+        const wholeSegment = (at === 0 || result[at - 1] === '/') && (after === result.length || result[after] === '/');
+        if (wholeSegment && result[after] === '/') {
+            result = result.slice(0, at) + result.slice(after + 1);
+            from = at;
+        }
+        else if (wholeSegment && at > 0) {
+            result = result.slice(0, at - 1) + result.slice(after);
+            from = at - 1;
+        }
+        else {
+            result = result.slice(0, at) + result.slice(after);
+            from = at;
+        }
+    }
+    return result;
+}
+/** Splits resolved pattern text into literal text and the placeholders it still holds. */
+function tokenize(text) {
+    return text
+        .split(RESOLVED_PLACEHOLDERS)
+        .map((part, index) => index % 2 === 0
+        ? { kind: 'text', text: part }
+        : { kind: part });
+}
+function tidy(text) {
+    return text.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
+}
+function compileKeyTemplate(rawOptions) {
+    // `${repository}` is an alias of `${GITHUB_REPOSITORY}`. Rewrite it first; `pattern` stays raw.
+    const options = {
+        ...rawOptions,
+        pattern: rawOptions.pattern.replaceAll('${repository}', '${GITHUB_REPOSITORY}'),
+    };
+    const keyCount = options.pattern.split(KEY_PLACEHOLDER).length - 1;
+    if (keyCount !== 1) {
+        throw new Error(`s3-key-pattern must contain \${key} exactly once (found ${keyCount}): "${options.pattern}"`);
+    }
+    const refScopedPattern = options.scopedToRepository
+        ? options.pattern
+        : removePlaceholder(options.pattern, 'GITHUB_REPOSITORY');
+    const pattern = options.scopedToRef
+        ? refScopedPattern
+        : removePlaceholder(refScopedPattern, 'ref');
+    const warnings = [];
+    if (options.scopedToRef && !pattern.includes('${ref}')) {
+        warnings.push('s3-key-pattern has no ${ref}, so caches are shared by every branch and pull request.');
+    }
+    if (!pattern.includes('${version}')) {
+        warnings.push('s3-key-pattern has no ${version}, so a cache saved with different paths or compression can be restored as a hit.');
+    }
+    const bareSpecialUses = new Set();
+    const expandAndSplit = (text, uses) => expandEnvironment(text, options.env ?? process.env, uses).split(KEY_PLACEHOLDER);
+    const [before, after] = expandAndSplit(pattern, bareSpecialUses);
+    for (const name of bareSpecialUses) {
+        warnings.push(`s3-key-pattern uses $${name}; write \${${name}} to use the ${name} placeholder.`);
+    }
+    const prefix = normalizePrefix(options.prefix);
+    const resolve = (text, value) => text.replace(RESOLVED_PLACEHOLDERS, (_match, name) => {
+        switch (name) {
+            case 'GITHUB_REPOSITORY':
+                return options.repository;
+            case 'prefix':
+                return prefix;
+            default:
+                return value(name);
+        }
+    });
+    const fill = (text, ref) => resolve(text, (name) => {
+        switch (name) {
+            case 'ref':
+                return encodeRef(ref);
+            case 'version':
+                return options.version;
+            default:
+                return options.archiveFilename;
+        }
+    });
+    const baseOf = (ref) => tidy(fill(before, ref)).replace(/^\//, '');
+    const suffixOf = (ref) => tidy(fill(after, ref));
+    // Human-readable form: only the parts that are fixed for the whole job are substituted.
+    const resolvedPattern = tidy(`${before}${KEY_PLACEHOLDER}${after}`.replace(RESOLVED_PLACEHOLDERS, (match, name) => {
+        switch (name) {
+            case 'GITHUB_REPOSITORY':
+                return options.repository;
+            case 'prefix':
+                return prefix;
+            default:
+                return match;
+        }
+    })).replace(/^\//, '');
+    // Scope text resolves like baseOf and suffixOf, but leaves the version, the archive filename
+    // and (for every ref) the ref as marked wildcards. None of them is ever empty in a saved object
+    // key, so tidy treats a mark exactly as it treats the value it stands for.
+    const scopeFill = (text, ref) => resolve(text, (name) => name === 'ref' && ref !== undefined ? encodeRef(ref) : `${MARK}${name}${MARK}`);
+    const scopeBaseOf = (ref) => tidy(scopeFill(before, ref)).replace(/^\//, '');
+    /**
+     * The unanchored regex source for the objects `base`/`suffix` text can produce for `ref`, with
+     * `groupSuffix` appended to capture group names so two sources can share one RegExp.
+     */
+    const scopeSource = (base, suffix, ref, groupSuffix) => {
+        const captured = new Set();
+        const toPattern = (text) => text
+            .split(MARK)
+            .map((part, index) => {
+            if (index % 2 === 0) {
+                return escapeRegExp(part);
+            }
+            if (part === 'archive_filename') {
+                return ARCHIVE_FILENAME_PATTERN;
+            }
+            const group = `${part}${groupSuffix}`;
+            if (captured.has(part)) {
+                return `\\k<${group}>`;
+            }
+            captured.add(part);
+            return part === 'ref'
+                ? `(?<${group}>${escapeRegExp(ENCODED_REF_START)}[^/]+)`
+                : `(?<${group}>[^/]+)`;
+        })
+            .join('');
+        const head = tidy(scopeFill(base, ref)).replace(/^\//, '');
+        return `${toPattern(head)}.+${toPattern(tidy(scopeFill(suffix, ref)))}`;
+    };
+    const tokens = [...tokenize(before), { kind: 'key' }, ...tokenize(after)];
+    const endsSegment = (token) => {
+        switch (token.kind) {
+            case 'text':
+                return /[/\\]/.test(token.text);
+            case 'prefix':
+                return prefix !== '';
+            case 'GITHUB_REPOSITORY':
+                return options.repository.includes('/');
+            default:
+                return false;
+        }
+    };
+    const varies = (token) => token.kind === 'key' || token.kind === 'version' || token.kind === 'ref';
+    /**
+     * True when the placeholder at `index` shares no path segment with a part of the object key
+     * that differs between objects (`${key}`, `${version}` or `${ref}`). Everything else has a
+     * fixed number of slashes, so the placeholder then sits at a fixed segment position that
+     * another repository's or ref's objects cannot shift. One exception keeps
+     * `${GITHUB_REPOSITORY}-${ref}` usable: an encoded full ref starts with `refs%2F` and a
+     * repository name cannot contain `%`, so a ref after the repository still ends it unambiguously
+     * when no `%` comes in between.
+     */
+    const isSegmentIsolated = (index) => {
+        for (let i = index - 1; i >= 0 && !endsSegment(tokens[i]); i--) {
+            if (varies(tokens[i])) {
+                return false;
+            }
+        }
+        let percentSeen = tokens[index].kind !== 'GITHUB_REPOSITORY' || options.repository.includes('%');
+        for (let i = index + 1; i < tokens.length && !endsSegment(tokens[i]); i++) {
+            const token = tokens[i];
+            if (token.kind === 'ref' && !percentSeen) {
+                return true;
+            }
+            if (varies(token)) {
+                return false;
+            }
+            if (token.kind === 'text' && token.text.includes('%')) {
+                percentSeen = true;
+            }
+        }
+        return true;
+    };
+    const indexesOf = (kind) => tokens.flatMap((token, index) => (token.kind === kind ? [index] : []));
+    const refSharesSegment = () => {
+        const refs = indexesOf('ref');
+        return refs.length > 0 && !refs.some((index) => isSegmentIsolated(index));
+    };
+    /** One anchored matcher per ref, built like scopeMatcher's, reused across candidates. */
+    const versionMatchers = new Map();
+    const versionMatcher = (ref) => {
+        let matcher = versionMatchers.get(ref);
+        if (!matcher) {
+            matcher = new RegExp(`^${scopeSource(before, after, ref, '')}$`, 's');
+            versionMatchers.set(ref, matcher);
+        }
+        return matcher;
+    };
+    return {
+        warnings,
+        pattern: rawOptions.pattern,
+        resolvedPattern,
+        version: options.version,
+        objectKey: (ref, key) => `${baseOf(ref)}${key}${suffixOf(ref)}`,
+        searchPrefix: (ref, keyPrefix) => `${baseOf(ref)}${keyPrefix}`,
+        scopePrefix: (ref) => scopeBaseOf(ref).split(MARK)[0],
+        scopeMatcher: (ref) => {
+            let source = scopeSource(before, after, ref, '');
+            if (!options.scopedToRef && refScopedPattern.includes('${ref}')) {
+                // Keys saved with scoped-to-ref true can also fit the pattern without its ref (the ref
+                // segment reads as the start of the key); leave those to a ref-scoped prune.
+                const [scopedBefore, scopedAfter] = expandAndSplit(refScopedPattern);
+                source = `(?!${scopeSource(scopedBefore, scopedAfter, undefined, 'Scoped')}$)${source}`;
+            }
+            return new RegExp(`^${source}$`, 's');
+        },
+        scopeProblem: (ref) => {
+            if (indexesOf('archive_filename').length === 0) {
+                return 'no-archive-filename';
+            }
+            const repositories = indexesOf('GITHUB_REPOSITORY');
+            if (options.repository !== '' &&
+                repositories.length > 0 &&
+                !repositories.some((index) => isSegmentIsolated(index))) {
+                return 'repository-shares-segment';
+            }
+            if (ref === undefined) {
+                return undefined;
+            }
+            if (indexesOf('ref').length === 0) {
+                return 'no-ref';
+            }
+            return refSharesSegment() ? 'ref-shares-segment' : undefined;
+        },
+        refSharesSegment,
+        extractKey: (ref, objectKey) => {
+            const head = baseOf(ref);
+            const tail = suffixOf(ref);
+            if (!objectKey.startsWith(head) ||
+                !objectKey.endsWith(tail) ||
+                objectKey.length <= head.length + tail.length) {
+                return undefined;
+            }
+            return objectKey.slice(head.length, objectKey.length - tail.length);
+        },
+        extractVersion: (ref, objectKey) => versionMatcher(ref).exec(objectKey)?.groups?.version,
+    };
+}
+
 // EXTERNAL MODULE: ./src/core/outcomes.ts
 var outcomes = __nccwpck_require__(9570);
 // EXTERNAL MODULE: ./src/utils/redact.ts
@@ -70952,7 +71258,12 @@ function notNoFiles(reason) {
 
 
 
-/** The name of the check object. A second run replaces the object, so the bucket gets no litter. */
+
+
+/**
+ * The start of the name of the check object. Each run adds its own suffix, so two runs at the same
+ * time do not use the same object. The run deletes its object, so the bucket gets no litter.
+ */
 const CHECK_OBJECT_NAME = '.cloud-cache-check';
 /** The 1-byte body of the check object. */
 const CHECK_BODY = 'c';
@@ -70963,11 +71274,13 @@ const CHECK_BODY = 'c';
 const SECURITY_GUIDE_TEXT = 'The Security guide lists the permission for each S3 call.';
 /**
  * The keys go under the repository and the prefix, as the cache archives of the default key
- * pattern do. A bucket policy that allows the cache keys then also allows the check keys.
+ * pattern do. The prefix goes through normalizePrefix, as in the cache steps, so the keys are in
+ * the folder of the cache. A bucket policy that allows the cache keys then also allows the check
+ * keys. `runId` makes the keys unique, so parallel check steps do not interfere.
  */
-function checkKeys(repository, prefix) {
-    const scope = `${repository ? `${repository}/` : ''}${prefix}`;
-    const object = `${scope}${CHECK_OBJECT_NAME}`;
+function checkKeys(repository, prefix, runId = (0,external_node_crypto_.randomUUID)()) {
+    const scope = `${repository ? `${repository}/` : ''}${normalizePrefix(prefix)}`;
+    const object = `${scope}${CHECK_OBJECT_NAME}-${runId}`;
     return {
         scope,
         object,
@@ -71128,7 +71441,10 @@ function failed(name, operation, err, bucket, callHint) {
         hint: setupHint(kind, bucket) ?? callHint,
     };
 }
-/** Check 1: list under the scope. `stop` is set when each later call must fail the same way. */
+/**
+ * Check 1: list under the scope. `stop` is set when each later call must fail the same way. `kind`
+ * is set when the list failed.
+ */
 async function listCheck(storage, keys, readOnly) {
     const { client, bucket } = storage;
     const name = 'List the bucket';
@@ -71143,6 +71459,7 @@ async function listCheck(storage, keys, readOnly) {
         return {
             row: failed(name, 'ListObjectsV2', err, bucket, `The key cannot list the bucket. Give it s3:ListBucket. ${users}`),
             stop: stopsLaterChecks(errorKind(err)) ? 'The list failed.' : undefined,
+            kind: errorKind(err),
         };
     }
 }
@@ -71181,7 +71498,7 @@ async function runWriteChecks(storage, keys) {
             const row = failed(writeName, 'PutObject', err, bucket, 'The key cannot write to the bucket. Give it s3:PutObject, or use it only with read-only: true.');
             if (kind !== 'denied' && setupHint(kind, bucket) === undefined) {
                 row.hint =
-                    'The storage refused the write. On a bucket with Object Lock, a second run cannot replace the check object of the first run.';
+                    "The storage refused the write. A bucket with an Object Lock default retention refuses a write without a checksum. For such a bucket, set CLOUD_CACHE_SDK_CHECKSUMS to 'true'.";
             }
             rows.push(row);
             stop = 'The write failed.';
@@ -71298,6 +71615,7 @@ async function multipartCheck(storage, keys, name, provider) {
 async function runReadChecksOnly(storage, keys) {
     const { client, bucket } = storage;
     const list = await listCheck(storage, keys, true);
+    const listDenied = list.kind === 'denied';
     const rows = [list.row];
     const stop = list.stop;
     const readName = 'Read an object';
@@ -71323,7 +71641,12 @@ async function runReadChecksOnly(storage, keys) {
             });
         }
         else {
-            rows.push(failed(readName, 'HeadObject', err, bucket, 'The key cannot read objects. Give it s3:GetObject. A restore needs it.'));
+            // On AWS S3, HeadObject of a key with no object returns 403, not 404, without s3:ListBucket.
+            // When the list was also denied, the 403 can come from the missing s3:ListBucket only.
+            const callHint = listDenied
+                ? 'The key cannot read objects, or it cannot list the bucket. Without s3:ListBucket, AWS S3 returns 403, not 404, for HeadObject of a key with no object. Give it s3:ListBucket and s3:GetObject. A restore needs both.'
+                : 'The key cannot read objects. Give it s3:GetObject. A restore needs it.';
+            rows.push(failed(readName, 'HeadObject', err, bucket, callHint));
         }
     }
     return rows;
@@ -71701,8 +72024,6 @@ async function mapWithConcurrency(items, concurrency, fn) {
 
 // EXTERNAL MODULE: ./src/ci/github.ts + 1 modules
 var github = __nccwpck_require__(6418);
-// EXTERNAL MODULE: external "node:crypto"
-var external_node_crypto_ = __nccwpck_require__(7598);
 // EXTERNAL MODULE: external "node:fs"
 var external_node_fs_ = __nccwpck_require__(3024);
 // EXTERNAL MODULE: external "node:os"
@@ -73367,310 +73688,6 @@ function formatTuning(direction, settings, sizeBytes, fixed = {}) {
             : ` (raised from the set ${fixed.partSize / MiB} MiB)`;
     const partSize = `${settings.partSize / MiB} MiB${mark}`;
     return `Transfer tuning: auto selected ${concurrency} x ${partSize} for the ${direction} of ${size}`;
-}
-
-;// CONCATENATED MODULE: ./src/core/keyTemplate.ts
-/**
- * Turns `s3-key-pattern` into object keys, listing prefixes and key extraction.
- *
- * The pattern is split around its single `${key}`. The text before it (the base) and after it
- * (the suffix) is resolved without the key, so a key is inserted verbatim and can be read back
- * by slicing the base and suffix off an object key, even when the key contains `/` or `$`.
- */
-const SPECIAL_VARIABLES = new Set([
-    'GITHUB_REPOSITORY',
-    'repository',
-    'prefix',
-    'ref',
-    'key',
-    'version',
-    'archive_filename',
-]);
-const KEY_PLACEHOLDER = '${key}';
-const RESOLVED_PLACEHOLDERS = /\$\{(GITHUB_REPOSITORY|prefix|ref|version|archive_filename)\}/g;
-/** Wraps a wildcard's name in scope text; it never occurs in a pattern or an object key. */
-const MARK = '\u0000';
-/** Every encoded full Git ref (refs/...) starts with this, and a repository name cannot. */
-const ENCODED_REF_START = 'refs%2F';
-const ARCHIVE_FILENAME_PATTERN = '(?:cache\\.tar\\.zst|cache\\.tar\\.gz)';
-function escapeRegExp(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-/** Encodes a Git ref as one path segment: refs/heads/main becomes refs%2Fheads%2Fmain. */
-function encodeRef(ref) {
-    return encodeURIComponent(ref);
-}
-/** Forward slashes, no leading slash, and a trailing slash when non-empty. */
-function normalizePrefix(prefix) {
-    const trimmed = prefix.trim().replace(/\\/g, '/').replace(/^\/+/, '');
-    return trimmed && !trimmed.endsWith('/') ? `${trimmed}/` : trimmed;
-}
-/**
- * Expands `${env.NAME}`, `${NAME}` and `$NAME` in a single pass, so an expanded value is never
- * expanded again. Unset braced names become empty; unset bare names stay literal. Special
- * variables such as `${key}` are left for compileKeyTemplate. A bare special variable (`$ref`
- * rather than `${ref}`) is never expanded from the environment either; its name is recorded in
- * `bareSpecialUses` so the caller can warn about it.
- */
-function expandEnvironment(text, env, bareSpecialUses) {
-    return text.replace(/\$\{([A-Za-z0-9_.-]+)\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (match, braced, bare) => {
-        if (braced !== undefined) {
-            if (SPECIAL_VARIABLES.has(braced)) {
-                return match;
-            }
-            const name = braced.startsWith('env.') ? braced.slice(4) : braced;
-            return env[name] ?? '';
-        }
-        if (SPECIAL_VARIABLES.has(bare)) {
-            bareSpecialUses?.add(bare);
-            return match;
-        }
-        return env[bare] ?? match;
-    });
-}
-/**
- * Removes `${name}`. When it is a whole path segment (a `/` or the start of the pattern before it,
- * and a `/` or the end after it), one adjacent `/` goes with it: the one that follows it when
- * present, otherwise the one that precedes it, so no leading, doubled or trailing slash is left
- * behind. Inside a segment, such as `${ref}-${key}`, only the placeholder text is removed.
- */
-function removePlaceholder(pattern, name) {
-    const placeholder = `\${${name}}`;
-    let result = pattern;
-    let from = 0;
-    for (let at = result.indexOf(placeholder, from); at !== -1; at = result.indexOf(placeholder, from)) {
-        const after = at + placeholder.length;
-        const wholeSegment = (at === 0 || result[at - 1] === '/') && (after === result.length || result[after] === '/');
-        if (wholeSegment && result[after] === '/') {
-            result = result.slice(0, at) + result.slice(after + 1);
-            from = at;
-        }
-        else if (wholeSegment && at > 0) {
-            result = result.slice(0, at - 1) + result.slice(after);
-            from = at - 1;
-        }
-        else {
-            result = result.slice(0, at) + result.slice(after);
-            from = at;
-        }
-    }
-    return result;
-}
-/** Splits resolved pattern text into literal text and the placeholders it still holds. */
-function tokenize(text) {
-    return text
-        .split(RESOLVED_PLACEHOLDERS)
-        .map((part, index) => index % 2 === 0
-        ? { kind: 'text', text: part }
-        : { kind: part });
-}
-function tidy(text) {
-    return text.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
-}
-function compileKeyTemplate(rawOptions) {
-    // `${repository}` is an alias of `${GITHUB_REPOSITORY}`. Rewrite it first; `pattern` stays raw.
-    const options = {
-        ...rawOptions,
-        pattern: rawOptions.pattern.replaceAll('${repository}', '${GITHUB_REPOSITORY}'),
-    };
-    const keyCount = options.pattern.split(KEY_PLACEHOLDER).length - 1;
-    if (keyCount !== 1) {
-        throw new Error(`s3-key-pattern must contain \${key} exactly once (found ${keyCount}): "${options.pattern}"`);
-    }
-    const refScopedPattern = options.scopedToRepository
-        ? options.pattern
-        : removePlaceholder(options.pattern, 'GITHUB_REPOSITORY');
-    const pattern = options.scopedToRef
-        ? refScopedPattern
-        : removePlaceholder(refScopedPattern, 'ref');
-    const warnings = [];
-    if (options.scopedToRef && !pattern.includes('${ref}')) {
-        warnings.push('s3-key-pattern has no ${ref}, so caches are shared by every branch and pull request.');
-    }
-    if (!pattern.includes('${version}')) {
-        warnings.push('s3-key-pattern has no ${version}, so a cache saved with different paths or compression can be restored as a hit.');
-    }
-    const bareSpecialUses = new Set();
-    const expandAndSplit = (text, uses) => expandEnvironment(text, options.env ?? process.env, uses).split(KEY_PLACEHOLDER);
-    const [before, after] = expandAndSplit(pattern, bareSpecialUses);
-    for (const name of bareSpecialUses) {
-        warnings.push(`s3-key-pattern uses $${name}; write \${${name}} to use the ${name} placeholder.`);
-    }
-    const prefix = normalizePrefix(options.prefix);
-    const resolve = (text, value) => text.replace(RESOLVED_PLACEHOLDERS, (_match, name) => {
-        switch (name) {
-            case 'GITHUB_REPOSITORY':
-                return options.repository;
-            case 'prefix':
-                return prefix;
-            default:
-                return value(name);
-        }
-    });
-    const fill = (text, ref) => resolve(text, (name) => {
-        switch (name) {
-            case 'ref':
-                return encodeRef(ref);
-            case 'version':
-                return options.version;
-            default:
-                return options.archiveFilename;
-        }
-    });
-    const baseOf = (ref) => tidy(fill(before, ref)).replace(/^\//, '');
-    const suffixOf = (ref) => tidy(fill(after, ref));
-    // Human-readable form: only the parts that are fixed for the whole job are substituted.
-    const resolvedPattern = tidy(`${before}${KEY_PLACEHOLDER}${after}`.replace(RESOLVED_PLACEHOLDERS, (match, name) => {
-        switch (name) {
-            case 'GITHUB_REPOSITORY':
-                return options.repository;
-            case 'prefix':
-                return prefix;
-            default:
-                return match;
-        }
-    })).replace(/^\//, '');
-    // Scope text resolves like baseOf and suffixOf, but leaves the version, the archive filename
-    // and (for every ref) the ref as marked wildcards. None of them is ever empty in a saved object
-    // key, so tidy treats a mark exactly as it treats the value it stands for.
-    const scopeFill = (text, ref) => resolve(text, (name) => name === 'ref' && ref !== undefined ? encodeRef(ref) : `${MARK}${name}${MARK}`);
-    const scopeBaseOf = (ref) => tidy(scopeFill(before, ref)).replace(/^\//, '');
-    /**
-     * The unanchored regex source for the objects `base`/`suffix` text can produce for `ref`, with
-     * `groupSuffix` appended to capture group names so two sources can share one RegExp.
-     */
-    const scopeSource = (base, suffix, ref, groupSuffix) => {
-        const captured = new Set();
-        const toPattern = (text) => text
-            .split(MARK)
-            .map((part, index) => {
-            if (index % 2 === 0) {
-                return escapeRegExp(part);
-            }
-            if (part === 'archive_filename') {
-                return ARCHIVE_FILENAME_PATTERN;
-            }
-            const group = `${part}${groupSuffix}`;
-            if (captured.has(part)) {
-                return `\\k<${group}>`;
-            }
-            captured.add(part);
-            return part === 'ref'
-                ? `(?<${group}>${escapeRegExp(ENCODED_REF_START)}[^/]+)`
-                : `(?<${group}>[^/]+)`;
-        })
-            .join('');
-        const head = tidy(scopeFill(base, ref)).replace(/^\//, '');
-        return `${toPattern(head)}.+${toPattern(tidy(scopeFill(suffix, ref)))}`;
-    };
-    const tokens = [...tokenize(before), { kind: 'key' }, ...tokenize(after)];
-    const endsSegment = (token) => {
-        switch (token.kind) {
-            case 'text':
-                return /[/\\]/.test(token.text);
-            case 'prefix':
-                return prefix !== '';
-            case 'GITHUB_REPOSITORY':
-                return options.repository.includes('/');
-            default:
-                return false;
-        }
-    };
-    const varies = (token) => token.kind === 'key' || token.kind === 'version' || token.kind === 'ref';
-    /**
-     * True when the placeholder at `index` shares no path segment with a part of the object key
-     * that differs between objects (`${key}`, `${version}` or `${ref}`). Everything else has a
-     * fixed number of slashes, so the placeholder then sits at a fixed segment position that
-     * another repository's or ref's objects cannot shift. One exception keeps
-     * `${GITHUB_REPOSITORY}-${ref}` usable: an encoded full ref starts with `refs%2F` and a
-     * repository name cannot contain `%`, so a ref after the repository still ends it unambiguously
-     * when no `%` comes in between.
-     */
-    const isSegmentIsolated = (index) => {
-        for (let i = index - 1; i >= 0 && !endsSegment(tokens[i]); i--) {
-            if (varies(tokens[i])) {
-                return false;
-            }
-        }
-        let percentSeen = tokens[index].kind !== 'GITHUB_REPOSITORY' || options.repository.includes('%');
-        for (let i = index + 1; i < tokens.length && !endsSegment(tokens[i]); i++) {
-            const token = tokens[i];
-            if (token.kind === 'ref' && !percentSeen) {
-                return true;
-            }
-            if (varies(token)) {
-                return false;
-            }
-            if (token.kind === 'text' && token.text.includes('%')) {
-                percentSeen = true;
-            }
-        }
-        return true;
-    };
-    const indexesOf = (kind) => tokens.flatMap((token, index) => (token.kind === kind ? [index] : []));
-    const refSharesSegment = () => {
-        const refs = indexesOf('ref');
-        return refs.length > 0 && !refs.some((index) => isSegmentIsolated(index));
-    };
-    /** One anchored matcher per ref, built like scopeMatcher's, reused across candidates. */
-    const versionMatchers = new Map();
-    const versionMatcher = (ref) => {
-        let matcher = versionMatchers.get(ref);
-        if (!matcher) {
-            matcher = new RegExp(`^${scopeSource(before, after, ref, '')}$`, 's');
-            versionMatchers.set(ref, matcher);
-        }
-        return matcher;
-    };
-    return {
-        warnings,
-        pattern: rawOptions.pattern,
-        resolvedPattern,
-        version: options.version,
-        objectKey: (ref, key) => `${baseOf(ref)}${key}${suffixOf(ref)}`,
-        searchPrefix: (ref, keyPrefix) => `${baseOf(ref)}${keyPrefix}`,
-        scopePrefix: (ref) => scopeBaseOf(ref).split(MARK)[0],
-        scopeMatcher: (ref) => {
-            let source = scopeSource(before, after, ref, '');
-            if (!options.scopedToRef && refScopedPattern.includes('${ref}')) {
-                // Keys saved with scoped-to-ref true can also fit the pattern without its ref (the ref
-                // segment reads as the start of the key); leave those to a ref-scoped prune.
-                const [scopedBefore, scopedAfter] = expandAndSplit(refScopedPattern);
-                source = `(?!${scopeSource(scopedBefore, scopedAfter, undefined, 'Scoped')}$)${source}`;
-            }
-            return new RegExp(`^${source}$`, 's');
-        },
-        scopeProblem: (ref) => {
-            if (indexesOf('archive_filename').length === 0) {
-                return 'no-archive-filename';
-            }
-            const repositories = indexesOf('GITHUB_REPOSITORY');
-            if (options.repository !== '' &&
-                repositories.length > 0 &&
-                !repositories.some((index) => isSegmentIsolated(index))) {
-                return 'repository-shares-segment';
-            }
-            if (ref === undefined) {
-                return undefined;
-            }
-            if (indexesOf('ref').length === 0) {
-                return 'no-ref';
-            }
-            return refSharesSegment() ? 'ref-shares-segment' : undefined;
-        },
-        refSharesSegment,
-        extractKey: (ref, objectKey) => {
-            const head = baseOf(ref);
-            const tail = suffixOf(ref);
-            if (!objectKey.startsWith(head) ||
-                !objectKey.endsWith(tail) ||
-                objectKey.length <= head.length + tail.length) {
-                return undefined;
-            }
-            return objectKey.slice(head.length, objectKey.length - tail.length);
-        },
-        extractVersion: (ref, objectKey) => versionMatcher(ref).exec(objectKey)?.groups?.version,
-    };
 }
 
 ;// CONCATENATED MODULE: ./src/core/version.ts
