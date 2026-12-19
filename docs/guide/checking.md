@@ -60,7 +60,7 @@ A key that can read and cannot write:
 Cloud cache check
 Storage: s3://my-ci-cache-bucket, provider r2 (from the endpoint), region auto, path-style false
 Credentials: from access-key and secret-key
-Check object: octo/app/.cloud-cache-check
+Check object: octo/app/.cloud-cache-check-0f5c2a9e-7d41-4b8e-9a3c-2e6b1f0d8c47
 | Check | Result | Detail |
 | List the bucket | ok | ListObjectsV2, 0.21 s |
 | Write an object | FAILED | PutObject returned HTTP 403 Forbidden (AccessDenied) |
@@ -101,21 +101,28 @@ that does not answer, or a missing policy action.
 
 ## The check object
 
-The step writes a 1-byte object at `<repository>/<prefix>.cloud-cache-check`. This is the
-location of the cache archives of the default `s3-key-pattern`. A policy that allows the cache
-keys thus also allows the check object. The key is the same in each run, so a second run
-replaces the object. The bucket does not get more objects.
+The step writes a 1-byte object at `<repository>/<prefix>/.cloud-cache-check-<id>`. The step
+adds the `/` after the prefix as the cache steps do, so `prefix: ci-cache` and `prefix: /ci-cache/`
+both give `<repository>/ci-cache/`. With no prefix, the object is at
+`<repository>/.cloud-cache-check-<id>`. This is the location of the cache archives of the default
+`s3-key-pattern`. A policy that allows the cache keys thus also allows the check object.
 
-The step deletes the object at the end. When the policy does not allow the delete, the object
-stays in the bucket. It has 1 byte.
+`<id>` is a random value that is new in each run. Two check steps at the same time, for example in
+the legs of a matrix job, thus use different objects. One step does not delete or read the object
+of another step.
 
-The multipart upload uses the key `<repository>/<prefix>.cloud-cache-check-multipart`. The step
-stops the upload, so no object gets this key. When the stop fails, the upload stays until a
+The step deletes its object at the end. When the policy does not allow the delete, the object
+stays in the bucket. It has 1 byte. A next run does not replace it, because the next run has a
+different `<id>`. The objects that stay start with `<repository>/<prefix>/.cloud-cache-check-`.
+
+The multipart upload uses the key `<repository>/<prefix>/.cloud-cache-check-<id>-multipart`. The
+step stops the upload, so no object gets this key. When the stop fails, the upload stays until a
 lifecycle rule or [`prune`](./pruning.md) with `abort-uploads-older-than-hours` removes it.
 
 ::: warning Object Lock
-On a bucket with Object Lock, a second run cannot replace the check object of the first run. The
-write check then fails, and the detail names the error of the storage.
+A bucket with an Object Lock default retention refuses a write without a checksum. The write check
+then fails, and the detail names the error of the storage. See
+[Object Lock](../providers/aws-s3.md#_4-object-lock).
 :::
 
 ## Read-only keys
@@ -136,9 +143,12 @@ With `read-only: true`, the step runs two checks and writes nothing:
 | Check | S3 calls | Result |
 | --- | --- | --- |
 | List the bucket | `ListObjectsV2` with `max-keys` 1 | As above |
-| Read an object | `HeadObject` of `<repository>/<prefix>.cloud-cache-check-missing` | `ok` for `404 Not Found` or `200 OK`. `FAILED` for `403 Forbidden` |
+| Read an object | `HeadObject` of `<repository>/<prefix>/.cloud-cache-check-<id>-missing` | `ok` for `404 Not Found` or `200 OK`. `FAILED` for `403 Forbidden` |
 
 A `404` is the expected answer: no object has this key. A key without `s3:GetObject` gets `403`.
+On AWS S3, a key without `s3:ListBucket` also gets `403`, not `404`, for a key with no object. When
+the list check and the read check both fail, the step thus names `s3:ListBucket` and
+`s3:GetObject`.
 
 ## Inputs
 

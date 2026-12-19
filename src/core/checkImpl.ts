@@ -15,6 +15,7 @@ import {
   ListObjectsV2Command,
   PutObjectCommand,
 } from '@aws-sdk/client-s3';
+import { randomUUID } from 'node:crypto';
 import { getHost, type SummaryTableRow } from '../ci/host';
 import { log } from '../ci/log';
 import { Defaults, Inputs, Outputs } from '../constants';
@@ -26,10 +27,14 @@ import {
   usefulMessage,
 } from '../storage/errors';
 import { getInputAsBool } from '../utils/inputUtils';
+import { normalizePrefix } from './keyTemplate';
 import { toError } from './outcomes';
 import { canWrite, escapeHtml, flush } from './summary';
 
-/** The name of the check object. A second run replaces the object, so the bucket gets no litter. */
+/**
+ * The start of the name of the check object. Each run adds its own suffix, so two runs at the same
+ * time do not use the same object. The run deletes its object, so the bucket gets no litter.
+ */
 export const CHECK_OBJECT_NAME = '.cloud-cache-check';
 
 /** The 1-byte body of the check object. */
@@ -66,11 +71,17 @@ export interface CheckKeys {
 
 /**
  * The keys go under the repository and the prefix, as the cache archives of the default key
- * pattern do. A bucket policy that allows the cache keys then also allows the check keys.
+ * pattern do. The prefix goes through normalizePrefix, as in the cache steps, so the keys are in
+ * the folder of the cache. A bucket policy that allows the cache keys then also allows the check
+ * keys. `runId` makes the keys unique, so parallel check steps do not interfere.
  */
-export function checkKeys(repository: string, prefix: string): CheckKeys {
-  const scope = `${repository ? `${repository}/` : ''}${prefix}`;
-  const object = `${scope}${CHECK_OBJECT_NAME}`;
+export function checkKeys(
+  repository: string,
+  prefix: string,
+  runId: string = randomUUID()
+): CheckKeys {
+  const scope = `${repository ? `${repository}/` : ''}${normalizePrefix(prefix)}`;
+  const object = `${scope}${CHECK_OBJECT_NAME}-${runId}`;
   return {
     scope,
     object,
@@ -357,7 +368,7 @@ async function runWriteChecks(storage: StorageContext, keys: CheckKeys): Promise
       );
       if (kind !== 'denied' && setupHint(kind, bucket) === undefined) {
         row.hint =
-          'The storage refused the write. On a bucket with Object Lock, a second run cannot replace the check object of the first run.';
+          "The storage refused the write. A bucket with an Object Lock default retention refuses a write without a checksum. For such a bucket, set CLOUD_CACHE_SDK_CHECKSUMS to 'true'.";
       }
       rows.push(row);
       stop = 'The write failed.';

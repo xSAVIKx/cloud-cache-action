@@ -1,6 +1,10 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { HeadObjectCommand, ListMultipartUploadsCommand, type S3Client } from '@aws-sdk/client-s3';
+import {
+  ListMultipartUploadsCommand,
+  ListObjectsV2Command,
+  type S3Client,
+} from '@aws-sdk/client-s3';
 import { CHECK_OBJECT_NAME, checkImpl } from '../../src/core/checkImpl';
 import {
   createTestS3Client,
@@ -68,13 +72,12 @@ function takeOutputs(): Record<string, string> {
   return outputs;
 }
 
-async function objectExists(key: string): Promise<boolean> {
-  try {
-    await client.send(new HeadObjectCommand({ Bucket: s3.bucket, Key: key }));
-    return true;
-  } catch {
-    return false;
-  }
+/** The keys of the check objects under a folder. Each run has its own key. */
+async function checkObjectsIn(folder: string): Promise<string[]> {
+  const listed = await client.send(
+    new ListObjectsV2Command({ Bucket: s3.bucket, Prefix: `${folder}${CHECK_OBJECT_NAME}` })
+  );
+  return (listed.Contents ?? []).map((object) => object.Key as string);
 }
 
 beforeAll(async () => {
@@ -115,23 +118,23 @@ afterEach(() => {
 
 describe('checkImpl integration', () => {
   itS3('passes on the test server and leaves no object and no upload', async () => {
-    setInputs({ prefix: 'ci/' });
+    setInputs({ prefix: 'ci' });
     await checkImpl();
     expect(process.exitCode ?? 0).toBe(0);
     expect(takeOutputs()['check-result']).toBe('ok');
 
-    expect(await objectExists(`${repository}/ci/${CHECK_OBJECT_NAME}`)).toBe(false);
+    expect(await checkObjectsIn(`${repository}/ci/`)).toEqual([]);
     const uploads = await client.send(
       new ListMultipartUploadsCommand({ Bucket: s3.bucket, Prefix: `${repository}/` })
     );
     expect(uploads.Uploads ?? []).toEqual([]);
   });
 
-  itS3('passes a second time, because the check object has a fixed key', async () => {
+  itS3('passes two runs at the same time, because each run has its own key', async () => {
     setInputs({});
-    await checkImpl();
-    await checkImpl();
+    await Promise.all([checkImpl(), checkImpl()]);
     expect(process.exitCode ?? 0).toBe(0);
+    expect(await checkObjectsIn(`${repository}/`)).toEqual([]);
   });
 
   itS3('passes in read-only mode and writes nothing', async () => {
@@ -139,7 +142,7 @@ describe('checkImpl integration', () => {
     await checkImpl();
     expect(process.exitCode ?? 0).toBe(0);
     expect(takeOutputs()['check-result']).toBe('ok');
-    expect(await objectExists(`${repository}/ro/${CHECK_OBJECT_NAME}`)).toBe(false);
+    expect(await checkObjectsIn(`${repository}/ro/`)).toEqual([]);
   });
 
   itS3('fails with a wrong secret key', async () => {

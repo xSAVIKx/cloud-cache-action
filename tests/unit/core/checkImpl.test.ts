@@ -153,17 +153,37 @@ function tableResults(host: FakeHost): Array<[string, string]> {
 
 describe('checkKeys', () => {
   it('puts the check objects under the repository and the prefix', () => {
-    expect(checkKeys('octo/app', 'ci/')).toEqual({
+    expect(checkKeys('octo/app', 'ci/', 'run-1')).toEqual({
       scope: 'octo/app/ci/',
-      object: `octo/app/ci/${CHECK_OBJECT_NAME}`,
-      multipart: `octo/app/ci/${CHECK_OBJECT_NAME}-multipart`,
-      missing: `octo/app/ci/${CHECK_OBJECT_NAME}-missing`,
+      object: `octo/app/ci/${CHECK_OBJECT_NAME}-run-1`,
+      multipart: `octo/app/ci/${CHECK_OBJECT_NAME}-run-1-multipart`,
+      missing: `octo/app/ci/${CHECK_OBJECT_NAME}-run-1-missing`,
     });
   });
 
+  it.each([
+    ['ci', 'octo/app/ci/'],
+    ['/ci/', 'octo/app/ci/'],
+    ['ci-cache', 'octo/app/ci-cache/'],
+    ['  ci\\sub  ', 'octo/app/ci/sub/'],
+  ])('normalizes the prefix %j as the cache does', (prefix, scope) => {
+    const keys = checkKeys('octo/app', prefix, 'run-1');
+    expect(keys.scope).toBe(scope);
+    expect(keys.object).toBe(`${scope}${CHECK_OBJECT_NAME}-run-1`);
+  });
+
   it('uses the bucket root when there is no repository and no prefix', () => {
-    expect(checkKeys('', '').object).toBe(CHECK_OBJECT_NAME);
+    expect(checkKeys('', '', 'run-1').object).toBe(`${CHECK_OBJECT_NAME}-run-1`);
     expect(checkKeys('', '').scope).toBe('');
+  });
+
+  it('gives each run its own keys', () => {
+    const first = checkKeys('octo/app', 'ci');
+    const second = checkKeys('octo/app', 'ci');
+    expect(first.object).not.toBe(second.object);
+    expect(first.multipart).not.toBe(second.multipart);
+    expect(first.object.startsWith(`octo/app/ci/${CHECK_OBJECT_NAME}-`)).toBe(true);
+    expect(first.multipart.startsWith(`${first.object}`)).toBe(true);
   });
 });
 
@@ -229,7 +249,8 @@ describe('checkImpl', () => {
       ['Delete the object (for prune)', 'ok'],
     ]);
 
-    const object = `octo/app/${CHECK_OBJECT_NAME}`;
+    const object = s3Mock.commandCalls(PutObjectCommand)[0].args[0].input.Key as string;
+    expect(object).toMatch(new RegExp(`^octo/app/\\${CHECK_OBJECT_NAME}-[0-9a-f-]{36}$`));
     expect(s3Mock.commandCalls(ListObjectsV2Command)[0].args[0].input).toEqual({
       Bucket: 'cache-bucket',
       Prefix: 'octo/app/',
@@ -295,10 +316,37 @@ describe('checkImpl', () => {
     healthyBucket();
     setHost((host = fakeHost({ ...BASE_INPUTS, prefix: 'ci/' })));
     await checkImpl();
-    expect(s3Mock.commandCalls(PutObjectCommand)[0].args[0].input.Key).toBe(
-      `octo/app/ci/${CHECK_OBJECT_NAME}`
+    expect(s3Mock.commandCalls(PutObjectCommand)[0].args[0].input.Key).toMatch(
+      new RegExp(`^octo/app/ci/\\${CHECK_OBJECT_NAME}-`)
     );
     expect(s3Mock.commandCalls(ListObjectsV2Command)[0].args[0].input.Prefix).toBe('octo/app/ci/');
+  });
+
+  it('puts the check object in the folder of the cache when the prefix has no slash', async () => {
+    healthyBucket();
+    setHost((host = fakeHost({ ...BASE_INPUTS, prefix: 'ci-cache' })));
+    await checkImpl();
+    expect(s3Mock.commandCalls(PutObjectCommand)[0].args[0].input.Key).toMatch(
+      new RegExp(`^octo/app/ci-cache/\\${CHECK_OBJECT_NAME}-`)
+    );
+    expect(s3Mock.commandCalls(ListObjectsV2Command)[0].args[0].input.Prefix).toBe(
+      'octo/app/ci-cache/'
+    );
+  });
+
+  it('uses other keys in a second run, so parallel runs do not touch the same object', async () => {
+    healthyBucket();
+    await checkImpl();
+    await checkImpl();
+    const puts = s3Mock.commandCalls(PutObjectCommand).map((call) => call.args[0].input.Key);
+    const uploads = s3Mock
+      .commandCalls(CreateMultipartUploadCommand)
+      .map((call) => call.args[0].input.Key);
+    const deletes = s3Mock.commandCalls(DeleteObjectCommand).map((call) => call.args[0].input.Key);
+    expect(puts).toHaveLength(2);
+    expect(puts[0]).not.toBe(puts[1]);
+    expect(uploads[0]).not.toBe(uploads[1]);
+    expect(deletes).toEqual(puts);
   });
 
   it('fails on a read-only key and does not run the checks that need the write', async () => {
@@ -449,7 +497,8 @@ describe('checkImpl', () => {
     expect(host.outputs.get(Outputs.CheckResult)).toBe('ok');
     const log = host.infos.join('\n');
     expect(log).toContain('Only prune needs s3:DeleteObject.');
-    expect(log).toContain(`The check object stays at octo/app/${CHECK_OBJECT_NAME}.`);
+    const object = s3Mock.commandCalls(PutObjectCommand)[0].args[0].input.Key as string;
+    expect(log).toContain(`The check object stays at ${object}.`);
     expect(log).toContain('All required checks passed.');
   });
 
@@ -492,10 +541,12 @@ describe('checkImpl', () => {
         ['List the bucket', 'ok'],
         ['Read an object', 'ok'],
       ]);
-      expect(s3Mock.commandCalls(HeadObjectCommand)[0].args[0].input).toEqual({
+      expect(s3Mock.commandCalls(HeadObjectCommand)[0].args[0].input).toMatchObject({
         Bucket: 'cache-bucket',
-        Key: `octo/app/${CHECK_OBJECT_NAME}-missing`,
       });
+      expect(s3Mock.commandCalls(HeadObjectCommand)[0].args[0].input.Key).toMatch(
+        new RegExp(`^octo/app/\\${CHECK_OBJECT_NAME}-.+-missing$`)
+      );
       expect(s3Mock.commandCalls(PutObjectCommand)).toHaveLength(0);
       expect(s3Mock.commandCalls(CreateMultipartUploadCommand)).toHaveLength(0);
       expect(s3Mock.commandCalls(AbortMultipartUploadCommand)).toHaveLength(0);
