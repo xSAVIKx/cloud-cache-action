@@ -17,6 +17,7 @@ const MANIFESTS: Record<CliCommand, string> = {
   save: 'action.yml',
   inspect: 'inspect/action.yml',
   prune: 'prune/action.yml',
+  check: 'check/action.yml',
 };
 
 // Inputs that the code reads as booleans although the manifest has no default.
@@ -41,8 +42,14 @@ describe('CLI input defaults', () => {
     }
   );
 
-  it('has a table for exactly the four commands', () => {
-    expect(Object.keys(INPUT_DEFAULTS).sort()).toEqual(['inspect', 'prune', 'restore', 'save']);
+  it('has a table for exactly the five commands', () => {
+    expect(Object.keys(INPUT_DEFAULTS).sort()).toEqual([
+      'check',
+      'inspect',
+      'prune',
+      'restore',
+      'save',
+    ]);
   });
 
   it('BOOLEAN_INPUTS holds the true/false defaults and the boolean inputs without a default', () => {

@@ -5,6 +5,7 @@ import { getHost, setHost } from '../ci/host';
 import { FileStateProvider } from '../ci/stateFile';
 import { State } from '../constants';
 import { gitHubCacheServiceProblem } from '../core/cacheMode';
+import { checkImpl } from '../core/checkImpl';
 import { inspectImpl } from '../core/inspectImpl';
 import { pruneImpl } from '../core/pruneImpl';
 import { restoreImpl } from '../core/restoreImpl';
@@ -272,6 +273,9 @@ async function runCommand(args: CliRun, state: FileStateProvider): Promise<void>
       return;
     case 'prune':
       await pruneImpl();
+      return;
+    case 'check':
+      await checkImpl();
       return;
   }
 }

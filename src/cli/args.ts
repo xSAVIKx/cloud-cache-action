@@ -245,6 +245,7 @@ const SYNOPSIS = [
   '  save      Save a cache. After a restore, read the state of that restore.',
   '  inspect   Show which cache a restore would pick. Download nothing.',
   '  prune     Delete old caches.',
+  '  check     Check the storage setup: list, write, read and delete one small object.',
 ];
 
 /** The short usage text that follows a usage error. */

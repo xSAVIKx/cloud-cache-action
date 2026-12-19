@@ -460,6 +460,47 @@ jobs:
           test "${{ steps.inspect-miss.outputs.would-hit }}" = "false"
           test -z "${{ steps.inspect-miss.outputs.would-match-object }}"
 
+  check:
+    name: Check sub-action
+    runs-on: ubuntu-latest
+    env:
+      AWS_ENDPOINT_URL: http://127.0.0.1:8333
+      AWS_ACCESS_KEY_ID: cloudcacheci
+      AWS_SECRET_ACCESS_KEY: cloudcachecisecret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node tests/ci/startSeaweedfs.ts
+      - name: Check the storage setup
+        id: check
+        uses: ./check
+        with:
+          bucket: cloud-cache-test
+      - name: Expect each check to pass
+        run: test "${{ steps.check.outputs.check-result }}" = "ok"
+      - name: Check the read permissions only
+        id: check-read-only
+        uses: ./check
+        with:
+          bucket: cloud-cache-test
+          read-only: true
+      - name: Expect the read checks to pass
+        run: test "${{ steps.check-read-only.outputs.check-result }}" = "ok"
+      - name: Check a bucket that does not exist
+        id: check-missing
+        continue-on-error: true
+        uses: ./check
+        with:
+          bucket: no-such-bucket-${{ github.run_id }}
+      - name: Expect the step to fail
+        run: |
+          test "${{ steps.check-missing.outcome }}" = "failure"
+          test "${{ steps.check-missing.outputs.check-result }}" = "failed"
+
   dual-cache:
     name: Dual-cache with the live GitHub Actions Cache
     runs-on: ubuntu-latest

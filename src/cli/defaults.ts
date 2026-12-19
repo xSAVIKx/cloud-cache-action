@@ -3,10 +3,10 @@
  * action manifest. The CLI has no runner, so this file holds the same values as literals.
  * `tests/unit/cli/defaults.test.ts` fails when a table differs from its manifest.
  *
- * `restore` and `save` use `action.yml`, `inspect` uses `inspect/action.yml`, and `prune` uses
- * `prune/action.yml`. Every value is a string, as the runner passes it.
+ * `restore` and `save` use `action.yml`, `inspect` uses `inspect/action.yml`, `prune` uses
+ * `prune/action.yml`, and `check` uses `check/action.yml`. Every value is a string, as the runner passes it.
  */
-export type CliCommand = 'restore' | 'save' | 'inspect' | 'prune';
+export type CliCommand = 'restore' | 'save' | 'inspect' | 'prune' | 'check';
 
 export const INPUT_DEFAULTS: Record<CliCommand, Record<string, string>> = {
   restore: {
@@ -154,6 +154,22 @@ export const INPUT_DEFAULTS: Record<CliCommand, Record<string, string>> = {
     ref: '',
     'dry-run': 'false',
     'metrics-file': '',
+  },
+  check: {
+    bucket: '',
+    endpoint: '',
+    region: '',
+    provider: '',
+    'access-key': '',
+    accessKey: '',
+    'secret-key': '',
+    secretKey: '',
+    'session-token': '',
+    sessionToken: '',
+    'force-path-style': '',
+    prefix: '',
+    'read-only': 'false',
+    'job-summary': 'true',
   },
 };
 

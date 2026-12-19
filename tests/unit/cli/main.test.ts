@@ -19,11 +19,13 @@ const restoreImpl = jest.fn<(state: IStateProvider, earlyExit?: boolean) => Prom
 const saveImpl = jest.fn<(state: IStateProvider) => Promise<unknown>>();
 const inspectImpl = jest.fn<() => Promise<void>>();
 const pruneImpl = jest.fn<() => Promise<void>>();
+const checkImpl = jest.fn<() => Promise<void>>();
 
 jest.unstable_mockModule('../../../src/core/restoreImpl', () => ({ restoreImpl }));
 jest.unstable_mockModule('../../../src/core/saveImpl', () => ({ saveImpl }));
 jest.unstable_mockModule('../../../src/core/inspectImpl', () => ({ inspectImpl }));
 jest.unstable_mockModule('../../../src/core/pruneImpl', () => ({ pruneImpl }));
+jest.unstable_mockModule('../../../src/core/checkImpl', () => ({ checkImpl }));
 // The real check runs the system tar, which differs per runner OS. tarCheck.test.ts tests it.
 const checkTar = jest.fn<() => Promise<void>>();
 jest.unstable_mockModule('../../../src/cli/tarCheck', () => ({ checkTar }));
@@ -48,7 +50,7 @@ afterAll(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 beforeEach(() => {
-  for (const mock of [restoreImpl, saveImpl, inspectImpl, pruneImpl, checkTar]) {
+  for (const mock of [restoreImpl, saveImpl, inspectImpl, pruneImpl, checkImpl, checkTar]) {
     mock.mockReset();
   }
   stdout = '';
@@ -77,7 +79,7 @@ describe('main', () => {
   it('cli sets the generic host before it runs a command', async () => {
     const seen: CiHost[] = [];
     let key = '';
-    for (const impl of [restoreImpl, saveImpl, inspectImpl, pruneImpl]) {
+    for (const impl of [restoreImpl, saveImpl, inspectImpl, pruneImpl, checkImpl]) {
       impl.mockImplementation(async () => {
         seen.push(getHost());
         key = getHost().input('key');
@@ -92,8 +94,9 @@ describe('main', () => {
     expect(key).toBe('flag-key');
     expect(await main(['inspect'])).toBe(0);
     expect(await main(['prune'])).toBe(0);
+    expect(await main(['check'])).toBe(0);
 
-    expect(seen).toHaveLength(4);
+    expect(seen).toHaveLength(5);
     for (const host of seen) {
       expect(host).toBeInstanceOf(GenericHost);
     }
@@ -101,6 +104,29 @@ describe('main', () => {
     expect(saveImpl).toHaveBeenCalledWith(expect.any(FileStateProvider));
     expect(inspectImpl).toHaveBeenCalledWith();
     expect(pruneImpl).toHaveBeenCalledWith();
+    expect(checkImpl).toHaveBeenCalledWith();
+    // check needs no tar.
+    expect(checkTar).toHaveBeenCalledTimes(2);
+  });
+
+  it('check passes its flags to the host and returns the exit code of a failed check', async () => {
+    let bucket = '';
+    let readOnly = '';
+    checkImpl.mockImplementation(async () => {
+      bucket = getHost().input('bucket');
+      readOnly = getHost().input('read-only');
+      getHost().setFailed('Cloud cache check failed: 1 of 5 checks.');
+    });
+    expect(await main(['check', '--bucket', 'b', '--read-only'])).toBe(1);
+    expect(bucket).toBe('b');
+    expect(readOnly).toBe('true');
+    expect(stderr).toContain('Cloud cache check failed: 1 of 5 checks.');
+  });
+
+  it('check rejects a flag of another command with exit code 2', async () => {
+    expect(await main(['check', '--key', 'k'])).toBe(2);
+    expect(stderr).toContain('--key is not a flag of the check command');
+    expect(checkImpl).not.toHaveBeenCalled();
   });
 
   it('expands {hash:} in CLOUD_CACHE_KEY', async () => {
@@ -299,7 +325,7 @@ describe('main', () => {
   it('help lists commands, the CLI flags, and the env rule', async () => {
     expect(await main(['--help'])).toBe(0);
     expect(stdout).toContain('Usage: cloud-cache <command> [flags]');
-    for (const command of ['restore', 'save', 'inspect', 'prune']) {
+    for (const command of ['restore', 'save', 'inspect', 'prune', 'check']) {
       expect(stdout).toContain(command);
     }
     expect(stdout).toContain('Run cloud-cache <command> --help to see the flags of a command');

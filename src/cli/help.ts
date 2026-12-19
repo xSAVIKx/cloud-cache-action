@@ -8,6 +8,7 @@ export const COMMAND_SUMMARIES: Record<CliCommand, string> = {
   save: 'Save a cache. After a restore, read the state of that restore.',
   inspect: 'Show which cache a restore would pick. Download nothing.',
   prune: 'Delete old caches.',
+  check: 'Check the storage setup: list, write, read and delete one small object.',
 };
 
 export type FlagGroup = 'required' | 'storage' | 'cache' | 'transfer' | 'advanced';
@@ -129,6 +130,15 @@ export const CLI_NOTES: Readonly<Record<string, string>> = {
   enableCrossOsArchive: 'On the CLI, this applies to a Windows host.',
 };
 
+/**
+ * A CLI note for one command. It replaces the note of CLI_NOTES for that command, and an empty
+ * text removes the note. For example, the read-only note of CLI_NOTES is about save, and the
+ * check command has its own meaning of read-only.
+ */
+export const COMMAND_CLI_NOTES: Partial<Record<CliCommand, Readonly<Record<string, string>>>> = {
+  check: { 'read-only': '' },
+};
+
 /** True when a manifest description gives the default value itself, for example "(default: 20)". */
 export function descriptionGivesDefault(description: string, value: string): boolean {
   const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -197,8 +207,9 @@ function sentence(text: string): string {
 export function inputFlagText(command: CliCommand, name: string): string {
   const description = FLAG_DESCRIPTIONS[command][name] ?? '';
   const parts = [sentence(description)];
-  const note = CLI_NOTES[name];
-  if (note !== undefined) {
+  const override = COMMAND_CLI_NOTES[command];
+  const note = override !== undefined && name in override ? override[name] : CLI_NOTES[name];
+  if (note !== undefined && note !== '') {
     parts.push(note);
   }
   if (MULTILINE_INPUTS.has(name)) {
@@ -268,6 +279,16 @@ function requiredTitle(command: CliCommand): string {
     : 'Required:';
 }
 
+/** The exit code line of the help of one command. */
+function exitCodeText(command: CliCommand): string {
+  if (command === 'check') {
+    return 'Exit codes: 0 every required check passed, 1 a check failed, 2 usage error.';
+  }
+  return 'fail-on-cache-miss' in INPUT_DEFAULTS[command]
+    ? 'Exit codes: 0 success (a cache miss is a success without --fail-on-cache-miss), 1 failure,\n2 usage error.'
+    : 'Exit codes: 0 success, 1 failure, 2 usage error.';
+}
+
 /** The help text of one command: its purpose and each of its flags, in groups. */
 export function commandUsage(command: CliCommand): string {
   const inputs = INPUT_DEFAULTS[command];
@@ -295,9 +316,7 @@ export function commandUsage(command: CliCommand): string {
   }
   lines.push(
     '',
-    'fail-on-cache-miss' in inputs
-      ? 'Exit codes: 0 success (a cache miss is a success without --fail-on-cache-miss), 1 failure,\n2 usage error.'
-      : 'Exit codes: 0 success, 1 failure, 2 usage error.',
+    exitCodeText(command),
     'Run cloud-cache --help to see the commands and the env vars of the run context.',
     ''
   );

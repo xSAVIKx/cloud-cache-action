@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
-type Command = 'restore' | 'save' | 'inspect' | 'prune';
+type Command = 'restore' | 'save' | 'inspect' | 'prune' | 'check';
 
 /**
  * The manifest of each command. It is the same manifest that src/cli/defaults.ts takes the input
@@ -19,6 +19,7 @@ export const DESCRIPTION_SOURCES: Record<Command, string> = {
   save: 'action.yml',
   inspect: 'inspect/action.yml',
   prune: 'prune/action.yml',
+  check: 'check/action.yml',
 };
 
 /** A description shorter than this gets its next sentence too. */

@@ -12,6 +12,12 @@ const CREDENTIAL_ERROR_NAMES = new Set([
   'TokenRefreshRequired',
 ]);
 
+/** True when S3 refused the credentials themselves: a bad key, a bad signature or an old token. */
+export function isCredentialError(err: unknown): boolean {
+  const name = (err as { name?: string } | undefined)?.name;
+  return name !== undefined && CREDENTIAL_ERROR_NAMES.has(name);
+}
+
 /**
  * True when S3 refused the request because the credentials do not have the permission: the error
  * name `AccessDenied`, or an HTTP 403 that is not a credential error. The check follows the

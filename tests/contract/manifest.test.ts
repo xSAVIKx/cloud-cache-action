@@ -25,6 +25,7 @@ const load = (relative: string): Manifest =>
 const root = load('action.yml');
 const pruneManifest = load('prune/action.yml');
 const inspectManifest = load('inspect/action.yml');
+const checkManifest = load('check/action.yml');
 const subActions: Array<[string, Manifest]> = [
   ['restore/action.yml', load('restore/action.yml')],
   ['save/action.yml', load('save/action.yml')],
@@ -34,6 +35,7 @@ const allManifests: Array<[string, Manifest]> = [
   ...subActions,
   ['prune/action.yml', pruneManifest],
   ['inspect/action.yml', inspectManifest],
+  ['check/action.yml', checkManifest],
 ];
 
 // Inputs/outputs that exist only for the prune sub-action and are exempt from the root manifest.
@@ -62,6 +64,27 @@ const INSPECT_ONLY_OUTPUTS: string[] = [
   Outputs.Report,
 ];
 
+// The only output of the check sub-action. It is exempt from the root manifest.
+const CHECK_ONLY_OUTPUTS: string[] = [Outputs.CheckResult];
+
+// The design of the check step: the storage inputs, read-only and job-summary. Nothing else.
+const CHECK_INPUTS: string[] = [
+  Inputs.Bucket,
+  Inputs.Endpoint,
+  Inputs.Region,
+  Inputs.Provider,
+  Inputs.AccessKey,
+  Inputs.AccessKeyCamel,
+  Inputs.SecretKey,
+  Inputs.SecretKeyCamel,
+  Inputs.SessionToken,
+  Inputs.SessionTokenCamel,
+  Inputs.ForcePathStyle,
+  Inputs.Prefix,
+  Inputs.ReadOnly,
+  Inputs.JobSummary,
+];
+
 describe('action manifests', () => {
   it('declare every input the code reads', () => {
     const missing = Object.values(Inputs)
@@ -80,7 +103,12 @@ describe('action manifests', () => {
 
   it('declare every output the code sets', () => {
     const missing = Object.values(Outputs)
-      .filter((name) => !PRUNE_ONLY_OUTPUTS.includes(name) && !INSPECT_ONLY_OUTPUTS.includes(name))
+      .filter(
+        (name) =>
+          !PRUNE_ONLY_OUTPUTS.includes(name) &&
+          !INSPECT_ONLY_OUTPUTS.includes(name) &&
+          !CHECK_ONLY_OUTPUTS.includes(name)
+      )
       .filter((name) => !(name in root.outputs));
     expect(missing).toEqual([]);
   });
@@ -122,6 +150,24 @@ describe('action manifests', () => {
         default: root.inputs[name].default,
       });
     }
+  });
+
+  it("check/action.yml's inputs are a subset of the root manifest with the same defaults", () => {
+    for (const [name, input] of Object.entries(checkManifest.inputs)) {
+      expect({ name, inRoot: name in root.inputs }).toEqual({ name, inRoot: true });
+      expect({ name, default: input.default }).toEqual({
+        name,
+        default: root.inputs[name].default,
+      });
+    }
+  });
+
+  it('check/action.yml declares the storage inputs, read-only and job-summary, and one output', () => {
+    expect(Object.keys(checkManifest.inputs).sort()).toEqual([...CHECK_INPUTS].sort());
+    expect(checkManifest.inputs[Inputs.Bucket].required).toBe(true);
+    expect(checkManifest.inputs[Inputs.ReadOnly].default).toBe('false');
+    expect(checkManifest.inputs[Inputs.JobSummary].default).toBe('true');
+    expect(Object.keys(checkManifest.outputs)).toEqual([Outputs.CheckResult]);
   });
 
   it('inspect/action.yml declares max-candidates defaulting to 20 and the five inspect outputs', () => {
@@ -198,6 +244,7 @@ describe('action manifests', () => {
     expect(subActions[1][1].runs).toEqual({ using: 'node24', main: '../dist/save-only/index.js' });
     expect(pruneManifest.runs).toEqual({ using: 'node24', main: '../dist/prune/index.js' });
     expect(inspectManifest.runs).toEqual({ using: 'node24', main: '../dist/inspect/index.js' });
+    expect(checkManifest.runs).toEqual({ using: 'node24', main: '../dist/check/index.js' });
   });
 
   it('points each entrypoint at one function of the shared dist/lib bundle', async () => {
@@ -209,6 +256,7 @@ describe('action manifests', () => {
       'dist/save-only/index.js': 'runSaveOnly',
       'dist/prune/index.js': 'runPrune',
       'dist/inspect/index.js': 'runInspect',
+      'dist/check/index.js': 'runCheck',
     };
     const entries = allManifests.flatMap(([file, manifest]) =>
       [manifest.runs.main, manifest.runs.post]
@@ -247,7 +295,14 @@ ${fn}(true);
   });
 
   it.each(allManifests)('%s uses a valid Feather branding icon', (_file, manifest) => {
-    const allowedIcons = ['cloud', 'upload-cloud', 'download-cloud', 'trash-2', 'search'];
+    const allowedIcons = [
+      'cloud',
+      'upload-cloud',
+      'download-cloud',
+      'trash-2',
+      'search',
+      'check-circle',
+    ];
     expect(allowedIcons).toContain(manifest.branding.icon);
   });
 
@@ -267,8 +322,8 @@ ${fn}(true);
     expect(inspectManifest.inputs[Inputs.Explain]).toBeUndefined();
   });
 
-  it('declares metrics-file on all five manifests with an empty default', () => {
-    for (const [file, manifest] of allManifests) {
+  it('declares metrics-file on every manifest but check, with an empty default', () => {
+    for (const [file, manifest] of allManifests.filter(([file]) => file !== 'check/action.yml')) {
       const input = manifest.inputs[Inputs.MetricsFile];
       expect({ file, declared: input !== undefined }).toEqual({ file, declared: true });
       expect({ file, default: input.default }).toEqual({ file, default: '' });

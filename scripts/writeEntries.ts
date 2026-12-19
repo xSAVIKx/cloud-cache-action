@@ -17,6 +17,7 @@ const ENTRIES: Record<string, string> = {
   'save-only': 'runSaveOnly',
   prune: 'runPrune',
   inspect: 'runInspect',
+  check: 'runCheck',
 };
 
 function entryBody(fn: string): string {

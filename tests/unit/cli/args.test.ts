@@ -184,10 +184,10 @@ describe('parseCliArgs', () => {
   });
 
   it('accepts --save-on-failure only for save', () => {
-    for (const command of ['restore', 'inspect', 'prune']) {
+    for (const command of ['restore', 'inspect', 'prune', 'check']) {
       expect(() => parse([command, '--save-on-failure'])).toThrow(UsageError);
     }
-    for (const command of ['restore', 'save', 'inspect', 'prune']) {
+    for (const command of ['restore', 'save', 'inspect', 'prune', 'check']) {
       expect(
         parse([command, '--platform', 'generic', '--allow-ref-override', '--role-arn', 'a'])
           .platform

@@ -96,6 +96,9 @@ export enum Outputs {
   WouldMatchObject = 'would-match-object',
   CandidateCount = 'candidate-count',
   Report = 'report',
+
+  // Check-only output
+  CheckResult = 'check-result',
 }
 
 export enum State {

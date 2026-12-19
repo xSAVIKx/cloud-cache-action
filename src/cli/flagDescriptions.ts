@@ -206,4 +206,22 @@ export const FLAG_DESCRIPTIONS: Record<CliCommand, Record<string, string>> = {
     'metrics-file':
       'Append one JSON line of timings and sizes for this step to this file (relative to the workspace)',
   },
+  check: {
+    bucket: 'The S3 bucket name where cache archives are stored',
+    endpoint:
+      'Custom S3-compatible endpoint URL (e.g., https://<account_id>.r2.cloudflarestorage.com or https://storage.googleapis.com)',
+    region: 'AWS or S3 provider region (e.g., us-east-1, auto, etc.)',
+    provider:
+      'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator',
+    'access-key': 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC)',
+    accessKey: 'Alias for access-key',
+    'secret-key': 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY)',
+    secretKey: 'Alias for secret-key',
+    'session-token': 'S3 Session Token (falls back to AWS_SESSION_TOKEN)',
+    sessionToken: 'Alias for session-token',
+    'force-path-style': 'Force path-style S3 URLs (bucket in path rather than subdomain)',
+    prefix: 'Subfolder prefix path within the bucket.',
+    'read-only': 'Check only the read permissions: list the bucket and read an object.',
+    'job-summary': 'Write a "Cloud cache check" job summary section with the table of checks',
+  },
 };

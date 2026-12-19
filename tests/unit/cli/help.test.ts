@@ -38,8 +38,24 @@ describe('commandUsage', () => {
     expect(text).toContain('Exit codes: 0 success, 1 failure, 2 usage error.');
   });
 
+  it('check has the storage flags, its own read-only text and its own exit codes', () => {
+    const text = commandUsage('check');
+    const flat = text.replace(/\s+/g, ' ');
+    expect(text).toContain(COMMAND_SUMMARIES.check);
+    expect(text).toContain('\nRequired:\n  --bucket <value>');
+    expect(flat).toContain('--read-only[=true|false] Check only the read permissions');
+    // The read-only note of save does not apply to check.
+    expect(flat).not.toContain('save uploads nothing');
+    expect(inputFlagText('save', 'read-only')).toContain('save uploads nothing');
+    expect(text).not.toContain('--key');
+    expect(text).not.toContain('--metrics-file');
+    expect(text).toContain(
+      'Exit codes: 0 every required check passed, 1 a check failed, 2 usage error.'
+    );
+  });
+
   it('keeps each line at 100 characters or fewer', () => {
-    for (const command of ['restore', 'save', 'inspect', 'prune'] as const) {
+    for (const command of ['restore', 'save', 'inspect', 'prune', 'check'] as const) {
       for (const line of commandUsage(command).split('\n')) {
         expect([line, line.length <= 100]).toEqual([line, true]);
       }

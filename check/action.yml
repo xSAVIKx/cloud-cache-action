@@ -1,0 +1,66 @@
+name: 'Check Cache Storage Setup (S3-Compatible)'
+description: 'Check in one run that the bucket, the endpoint, the region and the key pair work for the cache steps'
+author: 'Yurii Serhiichuk (https://serhiichuk.dev)'
+
+inputs:
+  # S3 Storage inputs
+  bucket:
+    description: 'The S3 bucket name where cache archives are stored'
+    required: true
+  endpoint:
+    description: 'Custom S3-compatible endpoint URL (e.g., https://<account_id>.r2.cloudflarestorage.com or https://storage.googleapis.com)'
+    required: false
+  region:
+    description: 'AWS or S3 provider region (e.g., us-east-1, auto, etc.)'
+    required: false
+  provider:
+    description: 'Storage provider preset: aws, r2, gcs, b2, fastly, garage, seaweedfs, minio, rustfs, aws-emulator'
+    required: false
+  access-key:
+    description: 'S3 Access Key ID (falls back to AWS_ACCESS_KEY_ID or IAM/OIDC)'
+    required: false
+  accessKey:
+    description: 'Alias for access-key'
+    required: false
+  secret-key:
+    description: 'S3 Secret Access Key (falls back to AWS_SECRET_ACCESS_KEY)'
+    required: false
+  secretKey:
+    description: 'Alias for secret-key'
+    required: false
+  session-token:
+    description: 'S3 Session Token (falls back to AWS_SESSION_TOKEN)'
+    required: false
+  sessionToken:
+    description: 'Alias for session-token'
+    required: false
+  force-path-style:
+    description: 'Force path-style S3 URLs (bucket in path rather than subdomain)'
+    required: false
+  prefix:
+    description: 'Subfolder prefix path within the bucket. The check object goes under <repository>/<prefix>, as the cache archives do.'
+    required: false
+    default: ''
+
+  read-only:
+    description: 'Check only the read permissions: list the bucket and read an object. The check writes nothing. Use it for a key that only restores.'
+    required: false
+    default: 'false'
+
+  # Job summary input
+  job-summary:
+    description: 'Write a "Cloud cache check" job summary section with the table of checks'
+    required: false
+    default: 'true'
+
+outputs:
+  check-result:
+    description: 'ok when every required check passed, failed when a required check failed'
+
+runs:
+  using: 'node24'
+  main: '../dist/check/index.js'
+
+branding:
+  icon: 'check-circle'
+  color: 'blue'
