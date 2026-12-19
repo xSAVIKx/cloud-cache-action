@@ -2,7 +2,7 @@ import { S3Client, S3ClientConfig } from '@aws-sdk/client-s3';
 import { getHost } from '../ci/host';
 import { log } from '../ci/log';
 import { ProviderConfig, isKnownProvider, resolveProviderDefaults } from './providers';
-import { getInputWithEnv, getInputAsBool } from '../utils/inputUtils';
+import { getEnv, getInputAsBool, getInputWithEnv } from '../utils/inputUtils';
 import { Inputs } from '../constants';
 import { annotateS3Error, s3ErrorReason, s3RequestLabel, type S3Request } from './errors';
 
@@ -355,6 +355,64 @@ function logSdkRetries(client: S3Client, maxAttempts: number): void {
   };
 }
 
+interface CredentialSet {
+  /** The name of the session token in this source, for a warning. A warning never gives a value. */
+  tokenName: string;
+  accessKey: string;
+  secretKey: string;
+  sessionToken: string;
+}
+
+/**
+ * Reads the access key, the secret key and the session token as one set. The set comes from the
+ * first source that has an access key or a secret key: the inputs (with their camelCase aliases),
+ * then the CLOUD_CACHE_* variables, then the AWS_* variables. A value from one source never goes
+ * with a value from a different source. Thus a static CLOUD_CACHE_* key pair does not go with the
+ * AWS_SESSION_TOKEN that configure-aws-credentials exports for a different role.
+ *
+ * Exception: with the key inputs, the session token falls back to AWS_SESSION_TOKEN, as on main.
+ */
+function resolveCredentials(): CredentialSet {
+  const host = getHost();
+  const input = (name: string, alias: string): string => host.input(name) || host.input(alias);
+  const sources: CredentialSet[] = [
+    {
+      tokenName: 'session-token',
+      accessKey: input(Inputs.AccessKey, Inputs.AccessKeyCamel),
+      secretKey: input(Inputs.SecretKey, Inputs.SecretKeyCamel),
+      sessionToken: input(Inputs.SessionToken, Inputs.SessionTokenCamel),
+    },
+    {
+      tokenName: 'CLOUD_CACHE_SESSION_TOKEN',
+      accessKey: getEnv('CLOUD_CACHE_ACCESS_KEY'),
+      secretKey: getEnv('CLOUD_CACHE_SECRET_KEY'),
+      sessionToken: getEnv('CLOUD_CACHE_SESSION_TOKEN'),
+    },
+    {
+      tokenName: 'AWS_SESSION_TOKEN',
+      accessKey: getEnv('AWS_ACCESS_KEY_ID'),
+      secretKey: getEnv('AWS_SECRET_ACCESS_KEY'),
+      sessionToken: getEnv('AWS_SESSION_TOKEN'),
+    },
+  ];
+  const index = sources.findIndex((source) => source.accessKey || source.secretKey);
+  if (index === -1) {
+    return { tokenName: '', accessKey: '', secretKey: '', sessionToken: '' };
+  }
+  for (const skipped of sources.slice(0, index)) {
+    if (skipped.sessionToken) {
+      log.warning(
+        `${skipped.tokenName} is set without access-key and secret-key from the same source; ignoring it.`
+      );
+    }
+  }
+  const chosen = sources[index];
+  if (index === 0 && !chosen.sessionToken) {
+    return { ...chosen, sessionToken: getEnv('AWS_SESSION_TOKEN') };
+  }
+  return chosen;
+}
+
 export interface StorageClientOptions {
   /** Total SDK attempts per request, including the first one. */
   maxAttempts: number;
@@ -400,21 +458,7 @@ export function createStorageContext(options: StorageClientOptions): StorageCont
     providerInput
   );
 
-  const accessKey = getInputWithEnv(
-    Inputs.AccessKey,
-    ['CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'],
-    Inputs.AccessKeyCamel
-  );
-  const secretKey = getInputWithEnv(
-    Inputs.SecretKey,
-    ['CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'],
-    Inputs.SecretKeyCamel
-  );
-  const sessionToken = getInputWithEnv(
-    Inputs.SessionToken,
-    ['CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'],
-    Inputs.SessionTokenCamel
-  );
+  const { accessKey, secretKey, sessionToken } = resolveCredentials();
 
   const maxAttempts = Math.max(1, options.maxAttempts);
   const timeouts = storageTimeouts();

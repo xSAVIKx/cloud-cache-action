@@ -85,13 +85,21 @@ export function getInputWithEnv(
 
   // Check environment variables
   for (const envVar of envVarNames) {
-    const envVal = getHost().context().env[envVar];
-    if (envVal !== undefined && envVal !== '') {
+    const envVal = getEnv(envVar);
+    if (envVal) {
       return envVal;
     }
   }
 
   return '';
+}
+
+/**
+ * The trimmed value of an environment variable, or '' when it is not set or only white space.
+ * core.getInput trims an input in the same way.
+ */
+export function getEnv(name: string): string {
+  return getHost().context().env[name]?.trim() ?? '';
 }
 
 export function isExactKeyMatch(primaryKey: string, matchedKey?: string): boolean {

@@ -110,7 +110,17 @@ The action reads each of these settings in this order:
 2. The `CLOUD_CACHE_*` variable.
 3. The `AWS_*` variable, for example `AWS_S3_BUCKET` or `AWS_ENDPOINT_URL_S3`.
 
-An input on one step thus overrides the job `env:` for that step only. Use the `CLOUD_CACHE_*` names, not the `AWS_*` names. The AWS CLI and the AWS SDKs also read `AWS_ENDPOINT_URL` and the `AWS_*` keys. An `aws s3 cp` step in the same job then goes to the cache endpoint with the cache key. [Inputs and Outputs](./reference.md#inputs) gives the variables of each input.
+The access key, the secret key and the session token are one set. The action takes the set from the first source that has an access key or a secret key:
+
+1. The `access-key` and `secret-key` inputs, with `session-token`. When `session-token` is not set, the action reads `AWS_SESSION_TOKEN`.
+2. `CLOUD_CACHE_ACCESS_KEY` and `CLOUD_CACHE_SECRET_KEY`, with `CLOUD_CACHE_SESSION_TOKEN`.
+3. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, with `AWS_SESSION_TOKEN`.
+
+The action does not mix the sources. For example, a `CLOUD_CACHE_*` key pair does not go with the `AWS_SESSION_TOKEN` that `aws-actions/configure-aws-credentials` sets for a different role. When the source has only one of the two keys, the action logs a warning. It then ignores that key and uses the default AWS credential chain. When no source has a key, the action also uses the default AWS credential chain, for example for OIDC.
+
+The action removes the spaces and line breaks at the start and at the end of each variable, as it does for an input. A variable that has only spaces is not set.
+
+An input on one step overrides the job `env:` for that step only. Use the `CLOUD_CACHE_*` names, not the `AWS_*` names. The AWS CLI and the AWS SDKs also read `AWS_ENDPOINT_URL` and the `AWS_*` keys. An `aws s3 cp` step in the same job then goes to the cache endpoint with the cache key. [Inputs and Outputs](./reference.md#inputs) gives the variables of each input.
 
 ## Check that it works
 

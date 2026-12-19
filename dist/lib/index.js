@@ -62698,6 +62698,7 @@ function parseBoolean(value) {
 /* harmony export */   Gd: () => (/* binding */ getInputAsInt),
 /* harmony export */   Js: () => (/* binding */ parseOptionalNonNegativeInt),
 /* harmony export */   Xq: () => (/* binding */ formatSize),
+/* harmony export */   _$: () => (/* binding */ getEnv),
 /* harmony export */   jv: () => (/* binding */ escapeKey),
 /* harmony export */   of: () => (/* binding */ isExactKeyMatch),
 /* harmony export */   oh: () => (/* binding */ getInputWithEnv),
@@ -62767,12 +62768,19 @@ function getInputWithEnv(inputName, envVarNames = [], camelCaseInputName) {
     }
     // Check environment variables
     for (const envVar of envVarNames) {
-        const envVal = (0,_ci_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().context().env[envVar];
-        if (envVal !== undefined && envVal !== '') {
+        const envVal = getEnv(envVar);
+        if (envVal) {
             return envVal;
         }
     }
     return '';
+}
+/**
+ * The trimmed value of an environment variable, or '' when it is not set or only white space.
+ * core.getInput trims an input in the same way.
+ */
+function getEnv(name) {
+    return (0,_ci_host__WEBPACK_IMPORTED_MODULE_0__/* .getHost */ .L)().context().env[name]?.trim() ?? '';
 }
 function isExactKeyMatch(primaryKey, matchedKey) {
     if (!matchedKey) {
@@ -70020,7 +70028,7 @@ __nccwpck_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./src/ci/host.ts
-var host = __nccwpck_require__(6068);
+var ci_host = __nccwpck_require__(6068);
 // EXTERNAL MODULE: ./src/ci/log.ts
 var log = __nccwpck_require__(9098);
 // EXTERNAL MODULE: ./src/constants.ts
@@ -70157,7 +70165,7 @@ const RESTORE_PRIORITIES = ['s3-first', 'github-first'];
 const DUAL_CACHE_STRATEGIES = ['backfill', 'skip-on-hit'];
 const TRANSFER_TUNINGS = ['fixed', 'auto'];
 function readDualCacheStrategy() {
-    if ((0,host/* getHost */.L)().input(constants/* Inputs */.G0.DualCacheStrategy).trim() === 'independent') {
+    if ((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.DualCacheStrategy).trim() === 'independent') {
         log/* log */.R.warning('dual-cache-strategy "independent" was removed in v1.1; using "backfill", which now checks each tier before uploading.');
         return 'backfill';
     }
@@ -70168,7 +70176,7 @@ function readDualCacheStrategy() {
  * warning names `effective`, what the default stands for. `set` is true only for a valid value.
  */
 function readBoundedInt(name, defaultValue, min, max, effective = defaultValue) {
-    const raw = (0,host/* getHost */.L)().input(name).trim();
+    const raw = (0,ci_host/* getHost */.L)().input(name).trim();
     if (raw === '') {
         return { value: defaultValue, set: false };
     }
@@ -70181,7 +70189,7 @@ function readBoundedInt(name, defaultValue, min, max, effective = defaultValue) 
 }
 /** Reads `compression-level`; anything outside 1 to 19 warns and leaves the method's default. */
 function readOptionalLevel() {
-    const raw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.CompressionLevel).trim();
+    const raw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.CompressionLevel).trim();
     if (raw === '') {
         return undefined;
     }
@@ -70217,7 +70225,7 @@ function readCacheConfig(state) {
     const downloadConcurrency = readBoundedInt(constants/* Inputs */.G0.DownloadConcurrency, constants/* Defaults */.Hw.DefaultDownloadConcurrency, 1, constants/* Defaults */.Hw.MaxDownloadConcurrency, tuned(constants/* Defaults */.Hw.DefaultDownloadConcurrency));
     const downloadChunkSize = readBoundedInt(constants/* Inputs */.G0.DownloadChunkSize, constants/* Defaults */.Hw.DefaultDownloadChunkSize, constants/* Defaults */.Hw.MinDownloadChunkSize, constants/* Defaults */.Hw.MaxDownloadChunkSize, tuned(constants/* Defaults */.Hw.DefaultDownloadChunkSize));
     return {
-        primaryKey: text(constants/* State */.Uw.CachePrimaryKey, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Key).trim()),
+        primaryKey: text(constants/* State */.Uw.CachePrimaryKey, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Key).trim()),
         paths: json(constants/* State */.Uw.CachePaths, () => (0,inputUtils/* getInputAsArray */.q3)(constants/* Inputs */.G0.Path)),
         restoreKeys: (0,inputUtils/* getInputAsArray */.q3)(constants/* Inputs */.G0.RestoreKeys),
         lookupOnly: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.LookupOnly),
@@ -70228,8 +70236,8 @@ function readCacheConfig(state) {
         uploadChunkSize: uploadChunkSize.value,
         uploadConcurrency: uploadConcurrency.value,
         compressionLevel: readOptionalLevel(),
-        s3KeyPattern: text(constants/* State */.Uw.CacheS3KeyPattern, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern),
-        prefix: text(constants/* State */.Uw.CachePrefix, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix)),
+        s3KeyPattern: text(constants/* State */.Uw.CacheS3KeyPattern, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern),
+        prefix: text(constants/* State */.Uw.CachePrefix, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix)),
         scopedToRepository: bool(constants/* State */.Uw.CacheScopedToRepository, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRepository, true)),
         scopedToRef: bool(constants/* State */.Uw.CacheScopedToRef, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRef, true)),
         retryEnabled: bool(constants/* State */.Uw.CacheRetry, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Retry, true)),
@@ -70252,10 +70260,10 @@ function readCacheConfig(state) {
             downloadChunkSize: downloadChunkSize.set,
         },
         jobSummary: bool(constants/* State */.Uw.CacheJobSummary, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.JobSummary, true)),
-        metadata: json(constants/* State */.Uw.CacheMetadata, () => parseMetadata((0,host/* getHost */.L)().input(constants/* Inputs */.G0.Metadata))),
-        tags: json(constants/* State */.Uw.CacheTags, () => parseTags((0,host/* getHost */.L)().input(constants/* Inputs */.G0.Tags), 'tags', streaming ? MAX_TAGS_WITH_CHECKSUM : undefined)),
+        metadata: json(constants/* State */.Uw.CacheMetadata, () => parseMetadata((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Metadata))),
+        tags: json(constants/* State */.Uw.CacheTags, () => parseTags((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Tags), 'tags', streaming ? MAX_TAGS_WITH_CHECKSUM : undefined)),
         explain: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Explain),
-        metricsFile: text(constants/* State */.Uw.CacheMetricsFile, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim()),
+        metricsFile: text(constants/* State */.Uw.CacheMetricsFile, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim()),
     };
 }
 /** Saves what the post step must agree on with the restore step. */
@@ -70934,7 +70942,7 @@ async function writeArchiveFromStdout(command, archivePath) {
 }
 /** Creates the archive and returns the sha256 of its bytes. */
 async function createArchive(archivePath, entries, compression, workspace, level, windowLog) {
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
     try {
         const manifestPath = external_node_path_.join(tempDir, 'manifest.txt');
         external_node_fs_.writeFileSync(manifestPath, formatManifest(entries));
@@ -70966,7 +70974,7 @@ async function createArchive(archivePath, entries, compression, workspace, level
     }
 }
 async function extractArchive(archivePath, compression, workspace) {
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
     try {
         external_node_fs_.mkdirSync(workspace, { recursive: true });
         const tar = await findTar();
@@ -71635,6 +71643,53 @@ function logSdkRetries(client, maxAttempts) {
         return logged;
     };
 }
+/**
+ * Reads the access key, the secret key and the session token as one set. The set comes from the
+ * first source that has an access key or a secret key: the inputs (with their camelCase aliases),
+ * then the CLOUD_CACHE_* variables, then the AWS_* variables. A value from one source never goes
+ * with a value from a different source. Thus a static CLOUD_CACHE_* key pair does not go with the
+ * AWS_SESSION_TOKEN that configure-aws-credentials exports for a different role.
+ *
+ * Exception: with the key inputs, the session token falls back to AWS_SESSION_TOKEN, as on main.
+ */
+function resolveCredentials() {
+    const host = (0,ci_host/* getHost */.L)();
+    const input = (name, alias) => host.input(name) || host.input(alias);
+    const sources = [
+        {
+            tokenName: 'session-token',
+            accessKey: input(constants/* Inputs */.G0.AccessKey, constants/* Inputs */.G0.AccessKeyCamel),
+            secretKey: input(constants/* Inputs */.G0.SecretKey, constants/* Inputs */.G0.SecretKeyCamel),
+            sessionToken: input(constants/* Inputs */.G0.SessionToken, constants/* Inputs */.G0.SessionTokenCamel),
+        },
+        {
+            tokenName: 'CLOUD_CACHE_SESSION_TOKEN',
+            accessKey: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_ACCESS_KEY'),
+            secretKey: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_SECRET_KEY'),
+            sessionToken: (0,inputUtils/* getEnv */._$)('CLOUD_CACHE_SESSION_TOKEN'),
+        },
+        {
+            tokenName: 'AWS_SESSION_TOKEN',
+            accessKey: (0,inputUtils/* getEnv */._$)('AWS_ACCESS_KEY_ID'),
+            secretKey: (0,inputUtils/* getEnv */._$)('AWS_SECRET_ACCESS_KEY'),
+            sessionToken: (0,inputUtils/* getEnv */._$)('AWS_SESSION_TOKEN'),
+        },
+    ];
+    const index = sources.findIndex((source) => source.accessKey || source.secretKey);
+    if (index === -1) {
+        return { tokenName: '', accessKey: '', secretKey: '', sessionToken: '' };
+    }
+    for (const skipped of sources.slice(0, index)) {
+        if (skipped.sessionToken) {
+            log/* log */.R.warning(`${skipped.tokenName} is set without access-key and secret-key from the same source; ignoring it.`);
+        }
+    }
+    const chosen = sources[index];
+    if (index === 0 && !chosen.sessionToken) {
+        return { ...chosen, sessionToken: (0,inputUtils/* getEnv */._$)('AWS_SESSION_TOKEN') };
+    }
+    return chosen;
+}
 function createStorageContext(options) {
     // After the input, each storage setting reads its CLOUD_CACHE_* variable, which a workflow can
     // set one time in the job `env:`. The AWS_* variables come last, as before.
@@ -71656,16 +71711,14 @@ function createStorageContext(options) {
         'AWS_REGION',
         'AWS_DEFAULT_REGION',
     ]);
-    const providerInput = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Provider);
+    const providerInput = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Provider);
     if (providerInput && !isKnownProvider(providerInput)) {
         log/* log */.R.warning(`Unknown provider "${providerInput}"; using generic S3-compatible defaults.`);
     }
-    const forcePathStyleRaw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.ForcePathStyle);
+    const forcePathStyleRaw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.ForcePathStyle);
     const forcePathStyleInput = forcePathStyleRaw !== '' ? (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ForcePathStyle) : undefined;
     const providerConfig = resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, providerInput);
-    const accessKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.AccessKey, ['CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'], constants/* Inputs */.G0.AccessKeyCamel);
-    const secretKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SecretKey, ['CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'], constants/* Inputs */.G0.SecretKeyCamel);
-    const sessionToken = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SessionToken, ['CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'], constants/* Inputs */.G0.SessionTokenCamel);
+    const { accessKey, secretKey, sessionToken } = resolveCredentials();
     const maxAttempts = Math.max(1, options.maxAttempts);
     const timeouts = storageTimeouts();
     const clientConfig = {
@@ -73144,7 +73197,7 @@ async function buildS3Tier(config, env, options = {}) {
     // process.env is the live environment, so it means "the CI host of this run". Any other env
     // object is a test or caller fixture, read as GitHub variables.
     const ctx = env === undefined || env === process.env
-        ? (0,host/* getHost */.L)().context()
+        ? (0,ci_host/* getHost */.L)().context()
         : new github/* GitHubActionsHost */.p(env).context();
     const storage = createStorageContext({
         maxAttempts: config.retryEnabled ? config.retryCount + 1 : 1,
@@ -73498,7 +73551,7 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
     // Created inside the try: a failure here is a failed tier, not a failed step.
     let tempDir;
     try {
-        tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-restore-'));
+        tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-restore-'));
         const archivePath = external_node_path_.join(tempDir, tier.compression.archiveFilename);
         const { bucket } = tier.storage;
         const transferStart = Date.now();
@@ -73656,7 +73709,7 @@ function markReplaced(outcome, replace) {
  */
 async function saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog, { retryConflict = true, omitTags = false, replace = false } = {}) {
     const { client, bucket } = tier.storage;
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     try {
         const archivePath = external_node_path_.join(tempDir, tier.compression.archiveFilename);
         const archiveStart = Date.now();
@@ -73978,7 +74031,7 @@ function withStderrTail(err, tail) {
  */
 async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, windowLog, replace = false) {
     const { client, bucket } = tier.storage;
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     let child;
     let tarClose;
     // Set once the inner catch below has killed tar and waited for it, so the outer catch (which
@@ -74227,7 +74280,7 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
             compression: tier.compression.method,
             archivePath: '-',
             workspace: tier.workspace,
-            tempDir: (0,host/* getHost */.L)().context().tempDir,
+            tempDir: (0,ci_host/* getHost */.L)().context().tempDir,
         });
         child = spawnArchiveCommand(command, ['pipe', 'ignore', 'pipe']);
         const stderrTail = captureStderrTail(child.stderr);
@@ -74387,11 +74440,11 @@ function escapeHtml(text) {
 }
 /** Only write when the job-summary input is on and GitHub gave us a summary file to write to. */
 function canWrite(jobSummary) {
-    return jobSummary && (0,host/* getHost */.L)().summary !== undefined;
+    return jobSummary && (0,ci_host/* getHost */.L)().summary !== undefined;
 }
 /** The host summary writer. Callers pass `canWrite` first, so it exists here. */
 function writer() {
-    const summary = (0,host/* getHost */.L)().summary;
+    const summary = (0,ci_host/* getHost */.L)().summary;
     if (summary === undefined) {
         throw new Error('The CI host has no job summary writer.');
     }
@@ -74399,7 +74452,7 @@ function writer() {
 }
 /** A write failure (missing/unwritable summary file) is logged at debug level and never thrown. */
 async function flush() {
-    if ((0,host/* getHost */.L)().summary === undefined) {
+    if ((0,ci_host/* getHost */.L)().summary === undefined) {
         return;
     }
     try {
@@ -74658,7 +74711,7 @@ async function writeExplainSummary(report, jobSummary) {
     if (!canWrite(jobSummary)) {
         return;
     }
-    (0,host/* getHost */.L)()
+    (0,ci_host/* getHost */.L)()
         .summary?.addHeading('Cache lookup explained', 3)
         .addRaw(`<pre>${renderExplain(report).map(escapeHtml).join('\n')}</pre>`, true);
     await flush();
@@ -74698,7 +74751,7 @@ function emitMetrics(metrics, metricsFile, workspace) {
  * again.
  */
 function hostMetricsFields(compression, region, step) {
-    const context = (0,host/* getHost */.L)().context();
+    const context = (0,ci_host/* getHost */.L)().context();
     if (context.platform === 'github') {
         return {};
     }
@@ -74766,9 +74819,9 @@ async function inspectImpl() {
         if (config.paths.length === 0) {
             throw new Error('Input required and not supplied: path');
         }
-        const maxCandidates = (0,inputUtils/* parsePositiveInt */.EJ)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.MaxCandidates) || '20', 'max-candidates');
+        const maxCandidates = (0,inputUtils/* parsePositiveInt */.EJ)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MaxCandidates) || '20', 'max-candidates');
         const tier = await buildS3Tier(config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         const report = await buildExplainReport(tier, config, { maxCandidates });
         log/* log */.R.startGroup('Cache lookup explained');
         try {
@@ -74781,11 +74834,11 @@ async function inspectImpl() {
         }
         await writeExplainSummary(report, config.jobSummary);
         const candidateCount = report.searches.reduce((total, searched) => total + searched.candidates.length + searched.truncated, 0);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldHit, String(Boolean(report.wouldHit)));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchKey, report.wouldHit?.matchedKey ?? '');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchObject, report.wouldHit?.objectKey ?? '');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CandidateCount, String(candidateCount));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.Report, reportJson(report, candidateCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldHit, String(Boolean(report.wouldHit)));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchKey, report.wouldHit?.matchedKey ?? '');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchObject, report.wouldHit?.objectKey ?? '');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CandidateCount, String(candidateCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.Report, reportJson(report, candidateCount));
         emitMetrics({
             step: 'inspect',
             timestamp: new Date().toISOString(),
@@ -74797,13 +74850,13 @@ async function inspectImpl() {
             durationMs: Date.now() - start,
             outcome: report.wouldHit ? 'would-hit' : 'would-miss',
             extra: { candidateCount },
-        }, config.metricsFile, (0,host/* getHost */.L)().context().workspace);
+        }, config.metricsFile, (0,ci_host/* getHost */.L)().context().workspace);
         if (!report.wouldHit && config.failOnCacheMiss) {
             throw new Error(`No cache would be restored for key "${config.primaryKey}".`);
         }
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
     }
 }
 async function runInspect(earlyExit = true) {
@@ -75165,10 +75218,10 @@ function parseDryRun(raw) {
  */
 function readPruneRules() {
     const rules = {
-        olderThanDays: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.OlderThanDays), constants/* Inputs */.G0.OlderThanDays),
-        keepLatest: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.KeepLatest), constants/* Inputs */.G0.KeepLatest),
-        maxTotalSize: (0,inputUtils/* parseOptionalNonNegativeInt */.Js)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.MaxTotalSize), constants/* Inputs */.G0.MaxTotalSize),
-        abortUploadsOlderThanHours: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.AbortUploadsOlderThanHours), constants/* Inputs */.G0.AbortUploadsOlderThanHours),
+        olderThanDays: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.OlderThanDays), constants/* Inputs */.G0.OlderThanDays),
+        keepLatest: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.KeepLatest), constants/* Inputs */.G0.KeepLatest),
+        maxTotalSize: (0,inputUtils/* parseOptionalNonNegativeInt */.Js)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MaxTotalSize), constants/* Inputs */.G0.MaxTotalSize),
+        abortUploadsOlderThanHours: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.AbortUploadsOlderThanHours), constants/* Inputs */.G0.AbortUploadsOlderThanHours),
     };
     if (!hasPruneRule(rules)) {
         throw new Error(NO_RULE_MESSAGE);
@@ -75178,15 +75231,15 @@ function readPruneRules() {
 function readPruneConfig() {
     return {
         rules: readPruneRules(),
-        ref: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Ref).trim(),
-        dryRun: parseDryRun((0,host/* getHost */.L)().input(constants/* Inputs */.G0.DryRun)),
-        prefix: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix),
-        s3KeyPattern: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern,
+        ref: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Ref).trim(),
+        dryRun: parseDryRun((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.DryRun)),
+        prefix: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix),
+        s3KeyPattern: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern,
         scopedToRepository: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRepository, true),
         scopedToRef: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRef, true),
         retryEnabled: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Retry, true),
         retryCount: (0,inputUtils/* getInputAsInt */.Gd)(constants/* Inputs */.G0.RetryCount) ?? constants/* Defaults */.Hw.DefaultRetryCount,
-        metricsFile: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim(),
+        metricsFile: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim(),
     };
 }
 /**
@@ -75199,7 +75252,7 @@ function buildPruneTier(config, env) {
     // process.env is the live environment, so it means "the CI host of this run". Any other env
     // object is a test or caller fixture, read as GitHub variables.
     const ctx = env === undefined || env === process.env
-        ? (0,host/* getHost */.L)().context()
+        ? (0,ci_host/* getHost */.L)().context()
         : new github/* GitHubActionsHost */.p(env).context();
     const storage = createStorageContext({
         maxAttempts: config.retryEnabled ? config.retryCount + 1 : 1,
@@ -75235,10 +75288,10 @@ async function pruneImpl() {
             ref: config.ref || undefined,
             dryRun: config.dryRun,
         });
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedCount, String(result.pruned.length));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedBytes, String(result.prunedBytes));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.KeptCount, String(result.keptCount));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.AbortedUploads, String(result.abortedUploads));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedCount, String(result.pruned.length));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedBytes, String(result.prunedBytes));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.KeptCount, String(result.keptCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.AbortedUploads, String(result.abortedUploads));
         emitMetrics({
             step: 'prune',
             timestamp: new Date().toISOString(),
@@ -75253,10 +75306,10 @@ async function pruneImpl() {
                 abortedUploads: result.abortedUploads,
                 dryRun: result.dryRun,
             },
-        }, config.metricsFile, (0,host/* getHost */.L)().context().workspace);
+        }, config.metricsFile, (0,ci_host/* getHost */.L)().context().workspace);
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
     }
 }
 async function runPrune(earlyExit = true) {
@@ -75460,7 +75513,7 @@ const PRESETS = {
     },
 };
 /** Reads the `preset` input; an unknown value fails the step, because a typo caches nothing. */
-function readPreset(raw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Preset)) {
+function readPreset(raw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Preset)) {
     const value = raw.trim();
     if (value === '') {
         return undefined;
@@ -75481,8 +75534,8 @@ async function applyPreset(config, name, options = {}) {
         return config;
     }
     const preset = PRESETS[name];
-    const os = options.os ?? (0,host/* getHost */.L)().context().runnerOs;
-    const workspace = options.workspace ?? (0,host/* getHost */.L)().context().workspace;
+    const os = options.os ?? (0,ci_host/* getHost */.L)().context().runnerOs;
+    const workspace = options.workspace ?? (0,ci_host/* getHost */.L)().context().workspace;
     const hash = options.hash ?? ((patterns, ws) => glob/* hashFiles */.y(patterns, ws));
     const paths = config.paths.length > 0 ? config.paths : [...preset.paths[os]];
     let primaryKey = config.primaryKey;
@@ -75540,7 +75593,7 @@ function restoreOrder(config) {
 async function setUpS3(config, state, errors) {
     try {
         const tier = await buildS3Tier(config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         state.setState(constants/* State */.Uw.CacheStorageProvider, tier.storage.providerConfig.provider);
         // The post step reuses this method, so zstd appearing mid-job cannot change the keys.
         state.setState(constants/* State */.Uw.CacheCompression, tier.compression.method);
@@ -75575,16 +75628,16 @@ function reportHit(state, config, source, hit) {
     }
     if (hit.s3) {
         state.setState(constants/* State */.Uw.CacheS3Key, hit.s3.objectKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, hit.s3.objectKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(hit.s3.size));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, hit.s3.objectKey);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(hit.s3.size));
         if (hit.s3.etag) {
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, hit.s3.etag);
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, hit.s3.etag);
         }
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, JSON.stringify(hit.s3?.metadata ?? {}));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, String(hit.exact));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMatchedKey, hit.matchedKey);
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, source);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, JSON.stringify(hit.s3?.metadata ?? {}));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, String(hit.exact));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMatchedKey, hit.matchedKey);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, source);
     log/* log */.R.info(config.lookupOnly
         ? `Cache found in ${source} and can be restored from key: ${(0,inputUtils/* escapeKey */.jv)(hit.matchedKey)}`
         : `Cache restored from ${source} with key: ${(0,inputUtils/* escapeKey */.jv)(hit.matchedKey)}`);
@@ -75635,7 +75688,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         if (timings) {
             log/* log */.R.info(timings);
         }
-        emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
+        emitMetrics(full, config?.metricsFile ?? '', (0,ci_host/* getHost */.L)().context().workspace);
     };
     // Tier errors that the step warned about. The job summary shows them under the table.
     const errors = [];
@@ -75659,7 +75712,7 @@ async function restoreImpl(stateProvider, earlyExit) {
     (0,log/* setWarningTitle */.h)(WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, WARNING_TITLE);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,ci_host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, WARNING_TITLE);
         }
         config = await applyPreset(readCacheConfig(), readPreset());
         if (!config.primaryKey) {
@@ -75669,22 +75722,22 @@ async function restoreImpl(stateProvider, earlyExit) {
             throw new Error('Input required and not supplied: path. Set key and path, or set preset.');
         }
         persistCacheConfig(stateProvider, config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CachePrimaryKey, config.primaryKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, 'false');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, 'none');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, '{}');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CachePrimaryKey, config.primaryKey);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, 'false');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, 'none');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, '{}');
         // Set up front and overwritten on success, so every path — including an error handled as a
         // warning — leaves the timing and size outputs defined.
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip.
         const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
         if (!(0,core_cacheMode/* isCacheReadable */.bv)(cacheMode)) {
             log/* log */.R.info(`Cache restore skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit reads.`);
             stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
             report({
                 step: 'restore',
                 key: config.primaryKey,
@@ -75745,9 +75798,9 @@ async function restoreImpl(stateProvider, earlyExit) {
                 case 'hit': {
                     const matchedKey = reportHit(stateProvider, config, source, outcome);
                     const bytes = outcome.s3?.size ?? 0;
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(outcome.transferMs ?? 0));
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(bytes));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(outcome.transferMs ?? 0));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(bytes));
                     report({
                         step: 'restore',
                         provider,
@@ -75809,7 +75862,7 @@ async function restoreImpl(stateProvider, earlyExit) {
             }
         }
         stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
         report({
             step: 'restore',
             provider,
@@ -75850,7 +75903,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         return undefined;
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
         // A step that throws (no bucket, a strict tier error) still writes its row and the error.
         await summarize({
             cacheHit: false,
@@ -75877,7 +75930,7 @@ async function restoreImpl(stateProvider, earlyExit) {
     }
 }
 async function runRestore(earlyExit = true) {
-    await restoreImpl((0,host/* getHost */.L)().state, earlyExit);
+    await restoreImpl((0,ci_host/* getHost */.L)().state, earlyExit);
     if (earlyExit) {
         // An explicit exit code overrides process.exitCode, so keep the one core.setFailed set.
         process.exit(process.exitCode ?? 0);
@@ -75956,10 +76009,10 @@ function reportS3(info) {
     if (!info) {
         return;
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, info.objectKey);
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(info.size));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, info.objectKey);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(info.size));
     if (info.etag) {
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, info.etag);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, info.etag);
     }
 }
 async function saveImpl_setUpS3(config, stateProvider) {
@@ -75968,7 +76021,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
             compression: stateProvider.getState(constants/* State */.Uw.CacheCompression),
             uploads: true,
         });
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         return tier;
     }
     catch (err) {
@@ -75983,7 +76036,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
 async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
     if (s3ExactHit) {
         log/* log */.R.info(`Cache hit occurred on the primary key ${config.primaryKey}, not saving cache.`);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
         return { sources: [], outcome: 'exists' };
     }
     // A tier error the step only warned about still makes the outcome an error, not a plain skip.
@@ -75995,7 +76048,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
             case 'saved':
             case 'exists':
                 reportS3(outcome.s3);
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 's3');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 's3');
                 return {
                     size: outcome.s3?.size,
                     sources: ['s3'],
@@ -76006,7 +76059,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
                     replaced: outcome.kind === 'saved' && outcome.replaced === true ? true : undefined,
                 };
             case 'skipped':
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
                 return { sources: [], outcome: 'skipped', skipReason: outcome.reason };
             case 'error': {
                 const error = s3SaveError(outcome.error);
@@ -76027,7 +76080,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
         const outcome = await saveToGitHub(config.paths, config.primaryKey, config.uploadChunkSize, config.enableCrossOsArchive);
         switch (outcome.kind) {
             case 'saved':
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'github');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'github');
                 return { sources: ['github'], outcome: 'saved' };
             case 'error':
                 warnTierError(`Failed to save cache to GitHub Actions Cache: ${outcome.error.message}`);
@@ -76044,7 +76097,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
             }
         }
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
     return warnedError
         ? { sources: [], outcome: 'error', error: warnedError }
         : { sources: [], outcome: 'skipped', skipReason };
@@ -76152,7 +76205,7 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
         }
     }
     const sources = ['s3', 'github'].filter((source) => present.has(source));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, sources.join(',') || 'none');
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, sources.join(',') || 'none');
     log/* log */.R.info(`Dual-cache save complete. Cache present in: ${sources.join(', ') || 'none'}`);
     if (sources.length === 0) {
         return warnedError
@@ -76193,7 +76246,7 @@ async function saveImpl(stateProvider) {
         if (timings) {
             log/* log */.R.info(timings);
         }
-        emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
+        emitMetrics(full, config?.metricsFile ?? '', (0,ci_host/* getHost */.L)().context().workspace);
     };
     stepErrors = [];
     // One summary per step: a throw after the summary must not write a second one.
@@ -76202,16 +76255,16 @@ async function saveImpl(stateProvider) {
     (0,log/* setWarningTitle */.h)(saveImpl_WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, saveImpl_WARNING_TITLE);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,ci_host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, saveImpl_WARNING_TITLE);
         }
         // In the post step the key and the paths come from state, so the preset does not hash again.
         config = await applyPreset(readCacheConfig(stateProvider), readPreset());
         strict = config.dualCache && config.dualCacheStrict;
         // Set up front and overwritten on success, so every path — an early skip or an error
         // handled as a warning included — leaves the timing and size outputs defined.
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         /** Records a save that never reached the tiers, so the metrics file still gets its line. */
         const skip = (reason) => {
             report({
@@ -76243,8 +76296,8 @@ async function saveImpl(stateProvider) {
         const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
         if (!(0,core_cacheMode/* isCacheWritable */.J)(cacheMode)) {
             log/* log */.R.info(`Cache save skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit writes.`);
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
             skip(`ACTIONS_CACHE_MODE=${cacheMode}`);
             summarized = true;
             await writeSaveSummary({
@@ -76275,9 +76328,9 @@ async function saveImpl(stateProvider) {
             // state (a CLI state file) must not replace that object again.
             stateProvider.setState(constants/* State */.Uw.CacheS3RejectedKey, '');
         }
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(result.transferMs ?? 0));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(result.size ?? 0));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(result.transferMs ?? 0));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(result.size ?? 0));
         report({
             step: 'save',
             provider,
@@ -76325,7 +76378,7 @@ async function saveImpl(stateProvider) {
             extra: { error: message },
         });
         if (strict) {
-            (0,host/* getHost */.L)().setFailed(message);
+            (0,ci_host/* getHost */.L)().setFailed(message);
         }
         else {
             log/* log */.R.warning(`Save cache encountered error: ${message}`, saveImpl_WARNING_TITLE);
@@ -76349,7 +76402,7 @@ async function saveImpl(stateProvider) {
     }
 }
 async function runSave(earlyExit = true) {
-    await saveImpl((0,host/* getHost */.L)().state);
+    await saveImpl((0,ci_host/* getHost */.L)().state);
     if (earlyExit) {
         // An explicit exit code overrides process.exitCode, so keep the one core.setFailed set.
         process.exit(process.exitCode ?? 0);

@@ -166,14 +166,14 @@ describe('Storage Client Context Factory', () => {
     const valueOf = (input: string, source: string): string =>
       input === 'endpoint' ? `https://${source.toLowerCase().replace(/_/g, '-')}.test` : source;
 
-    /** The input, its CLOUD_CACHE_* variable, and its first AWS_* variable. */
+    /**
+     * The input, its CLOUD_CACHE_* variable, and its first AWS_* variable. The credentials resolve
+     * as one set, so the 'credentials as one set' tests below cover them.
+     */
     const NAMES: [string, string, string][] = [
       ['bucket', 'CLOUD_CACHE_BUCKET', 'AWS_S3_BUCKET'],
       ['endpoint', 'CLOUD_CACHE_ENDPOINT', 'AWS_ENDPOINT_URL_S3'],
       ['region', 'CLOUD_CACHE_REGION', 'AWS_REGION'],
-      ['access-key', 'CLOUD_CACHE_ACCESS_KEY', 'AWS_ACCESS_KEY_ID'],
-      ['secret-key', 'CLOUD_CACHE_SECRET_KEY', 'AWS_SECRET_ACCESS_KEY'],
-      ['session-token', 'CLOUD_CACHE_SESSION_TOKEN', 'AWS_SESSION_TOKEN'],
     ];
 
     /** Inputs that make a valid context, without the input under test. */
@@ -230,6 +230,186 @@ describe('Storage Client Context Factory', () => {
       process.env[cloud] = cloud;
       const ctx = createStorageContext({ maxAttempts: 1 });
       await expect(reads[input](ctx)).resolves.toBe('FROM_ALIAS');
+    });
+
+    it.each(NAMES)('for %s, trims %s', async (input, cloud) => {
+      mockGetInput.mockImplementation(inputsOf(baseInputs(input)));
+      process.env[cloud] = `  ${valueOf(input, cloud)}\n`;
+      const ctx = createStorageContext({ maxAttempts: 1 });
+      await expect(reads[input](ctx)).resolves.toBe(valueOf(input, cloud));
+    });
+
+    it.each(NAMES)(
+      'for %s, ignores a white-space-only %s and reads %s',
+      async (input, cloud, aws) => {
+        mockGetInput.mockImplementation(inputsOf(baseInputs(input)));
+        process.env[cloud] = ' \n ';
+        process.env[aws] = valueOf(input, aws);
+        const ctx = createStorageContext({ maxAttempts: 1 });
+        await expect(reads[input](ctx)).resolves.toBe(valueOf(input, aws));
+      }
+    );
+
+    describe('credentials as one set', () => {
+      const credentialsOf = async (ctx: Ctx) => {
+        const { accessKeyId, secretAccessKey, sessionToken } =
+          await ctx.client.config.credentials();
+        return { accessKeyId, secretAccessKey, sessionToken };
+      };
+      const run = (inputs: Record<string, string>, env: Record<string, string>): Ctx => {
+        mockGetInput.mockImplementation(inputsOf({ [Inputs.Bucket]: 'bucket', ...inputs }));
+        Object.assign(process.env, env);
+        return createStorageContext({ maxAttempts: 1 });
+      };
+      const ONLY_ONE = expect.stringContaining('Only one of access-key and secret-key is set');
+      const CLOUD_PAIR = { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', CLOUD_CACHE_SECRET_KEY: 'CC_SECRET' };
+      const AWS_SET = {
+        AWS_ACCESS_KEY_ID: 'AWS_KEY',
+        AWS_SECRET_ACCESS_KEY: 'AWS_SECRET',
+        AWS_SESSION_TOKEN: 'AWS_TOKEN',
+      };
+      const INPUT_PAIR = { [Inputs.AccessKey]: 'IN_KEY', [Inputs.SecretKey]: 'IN_SECRET' };
+
+      it('does not send AWS_SESSION_TOKEN with the CLOUD_CACHE_* key pair', async () => {
+        const ctx = run({}, { ...CLOUD_PAIR, ...AWS_SET });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'CC_KEY',
+          secretAccessKey: 'CC_SECRET',
+          sessionToken: undefined,
+        });
+      });
+
+      it('sends CLOUD_CACHE_SESSION_TOKEN with the CLOUD_CACHE_* key pair', async () => {
+        const ctx = run({}, { ...CLOUD_PAIR, CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN', ...AWS_SET });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'CC_KEY',
+          secretAccessKey: 'CC_SECRET',
+          sessionToken: 'CC_TOKEN',
+        });
+      });
+
+      it('does not pair CLOUD_CACHE_SECRET_KEY with AWS_ACCESS_KEY_ID', async () => {
+        const ctx = run({}, { CLOUD_CACHE_SECRET_KEY: 'CC_SECRET', ...AWS_SET });
+        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        // The SDK default chain then reads the AWS_* set from the environment, as one set.
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'AWS_KEY',
+          secretAccessKey: 'AWS_SECRET',
+          sessionToken: 'AWS_TOKEN',
+        });
+      });
+
+      it('does not pair CLOUD_CACHE_ACCESS_KEY with AWS_SECRET_ACCESS_KEY', async () => {
+        const ctx = run({}, { CLOUD_CACHE_ACCESS_KEY: 'CC_KEY', ...AWS_SET });
+        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        await expect(credentialsOf(ctx)).resolves.toMatchObject({ accessKeyId: 'AWS_KEY' });
+      });
+
+      it('does not fill a single key input from the CLOUD_CACHE_* variables', async () => {
+        const ctx = run({ [Inputs.AccessKey]: 'IN_KEY' }, { ...CLOUD_PAIR, ...AWS_SET });
+        expect(mockWarning).toHaveBeenCalledWith(ONLY_ONE);
+        await expect(credentialsOf(ctx)).resolves.toMatchObject({
+          accessKeyId: 'AWS_KEY',
+          secretAccessKey: 'AWS_SECRET',
+        });
+      });
+
+      it('takes the key inputs over the CLOUD_CACHE_* set, without its token', async () => {
+        const ctx = run(INPUT_PAIR, { ...CLOUD_PAIR, CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN' });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'IN_KEY',
+          secretAccessKey: 'IN_SECRET',
+          sessionToken: undefined,
+        });
+      });
+
+      it('sends the session-token input with the key inputs', async () => {
+        const ctx = run({ ...INPUT_PAIR, [Inputs.SessionToken]: 'IN_TOKEN' }, AWS_SET);
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'IN_KEY',
+          secretAccessKey: 'IN_SECRET',
+          sessionToken: 'IN_TOKEN',
+        });
+      });
+
+      it('reads the camelCase aliases as the input set', async () => {
+        const ctx = run(
+          {
+            [Inputs.AccessKeyCamel]: 'ALIAS_KEY',
+            [Inputs.SecretKeyCamel]: 'ALIAS_SECRET',
+            [Inputs.SessionTokenCamel]: 'ALIAS_TOKEN',
+          },
+          { ...CLOUD_PAIR, ...AWS_SET }
+        );
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'ALIAS_KEY',
+          secretAccessKey: 'ALIAS_SECRET',
+          sessionToken: 'ALIAS_TOKEN',
+        });
+      });
+
+      // main sent AWS_SESSION_TOKEN with the key inputs, and the session-token description says
+      // that it falls back to AWS_SESSION_TOKEN. The input set keeps this fallback.
+      it('sends AWS_SESSION_TOKEN with the key inputs, as main does', async () => {
+        const ctx = run(INPUT_PAIR, { AWS_SESSION_TOKEN: 'AWS_TOKEN' });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'IN_KEY',
+          secretAccessKey: 'IN_SECRET',
+          sessionToken: 'AWS_TOKEN',
+        });
+      });
+
+      it('reads the AWS_* set when no input and no CLOUD_CACHE_* key is set', async () => {
+        const ctx = run({}, { CLOUD_CACHE_SESSION_TOKEN: 'CC_TOKEN', ...AWS_SET });
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'AWS_KEY',
+          secretAccessKey: 'AWS_SECRET',
+          sessionToken: 'AWS_TOKEN',
+        });
+        expect(mockWarning).toHaveBeenCalledWith(
+          expect.stringContaining('CLOUD_CACHE_SESSION_TOKEN is set without')
+        );
+      });
+
+      it('does not send the session-token input with the AWS_* key pair', async () => {
+        const ctx = run(
+          { [Inputs.SessionToken]: 'IN_TOKEN' },
+          { AWS_ACCESS_KEY_ID: 'AWS_KEY', AWS_SECRET_ACCESS_KEY: 'AWS_SECRET' }
+        );
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'AWS_KEY',
+          secretAccessKey: 'AWS_SECRET',
+          sessionToken: undefined,
+        });
+        expect(mockWarning).toHaveBeenCalledWith(
+          expect.stringContaining('session-token is set without')
+        );
+        expect(mockWarning.mock.calls.flat().join('\n')).not.toContain('IN_TOKEN');
+      });
+
+      it('trims the CLOUD_CACHE_* keys', async () => {
+        const ctx = run(
+          {},
+          { CLOUD_CACHE_ACCESS_KEY: ' CC_KEY\n', CLOUD_CACHE_SECRET_KEY: 'CC_SECRET\n' }
+        );
+        await expect(credentialsOf(ctx)).resolves.toMatchObject({
+          accessKeyId: 'CC_KEY',
+          secretAccessKey: 'CC_SECRET',
+        });
+      });
+
+      it('treats white-space-only CLOUD_CACHE_* keys as unset', async () => {
+        const ctx = run(
+          {},
+          { CLOUD_CACHE_ACCESS_KEY: '  ', CLOUD_CACHE_SECRET_KEY: '\n', ...AWS_SET }
+        );
+        expect(mockWarning).not.toHaveBeenCalled();
+        await expect(credentialsOf(ctx)).resolves.toEqual({
+          accessKeyId: 'AWS_KEY',
+          secretAccessKey: 'AWS_SECRET',
+          sessionToken: 'AWS_TOKEN',
+        });
+      });
     });
 
     it('names CLOUD_CACHE_BUCKET in the error when no bucket is set', () => {

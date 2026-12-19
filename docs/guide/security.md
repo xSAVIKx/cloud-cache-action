@@ -87,6 +87,11 @@ Follow these rules:
 2. Put the keys in the job `env:` only when you trust each step of the job.
 3. Do not put a write key in the job `env:` of a job that runs pull request code.
 
+The action reads the access key, the secret key and the session token as one set, from one
+source. It does not send a `CLOUD_CACHE_*` key pair with an `AWS_SESSION_TOKEN` from an
+earlier step. See [Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job)
+for the order of the sources.
+
 GitHub masks a secret in the log, from an input and from a variable alike. The action logs neither
 key. It removes the user part of an endpoint URL from its log lines, from an input and from a
 variable alike.

@@ -30,7 +30,7 @@ the full definition (see [Action Metadata Definitions](./how-it-works.md#action-
 
 ## Inputs
 
-The six storage inputs also read a `CLOUD_CACHE_*` variable, which a job can set one time in its `env:`. The input wins over the variable. See [Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job).
+The six storage inputs also read a `CLOUD_CACHE_*` variable, which a job can set one time in its `env:`. The input wins over the variable. The access key, the secret key and the session token resolve as one set, from one source. See [Set the storage one time for a job](./getting-started.md#set-the-storage-one-time-for-a-job).
 
 <div class="reference-table">
 

@@ -137,6 +137,18 @@ describe('Input Utilities', () => {
       const val = getInputWithEnv('missing', ['NON_EXISTENT']);
       expect(val).toBe('');
     });
+
+    it('trims an env value, as core.getInput trims an input', () => {
+      process.env.TRIM_VAR = '  my-bucket\n';
+      expect(getInputWithEnv('input', ['TRIM_VAR'])).toBe('my-bucket');
+    });
+
+    it('treats a white-space-only env value as unset', () => {
+      process.env.BLANK_VAR = ' \n\t ';
+      process.env.NEXT_VAR = 'next-value';
+      expect(getInputWithEnv('input', ['BLANK_VAR', 'NEXT_VAR'])).toBe('next-value');
+      expect(getInputWithEnv('input', ['BLANK_VAR'])).toBe('');
+    });
   });
 
   describe('isExactKeyMatch', () => {
