@@ -62454,6 +62454,8 @@ var Outputs;
     Outputs["WouldMatchObject"] = "would-match-object";
     Outputs["CandidateCount"] = "candidate-count";
     Outputs["Report"] = "report";
+    // Check-only output
+    Outputs["CheckResult"] = "check-result";
 })(Outputs || (Outputs = {}));
 var State;
 (function (State) {
@@ -70011,6 +70013,7 @@ var __webpack_exports__ = {};
 
 // EXPORTS
 __nccwpck_require__.d(__webpack_exports__, {
+  k_: () => (/* reexport */ runCheck),
   sC: () => (/* reexport */ runInspect),
   uf: () => (/* reexport */ runPrune),
   YL: () => (/* reexport */ runRestore),
@@ -70019,14 +70022,1406 @@ __nccwpck_require__.d(__webpack_exports__, {
   h2: () => (/* reexport */ runSaveOnly)
 });
 
+// EXTERNAL MODULE: ./node_modules/@aws-sdk/client-s3/dist-cjs/index.js
+var dist_cjs = __nccwpck_require__(3711);
 // EXTERNAL MODULE: ./src/ci/host.ts
-var host = __nccwpck_require__(6068);
+var ci_host = __nccwpck_require__(6068);
 // EXTERNAL MODULE: ./src/ci/log.ts
 var log = __nccwpck_require__(9098);
 // EXTERNAL MODULE: ./src/constants.ts
 var constants = __nccwpck_require__(7242);
+;// CONCATENATED MODULE: ./src/storage/providers.ts
+/** The AWS Emulator answers HTTP 413 to a PutObject or UploadPart body above 16 MiB (1.0.322). */
+const AWS_EMULATOR_MAX_PART_SIZE = 16 * 1024 * 1024;
+const KNOWN_PROVIDERS = [
+    'aws',
+    's3',
+    'r2',
+    'cloudflare',
+    'gcs',
+    'google',
+    'b2',
+    'backblaze',
+    'fastly',
+    'garage',
+    'seaweedfs',
+    'seaweed',
+    'minio',
+    'rustfs',
+    'aws-emulator',
+];
+function isKnownProvider(name) {
+    return KNOWN_PROVIDERS.includes(name.toLowerCase().trim());
+}
+function detectProvider(endpointInput, explicitProvider) {
+    if (explicitProvider) {
+        const normalized = explicitProvider.toLowerCase().trim();
+        switch (normalized) {
+            case 'aws':
+            case 's3':
+                return 'aws';
+            case 'r2':
+            case 'cloudflare':
+                return 'r2';
+            case 'gcs':
+            case 'google':
+                return 'gcs';
+            case 'b2':
+            case 'backblaze':
+                return 'b2';
+            case 'fastly':
+                return 'fastly';
+            case 'garage':
+                return 'garage';
+            case 'seaweedfs':
+            case 'seaweed':
+                return 'seaweedfs';
+            case 'minio':
+                return 'minio';
+            case 'rustfs':
+                return 'rustfs';
+            case 'aws-emulator':
+                return 'aws-emulator';
+            default:
+                return 'generic-s3';
+        }
+    }
+    if (!endpointInput) {
+        return 'aws';
+    }
+    const ep = endpointInput.toLowerCase();
+    if (ep.includes('r2.cloudflarestorage.com')) {
+        return 'r2';
+    }
+    if (ep.includes('storage.googleapis.com')) {
+        return 'gcs';
+    }
+    if (ep.includes('backblazeb2.com')) {
+        return 'b2';
+    }
+    if (ep.includes('fastlystorage.app')) {
+        return 'fastly';
+    }
+    if (ep.includes('amazonaws.com')) {
+        return 'aws';
+    }
+    if (ep.includes(':3900')) {
+        return 'garage';
+    }
+    if (ep.includes(':8333')) {
+        return 'seaweedfs';
+    }
+    // The AWS Emulator serves every AWS API, S3 included, on https://127.0.0.1:9297 by default.
+    if (ep.includes(':9297')) {
+        return 'aws-emulator';
+    }
+    // RustFS serves S3 on the same default port as MinIO, so the port alone cannot tell them
+    // apart; both take the same defaults here. Set `provider: rustfs` to name it in the log.
+    if (ep.includes(':9000')) {
+        return 'minio';
+    }
+    return 'generic-s3';
+}
+function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, explicitProvider) {
+    const provider = detectProvider(endpointInput, explicitProvider);
+    let endpoint = endpointInput?.trim();
+    if (endpoint && !endpoint.startsWith('http://') && !endpoint.startsWith('https://')) {
+        endpoint = `https://${endpoint}`;
+    }
+    let region = regionInput?.trim();
+    let forcePathStyle = forcePathStyleInput;
+    switch (provider) {
+        case 'aws':
+            region = region || process.env.AWS_REGION || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = false;
+            break;
+        case 'r2':
+            region = region || 'auto';
+            if (forcePathStyle === undefined)
+                forcePathStyle = false;
+            break;
+        case 'gcs':
+            endpoint = endpoint || 'https://storage.googleapis.com';
+            region = region || 'auto';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+        case 'b2':
+            if (!region && endpoint) {
+                // e.g. https://s3.us-west-004.backblazeb2.com
+                const match = endpoint.match(/s3\.([a-z0-9-]+)\.backblazeb2\.com/i);
+                if (match && match[1]) {
+                    region = match[1];
+                }
+            }
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = false;
+            break;
+        case 'fastly':
+            if (!region && endpoint) {
+                // e.g. https://eu-central-1.object.fastlystorage.app
+                const match = endpoint.match(/^https?:\/\/([a-z0-9-]+)\.object\.fastlystorage\.app/i);
+                if (match && match[1]) {
+                    region = match[1].toLowerCase();
+                }
+            }
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+        case 'garage':
+            region = region || 'garage';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+        case 'seaweedfs':
+            region = region || 'auto';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+        case 'aws-emulator':
+            // The emulator accepts any region but keeps no separate state per region, and it rejects a
+            // bucket name in the host name, so path-style addressing is required.
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+        case 'minio':
+        case 'rustfs':
+        case 'generic-s3':
+        default:
+            region = region || 'us-east-1';
+            if (forcePathStyle === undefined)
+                forcePathStyle = true;
+            break;
+    }
+    return {
+        provider,
+        endpoint,
+        region,
+        forcePathStyle: Boolean(forcePathStyle),
+        ...(provider === 'aws-emulator' ? { maxPartSize: AWS_EMULATOR_MAX_PART_SIZE } : {}),
+    };
+}
+/**
+ * True when the provider evaluates `If-Match` on DeleteObject: a delete of an object with another
+ * ETag fails with 412. AWS S3 documents this for general purpose buckets. RustFS 1.0.0 was
+ * measured on a live server (2026-11-20): a wrong ETag gave 412, the right ETag deleted. The other
+ * providers are not documented or measured, and a server that ignores the header would delete
+ * without the condition. For those, the caller compares the ETag with a HeadObject first.
+ */
+function supportsConditionalDelete(provider) {
+    return provider === 'aws' || provider === 'rustfs';
+}
+
 // EXTERNAL MODULE: ./src/utils/inputUtils.ts
 var inputUtils = __nccwpck_require__(632);
+;// CONCATENATED MODULE: ./src/storage/errors.ts
+/**
+ * S3 also answers 403 when the credentials themselves are wrong: a bad key, a bad signature, a
+ * clock skew or an expired session token. Those errors are not a missing write permission, so a
+ * hint about read-only would mislead.
+ */
+const CREDENTIAL_ERROR_NAMES = new Set([
+    'InvalidAccessKeyId',
+    'SignatureDoesNotMatch',
+    'RequestTimeTooSkewed',
+    'ExpiredToken',
+    'InvalidToken',
+    'TokenRefreshRequired',
+]);
+/** True when S3 refused the credentials themselves: a bad key, a bad signature or an old token. */
+function isCredentialError(err) {
+    const name = err?.name;
+    return name !== undefined && CREDENTIAL_ERROR_NAMES.has(name);
+}
+/**
+ * True when S3 refused the request because the credentials do not have the permission: the error
+ * name `AccessDenied`, or an HTTP 403 that is not a credential error. The check follows the
+ * `cause` chain, because some callers wrap the SDK error.
+ */
+function isAccessDeniedError(err) {
+    for (let current = err, depth = 0; depth < 5; depth++) {
+        if (typeof current !== 'object' || current === null) {
+            return false;
+        }
+        const error = current;
+        if (error.name !== undefined && CREDENTIAL_ERROR_NAMES.has(error.name)) {
+            return false;
+        }
+        if (error.name === 'AccessDenied' || error.$metadata?.httpStatusCode === 403) {
+            return true;
+        }
+        current = error.cause;
+    }
+    return false;
+}
+/** The S3 calls that write. A 403 from one of them can come from a read-only credential. */
+const WRITE_OPERATIONS = new Set([
+    'PutObject',
+    'CreateMultipartUpload',
+    'UploadPart',
+    'CompleteMultipartUpload',
+    'CopyObject',
+]);
+/** The policy actions each S3 call needs, as the Security guide lists them. */
+const REQUIRED_PERMISSIONS = {
+    HeadObject: 's3:ListBucket on the bucket and s3:GetObject on the cache keys',
+    GetObject: 's3:GetObject on the cache keys',
+    GetObjectTagging: 's3:GetObjectTagging on the cache keys',
+    ListObjectsV2: 's3:ListBucket on the bucket',
+    PutObject: 's3:PutObject on the cache keys',
+    CreateMultipartUpload: 's3:PutObject on the cache keys',
+    UploadPart: 's3:PutObject on the cache keys',
+    CompleteMultipartUpload: 's3:PutObject on the cache keys',
+    CopyObject: 's3:GetObject and s3:PutObject on the cache keys',
+    PutObjectTagging: 's3:PutObjectTagging on the cache keys',
+    AbortMultipartUpload: 's3:AbortMultipartUpload on the cache keys',
+    ListMultipartUploads: 's3:ListBucketMultipartUploads on the bucket',
+    DeleteObject: 's3:DeleteObject on the cache keys',
+};
+/** Messages that tell the reader nothing: the SDK gives them when a response has no body. */
+const EMPTY_MESSAGES = new Set(['', 'UnknownError', 'Unknown']);
+/** Error names that are not an S3 error code. */
+const GENERIC_NAMES = new Set(['Unknown', 'Error', 'S3ServiceException']);
+const STATUS_TEXT = {
+    301: 'Moved Permanently',
+    400: 'Bad Request',
+    401: 'Unauthorized',
+    403: 'Forbidden',
+    404: 'Not Found',
+    405: 'Method Not Allowed',
+    409: 'Conflict',
+    412: 'Precondition Failed',
+    429: 'Too Many Requests',
+    500: 'Internal Server Error',
+    501: 'Not Implemented',
+    502: 'Bad Gateway',
+    503: 'Service Unavailable',
+    504: 'Gateway Timeout',
+};
+const REDIRECT_HINT = 'The bucket is probably in another region. Set the region input to the bucket region. S3 gives this region in the x-amz-bucket-region response header.';
+/** `HTTP 403 Forbidden`, or `HTTP 418` for a status with no known text. */
+function httpStatusText(status) {
+    const text = STATUS_TEXT[status];
+    return text ? `HTTP ${status} ${text}` : `HTTP ${status}`;
+}
+/** The error message, or undefined when the SDK had no message to give. */
+function usefulMessage(err) {
+    const message = err?.message?.trim() ?? '';
+    return EMPTY_MESSAGES.has(message) ? undefined : message;
+}
+/** `HeadObject s3://bucket/key`: the operation and the object of a request. */
+function s3RequestLabel(request) {
+    if (!request.bucket) {
+        return request.operation;
+    }
+    const path = request.key ? `${request.bucket}/${request.key}` : request.bucket;
+    return `${request.operation} s3://${path}`;
+}
+/** A short reason for a failed attempt: the S3 message, or else the HTTP status. */
+function s3ErrorReason(err) {
+    const status = err?.$metadata?.httpStatusCode;
+    const message = usefulMessage(err);
+    if (message !== undefined) {
+        return message;
+    }
+    return status === undefined
+        ? String(err?.name ?? err)
+        : httpStatusText(status);
+}
+function accessHint(request, credentialError) {
+    if (credentialError) {
+        return 'Check access-key, secret-key, session-token and region.';
+    }
+    const permission = REQUIRED_PERMISSIONS[request.operation] ?? `the ${request.operation} call`;
+    return `Check access-key, secret-key and region, and check that the bucket policy allows ${permission}. The Security guide lists the permission for each S3 call.`;
+}
+/**
+ * The message for a failed S3 request. A 403 gets the operation, the object, the status and a
+ * likely fix. An error with no message (a `HEAD` response has no body, so the SDK says
+ * `UnknownError`) gets the operation, the object and the status. A network error after SDK
+ * retries gets the operation and the attempt count. Other messages stay as they are.
+ */
+function s3ErrorMessage(err, request) {
+    const error = (typeof err === 'object' && err !== null ? err : {});
+    const message = usefulMessage(error);
+    const status = error.$metadata?.httpStatusCode;
+    const attempts = error.$metadata?.attempts ?? 1;
+    const afterAttempts = attempts > 1 ? ` after ${attempts} attempts` : '';
+    if (status === undefined) {
+        if (message !== undefined && attempts > 1) {
+            return `${s3RequestLabel(request)} failed${afterAttempts}: ${message}`;
+        }
+        return error.message ?? String(err);
+    }
+    if (status === 301 && message === undefined) {
+        return `${s3RequestLabel(request)} returned ${httpStatusText(status)}${afterAttempts}. ${REDIRECT_HINT}`;
+    }
+    if (status !== 403) {
+        return (message ?? `${s3RequestLabel(request)} returned ${httpStatusText(status)}${afterAttempts}`);
+    }
+    const code = [error.Code, error.name].find((name) => !!name && !GENERIC_NAMES.has(name));
+    const detail = message === undefined || message === code ? '' : `: ${message.replace(/\.$/, '')}`;
+    const codeText = code === undefined ? '' : ` (${code})`;
+    const credentialError = code !== undefined && CREDENTIAL_ERROR_NAMES.has(code);
+    return `${s3RequestLabel(request)} returned ${httpStatusText(403)}${detail}${codeText}. ${accessHint(request, credentialError)}`;
+}
+const S3_REQUEST = Symbol('cloudCacheS3Request');
+/**
+ * Records the request on the error and rewrites its message with `s3ErrorMessage`. The name, the
+ * code and `$metadata` stay, so the checks that read them give the same result.
+ */
+function annotateS3Error(err, request) {
+    if (typeof err !== 'object' || err === null || S3_REQUEST in err) {
+        return;
+    }
+    const message = s3ErrorMessage(err, request);
+    Object.defineProperty(err, S3_REQUEST, { value: request });
+    if (err instanceof Error && message !== err.message) {
+        err.message = message;
+    }
+}
+/** The S3 operation that `annotateS3Error` recorded on the error or on one of its causes. */
+function s3OperationOf(err) {
+    for (let current = err, depth = 0; depth < 5; depth++) {
+        if (typeof current !== 'object' || current === null) {
+            return undefined;
+        }
+        const request = current[S3_REQUEST];
+        if (request) {
+            return request.operation;
+        }
+        current = current.cause;
+    }
+    return undefined;
+}
+/**
+ * True when S3 refused a write call for a missing permission. Only then can `read-only: true` be
+ * the fix: a 403 on a read call or a credential error means a broken setup.
+ */
+function isWriteAccessDeniedError(err) {
+    const operation = s3OperationOf(err);
+    return operation !== undefined && WRITE_OPERATIONS.has(operation) && isAccessDeniedError(err);
+}
+
+;// CONCATENATED MODULE: ./src/storage/client.ts
+
+
+
+
+
+
+
+const UNSIGNED_PAYLOAD = 'UNSIGNED-PAYLOAD';
+const CONTENT_SHA256_HEADER = 'x-amz-content-sha256';
+const UNSIGNED_PAYLOAD_MIDDLEWARE = 'cloudCacheUnsignedPayload';
+/** Commands that carry the large upload bodies. */
+const UNSIGNED_PAYLOAD_COMMANDS = new Set(['UploadPartCommand', 'PutObjectCommand']);
+/**
+ * S3 error codes that can mean the server refuses `UNSIGNED-PAYLOAD`. `SignatureDoesNotMatch`
+ * is also the code for wrong credentials. In that case the signed retry fails with the same
+ * error, so the cost is one request.
+ */
+const UNSIGNED_PAYLOAD_REFUSALS = new Set([
+    'XAmzContentSHA256Mismatch',
+    'InvalidRequest',
+    'NotImplemented',
+    'SignatureDoesNotMatch',
+]);
+/**
+ * Decides whether upload requests carry `UNSIGNED-PAYLOAD` instead of a payload hash. The action
+ * checks its own sha256 on restore, and TLS protects the bytes in transit. Over plain HTTP the
+ * payload hash is the only integrity in transit, so the default is off there.
+ * `CLOUD_CACHE_UNSIGNED_PAYLOAD` overrides the default with `true` or `false`.
+ */
+function useUnsignedPayload(endpoint, env = process.env) {
+    const override = env.CLOUD_CACHE_UNSIGNED_PAYLOAD?.trim().toLowerCase();
+    if (override === 'true') {
+        return true;
+    }
+    if (override === 'false') {
+        return false;
+    }
+    return !endpoint || endpoint.startsWith('https://');
+}
+/**
+ * Decides whether the SDK adds its own CRC checksums where an operation allows them. The default
+ * is off: the sha256 check on restore covers the archive, and the CRC32 costs main-thread CPU.
+ * `CLOUD_CACHE_SDK_CHECKSUMS=true` turns them back on, for example for an AWS bucket with an
+ * Object Lock default retention, which requires a checksum on each upload.
+ */
+function useSdkChecksums(env = process.env) {
+    return env.CLOUD_CACHE_SDK_CHECKSUMS?.trim().toLowerCase() === 'true';
+}
+const DEFAULT_CONNECTION_TIMEOUT_MS = 10_000;
+const DEFAULT_SOCKET_TIMEOUT_MS = 120_000;
+function timeoutFromEnv(env, name, fallback) {
+    const raw = env[name];
+    if (raw === undefined || raw.trim() === '') {
+        return fallback;
+    }
+    if (/^\d+$/.test(raw.trim())) {
+        return Number(raw.trim());
+    }
+    log/* log */.R.warning(`Ignoring ${name}="${raw}": it must be a whole number of milliseconds (0 turns the timeout off). Using ${fallback}.`);
+    return fallback;
+}
+/**
+ * The timeouts of the S3 client's HTTP handler. Without them, an endpoint that does not answer
+ * holds each attempt for the TCP connect timeout of the OS (about 130 s on Linux), and a stalled
+ * response body holds a transfer with no limit.
+ *
+ * - `connectionTimeout` (10 s): a TCP connection that is not open by then fails, and the SDK
+ *   tries again.
+ * - `socketTimeout` (120 s): a socket with no data in either direction for this time fails, and
+ *   the SDK or the part retry tries again. `addBodyIdleTimeout` applies the same limit to a
+ *   response body. It is an idle limit, not a total limit, so a long transfer that moves data
+ *   never hits it. It is long, so that tar back-pressure on a streaming restore, or a slow server
+ *   reply to CompleteMultipartUpload, does not cause a false retry.
+ *
+ * `CLOUD_CACHE_CONNECTION_TIMEOUT_MS` and `CLOUD_CACHE_SOCKET_TIMEOUT_MS` override the defaults.
+ * The value 0 turns the timeout off.
+ */
+function storageTimeouts(env = process.env) {
+    return {
+        connectionTimeout: timeoutFromEnv(env, 'CLOUD_CACHE_CONNECTION_TIMEOUT_MS', DEFAULT_CONNECTION_TIMEOUT_MS),
+        socketTimeout: timeoutFromEnv(env, 'CLOUD_CACHE_SOCKET_TIMEOUT_MS', DEFAULT_SOCKET_TIMEOUT_MS),
+    };
+}
+/**
+ * Returns the S3 error code when the error is a refusal of `UNSIGNED-PAYLOAD`, and undefined
+ * otherwise. The SDK always sets `name`, so `name` and `Code` are checked separately.
+ */
+function unsignedPayloadRefusal(error) {
+    const e = error;
+    const status = e?.$metadata?.httpStatusCode;
+    if (status !== 400 && status !== 403) {
+        return undefined;
+    }
+    return [e?.name, e?.Code].find((code) => code !== undefined && UNSIGNED_PAYLOAD_REFUSALS.has(code));
+}
+/**
+ * Adds the `UNSIGNED-PAYLOAD` middleware. SigV4 then skips the second hash pass over each part.
+ * When the server refuses the header, the middleware turns off for this client and sends the
+ * request again with a signed payload.
+ */
+function addUnsignedPayloadMiddleware(client) {
+    let enabled = true;
+    client.middlewareStack.add((next, context) => async (args) => {
+        const request = args.request;
+        const applies = UNSIGNED_PAYLOAD_COMMANDS.has(context.commandName ?? '');
+        if (!enabled || !applies || !request?.headers) {
+            return next(args);
+        }
+        request.headers[CONTENT_SHA256_HEADER] = UNSIGNED_PAYLOAD;
+        try {
+            return await next(args);
+        }
+        catch (error) {
+            const code = unsignedPayloadRefusal(error);
+            if (code === undefined) {
+                throw error;
+            }
+            if (enabled) {
+                enabled = false;
+                log/* log */.R.info(`The server refused UNSIGNED-PAYLOAD (${code}). Uploads for this client now sign the payload hash.`);
+            }
+            delete request.headers[CONTENT_SHA256_HEADER];
+            return next(args);
+        }
+    }, { step: 'build', name: UNSIGNED_PAYLOAD_MIDDLEWARE });
+}
+const GCS_GENERATION_HEADER = 'x-goog-generation';
+const GCS_GENERATION_MIDDLEWARE = 'cloudCacheGcsGeneration';
+/** Commands that write an object, whose generation the metadata copy pins its source to. */
+const OBJECT_WRITE_COMMANDS = new Set(['PutObjectCommand', 'CompleteMultipartUploadCommand']);
+/**
+ * Reports the generation that GCS gives each written object as its `VersionId`, as GCS maps
+ * `x-amz-version-id` to `x-goog-generation`. The SDK reads only the `x-amz-*` header, so without
+ * this a write on GCS has no version id.
+ */
+function addGcsGenerationMiddleware(client) {
+    client.middlewareStack.add((next, context) => async (args) => {
+        const result = await next(args);
+        if (!OBJECT_WRITE_COMMANDS.has(context.commandName ?? '')) {
+            return result;
+        }
+        const headers = result.response
+            ?.headers;
+        const generation = headers?.[GCS_GENERATION_HEADER];
+        const output = result.output;
+        if (generation && output.VersionId === undefined) {
+            output.VersionId = generation;
+        }
+        return result;
+    }, { step: 'build', name: GCS_GENERATION_MIDDLEWARE });
+}
+const ERROR_MESSAGE_MIDDLEWARE = 'cloudCacheErrorMessage';
+const ATTEMPT_MIDDLEWARE = 'cloudCacheAttempt';
+const BODY_TIMEOUT_MIDDLEWARE = 'cloudCacheBodyTimeout';
+/** The request a failed attempt made and how long the attempt took, by error object. */
+const attemptFailures = new WeakMap();
+function s3RequestOf(commandName, input) {
+    const { Bucket, Key } = (input ?? {});
+    return {
+        operation: (commandName ?? 'S3 request').replace(/Command$/, ''),
+        bucket: Bucket,
+        key: Key,
+    };
+}
+/**
+ * Gives every failed request an error message that names the operation and the object (see
+ * `annotateS3Error`). An inner middleware also records each failed attempt, so the retry log
+ * line can name the request.
+ */
+function addErrorMiddleware(client) {
+    client.middlewareStack.add((next, context) => async (args) => {
+        try {
+            return await next(args);
+        }
+        catch (error) {
+            annotateS3Error(error, s3RequestOf(context.commandName, args.input));
+            throw error;
+        }
+    }, { step: 'initialize', name: ERROR_MESSAGE_MIDDLEWARE, priority: 'high' });
+    // In the finalizeRequest step, a lower priority than the SDK retry middleware ('high') puts
+    // this one inside the retry loop, so it sees each attempt.
+    client.middlewareStack.add((next, context) => async (args) => {
+        const start = Date.now();
+        try {
+            return await next(args);
+        }
+        catch (error) {
+            if (typeof error === 'object' && error !== null) {
+                attemptFailures.set(error, {
+                    request: s3RequestOf(context.commandName, args.input),
+                    durationMs: Date.now() - start,
+                });
+            }
+            throw error;
+        }
+    }, { step: 'finalizeRequest', name: ATTEMPT_MIDDLEWARE, priority: 'normal' });
+}
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
+function isResponseBody(body) {
+    const candidate = body;
+    return typeof candidate?.setTimeout === 'function' && typeof candidate.destroy === 'function';
+}
+/**
+ * Stops a response body that sends no data for `timeoutMs`. The SDK `socketTimeout` does not do
+ * this for a value of 6 s or more: it starts its timer after 3 s and clears it when the response
+ * headers arrive. A GetObject body that stalls after the headers would then wait with no limit.
+ * The error is a `TimeoutError` with no `$metadata`, so the part retry tries the part again.
+ */
+function addBodyIdleTimeout(client, timeoutMs) {
+    if (timeoutMs <= 0) {
+        return;
+    }
+    client.middlewareStack.add((next, context) => async (args) => {
+        const result = await next(args);
+        const body = result.response?.body;
+        if (isResponseBody(body) && body.socket && !body.complete) {
+            const label = s3RequestLabel(s3RequestOf(context.commandName, args.input));
+            body.setTimeout(timeoutMs, () => {
+                body.destroy(Object.assign(new Error(`${label}: no data from the server for ${seconds(timeoutMs)}`), {
+                    name: 'TimeoutError',
+                    code: 'ETIMEDOUT',
+                }));
+            });
+        }
+        return result;
+    }, { step: 'finalizeRequest', name: BODY_TIMEOUT_MIDDLEWARE, priority: 'normal' });
+}
+/**
+ * Wraps the SDK retry strategy and logs one line for each retry it grants. Without the line, a
+ * job log shows nothing while the SDK tries an endpoint that does not answer again and again.
+ * The SDK waits inside `refreshRetryTokenForRetry`, so the line comes just before the next attempt.
+ */
+class LoggedRetryStrategy {
+    inner;
+    maxAttempts;
+    constructor(inner, maxAttempts) {
+        this.inner = inner;
+        this.maxAttempts = maxAttempts;
+    }
+    get mode() {
+        return this.inner.mode;
+    }
+    acquireInitialRetryToken(scope) {
+        return this.inner.acquireInitialRetryToken(scope);
+    }
+    recordSuccess(token) {
+        this.inner.recordSuccess(token);
+    }
+    async refreshRetryTokenForRetry(token, info) {
+        const next = await this.inner.refreshRetryTokenForRetry(token, info);
+        const failure = info.error ? attemptFailures.get(info.error) : undefined;
+        const label = s3RequestLabel(failure?.request ?? { operation: 'S3 request' });
+        const failed = token.getRetryCount() + 1;
+        const took = failure === undefined ? '' : ` after ${seconds(failure.durationMs)}`;
+        const wait = next.$retryLog?.acquisitionDelay ??
+            next.getRetryDelay();
+        log/* log */.R.info(`${label}: attempt ${failed} of ${this.maxAttempts} failed${took}: ${s3ErrorReason(info.error).replace(/\.$/, '')}. Starting attempt ${failed + 1} after a wait of ${seconds(wait)}.`);
+        return next;
+    }
+}
+function logSdkRetries(client, maxAttempts) {
+    const resolve = client.config.retryStrategy;
+    let logged;
+    client.config.retryStrategy = () => {
+        logged ??= resolve().then((strategy) => 'refreshRetryTokenForRetry' in strategy
+            ? new LoggedRetryStrategy(strategy, maxAttempts)
+            : strategy);
+        return logged;
+    };
+}
+function createStorageContext(options) {
+    const bucket = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Bucket, ['AWS_S3_BUCKET', 'S3_BUCKET']);
+    if (!bucket) {
+        throw new Error('Bucket name is required. Please set "bucket" input or AWS_S3_BUCKET environment variable.');
+    }
+    const endpointInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Endpoint, [
+        'AWS_ENDPOINT_URL_S3',
+        'AWS_ENDPOINT_URL',
+    ]);
+    const regionInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Region, ['AWS_REGION', 'AWS_DEFAULT_REGION']);
+    const providerInput = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Provider);
+    if (providerInput && !isKnownProvider(providerInput)) {
+        log/* log */.R.warning(`Unknown provider "${providerInput}"; using generic S3-compatible defaults.`);
+    }
+    const forcePathStyleRaw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.ForcePathStyle);
+    const forcePathStyleInput = forcePathStyleRaw !== '' ? (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ForcePathStyle) : undefined;
+    const providerConfig = resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, providerInput);
+    const accessKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.AccessKey, ['AWS_ACCESS_KEY_ID'], constants/* Inputs */.G0.AccessKeyCamel);
+    const secretKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SecretKey, ['AWS_SECRET_ACCESS_KEY'], constants/* Inputs */.G0.SecretKeyCamel);
+    const sessionToken = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SessionToken, ['AWS_SESSION_TOKEN'], constants/* Inputs */.G0.SessionTokenCamel);
+    const maxAttempts = Math.max(1, options.maxAttempts);
+    const timeouts = storageTimeouts();
+    const clientConfig = {
+        region: providerConfig.region,
+        forcePathStyle: providerConfig.forcePathStyle,
+        maxAttempts,
+        retryMode: 'standard',
+        requestHandler: timeouts,
+    };
+    if (providerConfig.endpoint) {
+        clientConfig.endpoint = providerConfig.endpoint;
+    }
+    else if (providerConfig.provider === 'aws') {
+        // A bucket in another region answers 301. The SDK then repeats the request in the right region.
+        clientConfig.followRegionRedirects = true;
+    }
+    // Several S3-compatible services reject the CRC checksums the SDK sends by default. On AWS the
+    // CRC32 costs about 100 ms of main-thread CPU per 64 MiB part, and the sha256 check on restore
+    // already covers the archive, so no provider sends a checksum unless the operation needs one.
+    if (!useSdkChecksums()) {
+        clientConfig.requestChecksumCalculation = 'WHEN_REQUIRED';
+        clientConfig.responseChecksumValidation = 'WHEN_REQUIRED';
+    }
+    if (accessKey && secretKey) {
+        clientConfig.credentials = {
+            accessKeyId: accessKey,
+            secretAccessKey: secretKey,
+            sessionToken: sessionToken || undefined,
+        };
+    }
+    else if (accessKey || secretKey) {
+        log/* log */.R.warning('Only one of access-key and secret-key is set; ignoring it and using the default AWS credential chain.');
+    }
+    log/* log */.R.debug(`Configuring S3 client for provider: ${providerConfig.provider} (endpoint: ${providerConfig.endpoint || 'AWS default'}, region: ${providerConfig.region}, forcePathStyle: ${providerConfig.forcePathStyle}, maxAttempts: ${maxAttempts}, connectionTimeout: ${timeouts.connectionTimeout} ms, socketTimeout: ${timeouts.socketTimeout} ms)`);
+    const client = new dist_cjs.S3Client(clientConfig);
+    addErrorMiddleware(client);
+    addBodyIdleTimeout(client, timeouts.socketTimeout);
+    logSdkRetries(client, maxAttempts);
+    if (useUnsignedPayload(providerConfig.endpoint)) {
+        addUnsignedPayloadMiddleware(client);
+    }
+    if (providerConfig.provider === 'gcs') {
+        addGcsGenerationMiddleware(client);
+    }
+    return {
+        client,
+        providerConfig,
+        bucket,
+    };
+}
+
+// EXTERNAL MODULE: ./src/core/outcomes.ts
+var outcomes = __nccwpck_require__(9570);
+// EXTERNAL MODULE: ./src/utils/redact.ts
+var redact = __nccwpck_require__(8476);
+;// CONCATENATED MODULE: ./src/core/summary.ts
+
+
+
+
+
+/** The restore Result. A tier error with no hit is an error, not a miss. */
+function restoreResult(data) {
+    if (data.skipped !== undefined) {
+        return 'skipped';
+    }
+    if (data.failed) {
+        return 'error (no cache)';
+    }
+    if (data.matchedKey !== undefined) {
+        if (data.lookupOnly) {
+            return 'found (lookup only)';
+        }
+        return data.cacheHit ? 'exact hit' : 'partial hit (restore key)';
+    }
+    return (data.errors?.length ?? 0) > 0 ? 'error (no cache)' : 'miss';
+}
+/** The save Result. A tier error with no saved tier is an error. */
+function saveResult(data) {
+    if (data.skipped !== undefined) {
+        return 'skipped';
+    }
+    if (data.outcome === 'error' || (data.savedTo.length === 0 && (data.errors?.length ?? 0) > 0)) {
+        return 'error (not saved)';
+    }
+    switch (data.outcome) {
+        case 'saved':
+            return 'saved';
+        case 'exists':
+            return data.exactHit ? 'not necessary (exact hit)' : 'already saved';
+        case 'skipped':
+            return data.skipReason === 'no paths matched' ? 'no files' : 'skipped';
+        default:
+            return data.savedTo.length > 0 ? 'saved' : 'skipped';
+    }
+}
+/** One line that names the preset and the paths it resolved, under the table. */
+function addPresetLine(preset, paths) {
+    if (!preset) {
+        return;
+    }
+    const list = (paths ?? []).map((p) => `<code>${escapeHtml(p)}</code>`).join(', ');
+    writer().addRaw(`<p>Preset <code>${escapeHtml(preset)}</code>, path ${list}</p>`, true);
+}
+/**
+ * One line for each error, under the table. A line break becomes `<br>`: a blank line in the text
+ * (for example in a tar stderr tail) would otherwise end the HTML block, and GitHub would read the
+ * rest as Markdown.
+ */
+function addErrorLines(errors) {
+    for (const error of errors ?? []) {
+        const html = escapeHtml((0,redact/* redactError */.ki)(error)).replace(/\r\n|\r|\n/g, '<br>');
+        writer().addRaw(`<p>Error: ${html}</p>`, true);
+    }
+}
+/** One line that tells why the step did not ask any tier, under the table. */
+function addSkippedLine(reason) {
+    if (reason === undefined) {
+        return;
+    }
+    writer().addRaw(`<p>Skipped: ${escapeHtml(reason)}</p>`, true);
+}
+function formatSavedTo(data) {
+    if (data.savedTo.length > 0) {
+        return escapeHtml(data.savedTo.join(', '));
+    }
+    return data.skipped === undefined ? 'none' : 'skipped';
+}
+function formatDuration(durationMs) {
+    return `${(durationMs / 1000).toFixed(2)} s`;
+}
+function formatOptionalSize(size) {
+    return size === undefined ? '—' : (0,inputUtils/* formatSize */.Xq)(size);
+}
+/**
+ * The job summary writes the text it is given into the HTML as is, so a key containing `<` or `&`
+ * would break the markup. Every table cell and every `<pre>` line built from user data — here
+ * and in the explain report's summary section — goes through this.
+ */
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+/** Only write when the job-summary input is on and GitHub gave us a summary file to write to. */
+function canWrite(jobSummary) {
+    return jobSummary && (0,ci_host/* getHost */.L)().summary !== undefined;
+}
+/** The host summary writer. Callers pass `canWrite` first, so it exists here. */
+function writer() {
+    const summary = (0,ci_host/* getHost */.L)().summary;
+    if (summary === undefined) {
+        throw new Error('The CI host has no job summary writer.');
+    }
+    return summary;
+}
+/** A write failure (missing/unwritable summary file) is logged at debug level and never thrown. */
+async function flush() {
+    if ((0,ci_host/* getHost */.L)().summary === undefined) {
+        return;
+    }
+    try {
+        await writer().write();
+    }
+    catch (err) {
+        log/* log */.R.debug(`Failed to write the job summary: ${(0,outcomes/* toError */.i)(err).message}`);
+        writer().emptyBuffer();
+    }
+}
+async function writeRestoreSummary(data) {
+    if (!canWrite(data.jobSummary)) {
+        return;
+    }
+    writer()
+        .addHeading('Cloud cache restore', 3)
+        .addTable([
+        [
+            { data: 'Result', header: true },
+            { data: 'Primary key', header: true },
+            { data: 'Matched key', header: true },
+            { data: 'Source', header: true },
+            { data: 'Size', header: true },
+            { data: 'Duration', header: true },
+        ],
+        [
+            restoreResult(data),
+            escapeHtml(data.primaryKey),
+            data.matchedKey === undefined ? '—' : escapeHtml(data.matchedKey),
+            escapeHtml(data.source),
+            formatOptionalSize(data.size),
+            formatDuration(data.durationMs),
+        ],
+    ]);
+    addErrorLines(data.errors);
+    addSkippedLine(data.skipped);
+    addPresetLine(data.preset, data.paths);
+    if (data.metadata && Object.keys(data.metadata).length > 0) {
+        writer().addDetails('Object metadata', `<ul>${Object.entries(data.metadata)
+            .map(([k, v]) => `<li><code>${escapeHtml(k)}</code>: ${escapeHtml(v)}</li>`)
+            .join('')}</ul>`);
+    }
+    await flush();
+}
+async function writeSaveSummary(data) {
+    if (!canWrite(data.jobSummary)) {
+        return;
+    }
+    writer()
+        .addHeading('Cloud cache save', 3)
+        .addTable([
+        [
+            { data: 'Result', header: true },
+            { data: 'Key', header: true },
+            { data: 'Saved to', header: true },
+            { data: 'Size', header: true },
+            { data: 'Duration', header: true },
+        ],
+        [
+            saveResult(data),
+            escapeHtml(data.key),
+            formatSavedTo(data),
+            formatOptionalSize(data.size),
+            formatDuration(data.durationMs),
+        ],
+    ]);
+    addErrorLines(data.errors);
+    addSkippedLine(data.skipped ?? (data.outcome === 'skipped' ? notNoFiles(data.skipReason) : undefined));
+    addPresetLine(data.preset, data.paths);
+    await flush();
+}
+/** A tier skip reason for the Skipped line. "no files" is already the Result, so it gets no line. */
+function notNoFiles(reason) {
+    return reason === 'no paths matched' ? undefined : reason;
+}
+
+;// CONCATENATED MODULE: ./src/core/checkImpl.ts
+/**
+ * The `check` sub-action and the `cloud-cache check` command. The step proves the storage setup in
+ * one run: it lists the bucket, writes a 1-byte object, reads it back, starts and stops a
+ * multipart upload, and deletes the object. It prints a table with one row for each check.
+ *
+ * Unlike the cache steps, this step fails when a required check fails. That is its purpose.
+ */
+
+
+
+
+
+
+
+
+
+/** The name of the check object. A second run replaces the object, so the bucket gets no litter. */
+const CHECK_OBJECT_NAME = '.cloud-cache-check';
+/** The 1-byte body of the check object. */
+const CHECK_BODY = 'c';
+/**
+ * The pointer to the permission list. The source must not hold the host name of the site
+ * (tests/unit/siteOrigin.test.ts), so the text names the page.
+ */
+const SECURITY_GUIDE_TEXT = 'The Security guide lists the permission for each S3 call.';
+/**
+ * The keys go under the repository and the prefix, as the cache archives of the default key
+ * pattern do. A bucket policy that allows the cache keys then also allows the check keys.
+ */
+function checkKeys(repository, prefix) {
+    const scope = `${repository ? `${repository}/` : ''}${prefix}`;
+    const object = `${scope}${CHECK_OBJECT_NAME}`;
+    return {
+        scope,
+        object,
+        multipart: `${object}-multipart`,
+        missing: `${object}-missing`,
+    };
+}
+/** The first input or env var that has a value, by name, or undefined. */
+function firstSet(inputs, envNames) {
+    const host = (0,ci_host/* getHost */.L)();
+    for (const name of inputs) {
+        if (host.input(name) !== '') {
+            // The first input is the main name. An alias shows as the main name.
+            return inputs[0];
+        }
+    }
+    const env = host.context().env;
+    return envNames.find((name) => (env[name] ?? '') !== '');
+}
+/**
+ * Where the credentials come from, in the same order as createStorageContext reads them. The text
+ * holds names only, never a value.
+ */
+function credentialSource() {
+    const access = firstSet([constants/* Inputs */.G0.AccessKey, constants/* Inputs */.G0.AccessKeyCamel], ['AWS_ACCESS_KEY_ID']);
+    const secret = firstSet([constants/* Inputs */.G0.SecretKey, constants/* Inputs */.G0.SecretKeyCamel], ['AWS_SECRET_ACCESS_KEY']);
+    if (access === undefined || secret === undefined) {
+        return 'from the default AWS credential chain (for example OIDC, an instance role or a profile)';
+    }
+    const token = firstSet([constants/* Inputs */.G0.SessionToken, constants/* Inputs */.G0.SessionTokenCamel], ['AWS_SESSION_TOKEN']);
+    return `from ${access} and ${secret}${token === undefined ? '' : `, with ${token}`}`;
+}
+/** Why the step selected the provider. */
+function providerSource(storage) {
+    if ((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Provider) !== '') {
+        return 'from the provider input';
+    }
+    if (!storage.providerConfig.endpoint) {
+        return 'no endpoint';
+    }
+    if (storage.providerConfig.provider === 'generic-s3') {
+        return 'the endpoint matches no known provider, so the generic defaults';
+    }
+    return 'from the endpoint';
+}
+function storageLine(storage) {
+    const config = storage.providerConfig;
+    return (`Storage: s3://${storage.bucket}, provider ${config.provider} (${providerSource(storage)}), ` +
+        `region ${config.region}, path-style ${config.forcePathStyle}`);
+}
+const checkImpl_GENERIC_NAMES = new Set(['Unknown', 'Error', 'S3ServiceException', 'UnknownError']);
+function statusOf(err) {
+    return err?.$metadata?.httpStatusCode;
+}
+function codeOf(err) {
+    const error = (err ?? {});
+    return [error.Code, error.name].find((name) => !!name && !checkImpl_GENERIC_NAMES.has(name));
+}
+function errorKind(err) {
+    const code = codeOf(err);
+    const status = statusOf(err);
+    if (code === 'CredentialsProviderError') {
+        return 'no-credentials';
+    }
+    if (isCredentialError(err)) {
+        return 'credentials';
+    }
+    if (isAccessDeniedError(err)) {
+        return 'denied';
+    }
+    if (code === 'NoSuchBucket') {
+        return 'no-bucket';
+    }
+    if (status === 301 ||
+        code === 'PermanentRedirect' ||
+        code === 'AuthorizationHeaderMalformed' ||
+        code === 'IllegalLocationConstraintException') {
+        return 'redirect';
+    }
+    if (status === 404) {
+        return 'not-found';
+    }
+    if (status === 501 || code === 'NotImplemented') {
+        return 'unsupported';
+    }
+    if (status === undefined) {
+        return 'network';
+    }
+    return 'other';
+}
+/**
+ * A short detail for a failed call: the operation, the HTTP status and the S3 error code. The
+ * storage client adds a long hint to the message of a 403, so a 403 uses the code only.
+ */
+function failureDetail(operation, err) {
+    const status = statusOf(err);
+    const message = usefulMessage(err);
+    if (status === undefined) {
+        return `${operation} failed: ${message ?? String(err)}`;
+    }
+    const code = codeOf(err);
+    const codeText = code === undefined ? '' : ` (${code})`;
+    const extra = status !== 403 && message !== undefined && message !== code && !message.includes(operation)
+        ? `: ${message.replace(/\.$/, '')}`
+        : '';
+    return `${operation} returned ${httpStatusText(status)}${codeText}${extra}`;
+}
+/** Hints for the errors that stop each later check. They do not depend on the call. */
+function setupHint(kind, bucket) {
+    switch (kind) {
+        case 'no-credentials':
+            return 'No credentials found. Set access-key and secret-key, or give the job a role (OIDC).';
+        case 'credentials':
+            return 'The storage does not accept the credentials. Check access-key, secret-key, session-token, region and the clock of the runner.';
+        case 'no-bucket':
+            return `The bucket ${bucket} does not exist at this endpoint. Check bucket, endpoint and region.`;
+        case 'redirect':
+            return 'The bucket is in another region. Set region to the region of the bucket.';
+        case 'network':
+            return 'The step cannot connect to the endpoint. Check endpoint and the network of the runner.';
+        default:
+            return undefined;
+    }
+}
+/** True when the error makes each later call fail the same way. */
+function stopsLaterChecks(kind) {
+    return setupHint(kind, '') !== undefined;
+}
+function checkImpl_seconds(ms) {
+    return `${(ms / 1000).toFixed(2)} s`;
+}
+async function timed(fn) {
+    const start = Date.now();
+    const value = await fn();
+    return { value, ms: Date.now() - start };
+}
+/** Reads a GetObject body of a few bytes. */
+async function readBody(body) {
+    if (body === undefined || body === null) {
+        return Buffer.alloc(0);
+    }
+    const chunks = [];
+    for await (const chunk of body) {
+        chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : Buffer.from(chunk));
+    }
+    return Buffer.concat(chunks);
+}
+function notRun(name, reason) {
+    return { name, status: 'not run', detail: reason };
+}
+/** A failed row with the hint for the kind of error, or the hint of the call. */
+function failed(name, operation, err, bucket, callHint) {
+    const kind = errorKind(err);
+    return {
+        name,
+        status: 'FAILED',
+        detail: failureDetail(operation, err),
+        hint: setupHint(kind, bucket) ?? callHint,
+    };
+}
+/** Check 1: list under the scope. `stop` is set when each later call must fail the same way. */
+async function listCheck(storage, keys, readOnly) {
+    const { client, bucket } = storage;
+    const name = 'List the bucket';
+    try {
+        const { ms } = await timed(() => client.send(new dist_cjs.ListObjectsV2Command({ Bucket: bucket, Prefix: keys.scope || undefined, MaxKeys: 1 })));
+        return { row: { name, status: 'ok', detail: `ListObjectsV2, ${checkImpl_seconds(ms)}` } };
+    }
+    catch (err) {
+        const users = readOnly
+            ? 'A restore with restore-keys needs it.'
+            : 'A restore with restore-keys and prune need it.';
+        return {
+            row: failed(name, 'ListObjectsV2', err, bucket, `The key cannot list the bucket. Give it s3:ListBucket. ${users}`),
+            stop: stopsLaterChecks(errorKind(err)) ? 'The list failed.' : undefined,
+        };
+    }
+}
+/** The checks of a key that must also write. */
+async function runWriteChecks(storage, keys) {
+    const { client, bucket } = storage;
+    const provider = storage.providerConfig.provider;
+    const rows = [];
+    // 1. List.
+    const list = await listCheck(storage, keys, false);
+    rows.push(list.row);
+    let stop = list.stop;
+    // 2. Write.
+    const writeName = 'Write an object';
+    let written = false;
+    if (stop !== undefined) {
+        rows.push(notRun(writeName, stop));
+    }
+    else {
+        try {
+            const { ms } = await timed(() => client.send(new dist_cjs.PutObjectCommand({
+                Bucket: bucket,
+                Key: keys.object,
+                Body: CHECK_BODY,
+                ContentType: 'text/plain',
+            })));
+            written = true;
+            rows.push({
+                name: writeName,
+                status: 'ok',
+                detail: `PutObject ${keys.object}, ${checkImpl_seconds(ms)}`,
+            });
+        }
+        catch (err) {
+            const kind = errorKind(err);
+            const row = failed(writeName, 'PutObject', err, bucket, 'The key cannot write to the bucket. Give it s3:PutObject, or use it only with read-only: true.');
+            if (kind !== 'denied' && setupHint(kind, bucket) === undefined) {
+                row.hint =
+                    'The storage refused the write. On a bucket with Object Lock, a second run cannot replace the check object of the first run.';
+            }
+            rows.push(row);
+            stop = 'The write failed.';
+        }
+    }
+    // 3. Read.
+    const readName = 'Read the object';
+    if (!written) {
+        rows.push(notRun(readName, stop ?? 'The write failed.'));
+    }
+    else {
+        let operation = 'HeadObject';
+        try {
+            const { value: bytes, ms } = await timed(async () => {
+                await client.send(new dist_cjs.HeadObjectCommand({ Bucket: bucket, Key: keys.object }));
+                operation = 'GetObject';
+                const response = await client.send(new dist_cjs.GetObjectCommand({ Bucket: bucket, Key: keys.object, Range: 'bytes=0-0' }));
+                return readBody(response.Body);
+            });
+            if (bytes.toString() === CHECK_BODY) {
+                rows.push({
+                    name: readName,
+                    status: 'ok',
+                    detail: `HeadObject and GetObject (bytes 0-0), ${checkImpl_seconds(ms)}`,
+                });
+            }
+            else {
+                rows.push({
+                    name: readName,
+                    status: 'FAILED',
+                    detail: `GetObject returned ${bytes.length} bytes that differ from the 1 byte of the write.`,
+                    hint: 'The storage returned other data than the step wrote. Check that endpoint points to the storage, not to a proxy that changes the response.',
+                });
+            }
+        }
+        catch (err) {
+            const row = failed(readName, operation, err, bucket, 'The key cannot read objects. Give it s3:GetObject. A restore needs it.');
+            if (errorKind(err) === 'not-found') {
+                row.hint =
+                    'The object that the step wrote is not there. Some providers show a new object only after a delay. Run the check again.';
+            }
+            rows.push(row);
+        }
+    }
+    // 4. Multipart upload.
+    const multipartName = 'Start and stop a multipart upload';
+    if (!written) {
+        rows.push(notRun(multipartName, stop ?? 'The write failed.'));
+    }
+    else {
+        rows.push(await multipartCheck(storage, keys, multipartName, provider));
+    }
+    // 5. Delete.
+    const deleteName = 'Delete the object (for prune)';
+    if (!written) {
+        rows.push(notRun(deleteName, stop ?? 'The write failed.'));
+    }
+    else {
+        try {
+            const { ms } = await timed(() => client.send(new dist_cjs.DeleteObjectCommand({ Bucket: bucket, Key: keys.object })));
+            rows.push({ name: deleteName, status: 'ok', detail: `DeleteObject, ${checkImpl_seconds(ms)}` });
+        }
+        catch (err) {
+            rows.push({
+                name: deleteName,
+                status: 'info',
+                detail: failureDetail('DeleteObject', err),
+                hint: `Only prune needs s3:DeleteObject. The check object stays at ${keys.object}. It has 1 byte.`,
+            });
+        }
+    }
+    return rows;
+}
+async function multipartCheck(storage, keys, name, provider) {
+    const { client, bucket } = storage;
+    const start = Date.now();
+    let uploadId;
+    try {
+        const created = await client.send(new dist_cjs.CreateMultipartUploadCommand({ Bucket: bucket, Key: keys.multipart }));
+        uploadId = created.UploadId;
+    }
+    catch (err) {
+        if (errorKind(err) === 'unsupported') {
+            return {
+                name,
+                status: `not supported by ${provider}`,
+                detail: failureDetail('CreateMultipartUpload', err),
+            };
+        }
+        return failed(name, 'CreateMultipartUpload', err, bucket, 'The key cannot start a multipart upload. Give it s3:PutObject. A save of a large cache needs it.');
+    }
+    try {
+        await client.send(new dist_cjs.AbortMultipartUploadCommand({ Bucket: bucket, Key: keys.multipart, UploadId: uploadId }));
+    }
+    catch (err) {
+        if (errorKind(err) === 'unsupported') {
+            return {
+                name,
+                status: `not supported by ${provider}`,
+                detail: failureDetail('AbortMultipartUpload', err),
+            };
+        }
+        return {
+            ...failed(name, 'AbortMultipartUpload', err, bucket, `The key cannot stop a multipart upload. Give it s3:AbortMultipartUpload. A failed save of a large cache otherwise leaves its parts in the bucket. The upload ${uploadId} of ${keys.multipart} stays until a lifecycle rule or prune with abort-uploads-older-than-hours removes it.`),
+        };
+    }
+    return {
+        name,
+        status: 'ok',
+        detail: `CreateMultipartUpload and AbortMultipartUpload, ${checkImpl_seconds(Date.now() - start)}`,
+    };
+}
+/** The checks of a key that only reads: the list, and a read of a key that has no object. */
+async function runReadChecksOnly(storage, keys) {
+    const { client, bucket } = storage;
+    const list = await listCheck(storage, keys, true);
+    const rows = [list.row];
+    const stop = list.stop;
+    const readName = 'Read an object';
+    if (stop !== undefined) {
+        rows.push(notRun(readName, stop));
+        return rows;
+    }
+    const start = Date.now();
+    try {
+        await client.send(new dist_cjs.HeadObjectCommand({ Bucket: bucket, Key: keys.missing }));
+        rows.push({
+            name: readName,
+            status: 'ok',
+            detail: `HeadObject found ${keys.missing}, ${checkImpl_seconds(Date.now() - start)}`,
+        });
+    }
+    catch (err) {
+        if (errorKind(err) === 'not-found') {
+            rows.push({
+                name: readName,
+                status: 'ok',
+                detail: `HeadObject returned ${httpStatusText(404)} for a key with no object, as expected, ${checkImpl_seconds(Date.now() - start)}`,
+            });
+        }
+        else {
+            rows.push(failed(readName, 'HeadObject', err, bucket, 'The key cannot read objects. Give it s3:GetObject. A restore needs it.'));
+        }
+    }
+    return rows;
+}
+function plural(count, word) {
+    return `${count} ${word}${count === 1 ? '' : 's'}`;
+}
+/** The lines under the table: the hints, then the result. */
+function resultLines(rows) {
+    const failedRows = rows.filter((row) => row.status === 'FAILED');
+    const lines = [];
+    const hints = [...new Set(rows.filter((row) => row.hint !== undefined).map((row) => row.hint))];
+    // Only a hint about a policy action points to the permission list.
+    const needsGuide = hints.some((hint) => hint?.includes(' s3:'));
+    if (failedRows.length > 0) {
+        lines.push(`${plural(failedRows.length, 'check')} failed.`);
+    }
+    else if (rows.every((row) => row.status === 'ok')) {
+        lines.push(`All ${rows.length} checks passed.`);
+    }
+    else {
+        lines.push('All required checks passed.');
+    }
+    lines.push(...hints);
+    if (needsGuide) {
+        lines.push(SECURITY_GUIDE_TEXT);
+    }
+    return lines;
+}
+function tableLines(rows) {
+    return [
+        '| Check | Result | Detail |',
+        ...rows.map((row) => `| ${row.name} | ${row.status} | ${row.detail} |`),
+    ];
+}
+async function writeCheckSummary(jobSummary, header, rows, footer) {
+    if (!canWrite(jobSummary)) {
+        return;
+    }
+    const table = [
+        [
+            { data: 'Check', header: true },
+            { data: 'Result', header: true },
+            { data: 'Detail', header: true },
+        ],
+        ...rows.map((row) => [escapeHtml(row.name), escapeHtml(row.status), escapeHtml(row.detail)]),
+    ];
+    (0,ci_host/* getHost */.L)()
+        .summary?.addHeading('Cloud cache check', 3)
+        .addRaw(`<p>${header.map(escapeHtml).join('<br>')}</p>`, true)
+        .addTable(table)
+        .addRaw(`<p>${footer.map(escapeHtml).join('<br>')}</p>`, true);
+    await flush();
+}
+async function checkImpl() {
+    const host = (0,ci_host/* getHost */.L)();
+    try {
+        const readOnly = (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ReadOnly, false);
+        const jobSummary = (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.JobSummary, true);
+        const prefix = host.input(constants/* Inputs */.G0.Prefix);
+        const storage = createStorageContext({ maxAttempts: constants/* Defaults */.Hw.DefaultRetryCount + 1 });
+        const keys = checkKeys(host.context().repository, prefix);
+        const header = [
+            storageLine(storage),
+            `Credentials: ${credentialSource()}`,
+            readOnly ? `Mode: read-only. The check writes nothing.` : `Check object: ${keys.object}`,
+        ];
+        log/* log */.R.info('Cloud cache check');
+        for (const line of header) {
+            log/* log */.R.info(line);
+        }
+        const rows = readOnly
+            ? await runReadChecksOnly(storage, keys)
+            : await runWriteChecks(storage, keys);
+        const footer = resultLines(rows);
+        for (const line of [...tableLines(rows), ...footer]) {
+            log/* log */.R.info(line);
+        }
+        await writeCheckSummary(jobSummary, header, rows, footer);
+        const failedCount = rows.filter((row) => row.status === 'FAILED').length;
+        host.setOutput(constants/* Outputs */.tY.CheckResult, failedCount === 0 ? 'ok' : 'failed');
+        if (failedCount > 0) {
+            host.setFailed(`Cloud cache check failed: ${failedCount} of ${plural(rows.length, 'check')}.`);
+        }
+    }
+    catch (err) {
+        host.setOutput(constants/* Outputs */.tY.CheckResult, 'failed');
+        host.setFailed((0,outcomes/* toError */.i)(err).message);
+    }
+}
+async function runCheck(earlyExit = true) {
+    await checkImpl();
+    if (earlyExit) {
+        // An explicit exit code overrides process.exitCode, so keep the one core.setFailed set.
+        process.exit(process.exitCode ?? 0);
+    }
+}
+
 ;// CONCATENATED MODULE: ./src/core/objectAttributes.ts
 
 /** User metadata keys starting with this are set by the action and never by the user. */
@@ -70157,7 +71552,7 @@ const RESTORE_PRIORITIES = ['s3-first', 'github-first'];
 const DUAL_CACHE_STRATEGIES = ['backfill', 'skip-on-hit'];
 const TRANSFER_TUNINGS = ['fixed', 'auto'];
 function readDualCacheStrategy() {
-    if ((0,host/* getHost */.L)().input(constants/* Inputs */.G0.DualCacheStrategy).trim() === 'independent') {
+    if ((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.DualCacheStrategy).trim() === 'independent') {
         log/* log */.R.warning('dual-cache-strategy "independent" was removed in v1.1; using "backfill", which now checks each tier before uploading.');
         return 'backfill';
     }
@@ -70168,7 +71563,7 @@ function readDualCacheStrategy() {
  * warning names `effective`, what the default stands for. `set` is true only for a valid value.
  */
 function readBoundedInt(name, defaultValue, min, max, effective = defaultValue) {
-    const raw = (0,host/* getHost */.L)().input(name).trim();
+    const raw = (0,ci_host/* getHost */.L)().input(name).trim();
     if (raw === '') {
         return { value: defaultValue, set: false };
     }
@@ -70181,7 +71576,7 @@ function readBoundedInt(name, defaultValue, min, max, effective = defaultValue) 
 }
 /** Reads `compression-level`; anything outside 1 to 19 warns and leaves the method's default. */
 function readOptionalLevel() {
-    const raw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.CompressionLevel).trim();
+    const raw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.CompressionLevel).trim();
     if (raw === '') {
         return undefined;
     }
@@ -70217,7 +71612,7 @@ function readCacheConfig(state) {
     const downloadConcurrency = readBoundedInt(constants/* Inputs */.G0.DownloadConcurrency, constants/* Defaults */.Hw.DefaultDownloadConcurrency, 1, constants/* Defaults */.Hw.MaxDownloadConcurrency, tuned(constants/* Defaults */.Hw.DefaultDownloadConcurrency));
     const downloadChunkSize = readBoundedInt(constants/* Inputs */.G0.DownloadChunkSize, constants/* Defaults */.Hw.DefaultDownloadChunkSize, constants/* Defaults */.Hw.MinDownloadChunkSize, constants/* Defaults */.Hw.MaxDownloadChunkSize, tuned(constants/* Defaults */.Hw.DefaultDownloadChunkSize));
     return {
-        primaryKey: text(constants/* State */.Uw.CachePrimaryKey, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Key).trim()),
+        primaryKey: text(constants/* State */.Uw.CachePrimaryKey, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Key).trim()),
         paths: json(constants/* State */.Uw.CachePaths, () => (0,inputUtils/* getInputAsArray */.q3)(constants/* Inputs */.G0.Path)),
         restoreKeys: (0,inputUtils/* getInputAsArray */.q3)(constants/* Inputs */.G0.RestoreKeys),
         lookupOnly: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.LookupOnly),
@@ -70228,8 +71623,8 @@ function readCacheConfig(state) {
         uploadChunkSize: uploadChunkSize.value,
         uploadConcurrency: uploadConcurrency.value,
         compressionLevel: readOptionalLevel(),
-        s3KeyPattern: text(constants/* State */.Uw.CacheS3KeyPattern, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern),
-        prefix: text(constants/* State */.Uw.CachePrefix, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix)),
+        s3KeyPattern: text(constants/* State */.Uw.CacheS3KeyPattern, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern),
+        prefix: text(constants/* State */.Uw.CachePrefix, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix)),
         scopedToRepository: bool(constants/* State */.Uw.CacheScopedToRepository, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRepository, true)),
         scopedToRef: bool(constants/* State */.Uw.CacheScopedToRef, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRef, true)),
         retryEnabled: bool(constants/* State */.Uw.CacheRetry, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Retry, true)),
@@ -70252,10 +71647,10 @@ function readCacheConfig(state) {
             downloadChunkSize: downloadChunkSize.set,
         },
         jobSummary: bool(constants/* State */.Uw.CacheJobSummary, () => (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.JobSummary, true)),
-        metadata: json(constants/* State */.Uw.CacheMetadata, () => parseMetadata((0,host/* getHost */.L)().input(constants/* Inputs */.G0.Metadata))),
-        tags: json(constants/* State */.Uw.CacheTags, () => parseTags((0,host/* getHost */.L)().input(constants/* Inputs */.G0.Tags), 'tags', streaming ? MAX_TAGS_WITH_CHECKSUM : undefined)),
+        metadata: json(constants/* State */.Uw.CacheMetadata, () => parseMetadata((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Metadata))),
+        tags: json(constants/* State */.Uw.CacheTags, () => parseTags((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Tags), 'tags', streaming ? MAX_TAGS_WITH_CHECKSUM : undefined)),
         explain: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Explain),
-        metricsFile: text(constants/* State */.Uw.CacheMetricsFile, () => (0,host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim()),
+        metricsFile: text(constants/* State */.Uw.CacheMetricsFile, () => (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim()),
     };
 }
 /** Saves what the post step must agree on with the restore step. */
@@ -70934,7 +72329,7 @@ async function writeArchiveFromStdout(command, archivePath) {
 }
 /** Creates the archive and returns the sha256 of its bytes. */
 async function createArchive(archivePath, entries, compression, workspace, level, windowLog) {
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
     try {
         const manifestPath = external_node_path_.join(tempDir, 'manifest.txt');
         external_node_fs_.writeFileSync(manifestPath, formatManifest(entries));
@@ -70966,7 +72361,7 @@ async function createArchive(archivePath, entries, compression, workspace, level
     }
 }
 async function extractArchive(archivePath, compression, workspace) {
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-tar-'));
     try {
         external_node_fs_.mkdirSync(workspace, { recursive: true });
         const tar = await findTar();
@@ -70990,720 +72385,6 @@ function getArchiveSize(archivePath) {
     catch {
         return 0;
     }
-}
-
-// EXTERNAL MODULE: ./node_modules/@aws-sdk/client-s3/dist-cjs/index.js
-var dist_cjs = __nccwpck_require__(3711);
-;// CONCATENATED MODULE: ./src/storage/providers.ts
-/** The AWS Emulator answers HTTP 413 to a PutObject or UploadPart body above 16 MiB (1.0.322). */
-const AWS_EMULATOR_MAX_PART_SIZE = 16 * 1024 * 1024;
-const KNOWN_PROVIDERS = [
-    'aws',
-    's3',
-    'r2',
-    'cloudflare',
-    'gcs',
-    'google',
-    'b2',
-    'backblaze',
-    'fastly',
-    'garage',
-    'seaweedfs',
-    'seaweed',
-    'minio',
-    'rustfs',
-    'aws-emulator',
-];
-function isKnownProvider(name) {
-    return KNOWN_PROVIDERS.includes(name.toLowerCase().trim());
-}
-function detectProvider(endpointInput, explicitProvider) {
-    if (explicitProvider) {
-        const normalized = explicitProvider.toLowerCase().trim();
-        switch (normalized) {
-            case 'aws':
-            case 's3':
-                return 'aws';
-            case 'r2':
-            case 'cloudflare':
-                return 'r2';
-            case 'gcs':
-            case 'google':
-                return 'gcs';
-            case 'b2':
-            case 'backblaze':
-                return 'b2';
-            case 'fastly':
-                return 'fastly';
-            case 'garage':
-                return 'garage';
-            case 'seaweedfs':
-            case 'seaweed':
-                return 'seaweedfs';
-            case 'minio':
-                return 'minio';
-            case 'rustfs':
-                return 'rustfs';
-            case 'aws-emulator':
-                return 'aws-emulator';
-            default:
-                return 'generic-s3';
-        }
-    }
-    if (!endpointInput) {
-        return 'aws';
-    }
-    const ep = endpointInput.toLowerCase();
-    if (ep.includes('r2.cloudflarestorage.com')) {
-        return 'r2';
-    }
-    if (ep.includes('storage.googleapis.com')) {
-        return 'gcs';
-    }
-    if (ep.includes('backblazeb2.com')) {
-        return 'b2';
-    }
-    if (ep.includes('fastlystorage.app')) {
-        return 'fastly';
-    }
-    if (ep.includes('amazonaws.com')) {
-        return 'aws';
-    }
-    if (ep.includes(':3900')) {
-        return 'garage';
-    }
-    if (ep.includes(':8333')) {
-        return 'seaweedfs';
-    }
-    // The AWS Emulator serves every AWS API, S3 included, on https://127.0.0.1:9297 by default.
-    if (ep.includes(':9297')) {
-        return 'aws-emulator';
-    }
-    // RustFS serves S3 on the same default port as MinIO, so the port alone cannot tell them
-    // apart; both take the same defaults here. Set `provider: rustfs` to name it in the log.
-    if (ep.includes(':9000')) {
-        return 'minio';
-    }
-    return 'generic-s3';
-}
-function resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, explicitProvider) {
-    const provider = detectProvider(endpointInput, explicitProvider);
-    let endpoint = endpointInput?.trim();
-    if (endpoint && !endpoint.startsWith('http://') && !endpoint.startsWith('https://')) {
-        endpoint = `https://${endpoint}`;
-    }
-    let region = regionInput?.trim();
-    let forcePathStyle = forcePathStyleInput;
-    switch (provider) {
-        case 'aws':
-            region = region || process.env.AWS_REGION || 'us-east-1';
-            if (forcePathStyle === undefined)
-                forcePathStyle = false;
-            break;
-        case 'r2':
-            region = region || 'auto';
-            if (forcePathStyle === undefined)
-                forcePathStyle = false;
-            break;
-        case 'gcs':
-            endpoint = endpoint || 'https://storage.googleapis.com';
-            region = region || 'auto';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-        case 'b2':
-            if (!region && endpoint) {
-                // e.g. https://s3.us-west-004.backblazeb2.com
-                const match = endpoint.match(/s3\.([a-z0-9-]+)\.backblazeb2\.com/i);
-                if (match && match[1]) {
-                    region = match[1];
-                }
-            }
-            region = region || 'us-east-1';
-            if (forcePathStyle === undefined)
-                forcePathStyle = false;
-            break;
-        case 'fastly':
-            if (!region && endpoint) {
-                // e.g. https://eu-central-1.object.fastlystorage.app
-                const match = endpoint.match(/^https?:\/\/([a-z0-9-]+)\.object\.fastlystorage\.app/i);
-                if (match && match[1]) {
-                    region = match[1].toLowerCase();
-                }
-            }
-            region = region || 'us-east-1';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-        case 'garage':
-            region = region || 'garage';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-        case 'seaweedfs':
-            region = region || 'auto';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-        case 'aws-emulator':
-            // The emulator accepts any region but keeps no separate state per region, and it rejects a
-            // bucket name in the host name, so path-style addressing is required.
-            region = region || 'us-east-1';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-        case 'minio':
-        case 'rustfs':
-        case 'generic-s3':
-        default:
-            region = region || 'us-east-1';
-            if (forcePathStyle === undefined)
-                forcePathStyle = true;
-            break;
-    }
-    return {
-        provider,
-        endpoint,
-        region,
-        forcePathStyle: Boolean(forcePathStyle),
-        ...(provider === 'aws-emulator' ? { maxPartSize: AWS_EMULATOR_MAX_PART_SIZE } : {}),
-    };
-}
-/**
- * True when the provider evaluates `If-Match` on DeleteObject: a delete of an object with another
- * ETag fails with 412. AWS S3 documents this for general purpose buckets. RustFS 1.0.0 was
- * measured on a live server (2026-11-20): a wrong ETag gave 412, the right ETag deleted. The other
- * providers are not documented or measured, and a server that ignores the header would delete
- * without the condition. For those, the caller compares the ETag with a HeadObject first.
- */
-function supportsConditionalDelete(provider) {
-    return provider === 'aws' || provider === 'rustfs';
-}
-
-;// CONCATENATED MODULE: ./src/storage/errors.ts
-/**
- * S3 also answers 403 when the credentials themselves are wrong: a bad key, a bad signature, a
- * clock skew or an expired session token. Those errors are not a missing write permission, so a
- * hint about read-only would mislead.
- */
-const CREDENTIAL_ERROR_NAMES = new Set([
-    'InvalidAccessKeyId',
-    'SignatureDoesNotMatch',
-    'RequestTimeTooSkewed',
-    'ExpiredToken',
-    'InvalidToken',
-    'TokenRefreshRequired',
-]);
-/**
- * True when S3 refused the request because the credentials do not have the permission: the error
- * name `AccessDenied`, or an HTTP 403 that is not a credential error. The check follows the
- * `cause` chain, because some callers wrap the SDK error.
- */
-function isAccessDeniedError(err) {
-    for (let current = err, depth = 0; depth < 5; depth++) {
-        if (typeof current !== 'object' || current === null) {
-            return false;
-        }
-        const error = current;
-        if (error.name !== undefined && CREDENTIAL_ERROR_NAMES.has(error.name)) {
-            return false;
-        }
-        if (error.name === 'AccessDenied' || error.$metadata?.httpStatusCode === 403) {
-            return true;
-        }
-        current = error.cause;
-    }
-    return false;
-}
-/** The S3 calls that write. A 403 from one of them can come from a read-only credential. */
-const WRITE_OPERATIONS = new Set([
-    'PutObject',
-    'CreateMultipartUpload',
-    'UploadPart',
-    'CompleteMultipartUpload',
-    'CopyObject',
-]);
-/** The policy actions each S3 call needs, as the Security guide lists them. */
-const REQUIRED_PERMISSIONS = {
-    HeadObject: 's3:ListBucket on the bucket and s3:GetObject on the cache keys',
-    GetObject: 's3:GetObject on the cache keys',
-    GetObjectTagging: 's3:GetObjectTagging on the cache keys',
-    ListObjectsV2: 's3:ListBucket on the bucket',
-    PutObject: 's3:PutObject on the cache keys',
-    CreateMultipartUpload: 's3:PutObject on the cache keys',
-    UploadPart: 's3:PutObject on the cache keys',
-    CompleteMultipartUpload: 's3:PutObject on the cache keys',
-    CopyObject: 's3:GetObject and s3:PutObject on the cache keys',
-    PutObjectTagging: 's3:PutObjectTagging on the cache keys',
-    AbortMultipartUpload: 's3:AbortMultipartUpload on the cache keys',
-    ListMultipartUploads: 's3:ListBucketMultipartUploads on the bucket',
-    DeleteObject: 's3:DeleteObject on the cache keys',
-};
-/** Messages that tell the reader nothing: the SDK gives them when a response has no body. */
-const EMPTY_MESSAGES = new Set(['', 'UnknownError', 'Unknown']);
-/** Error names that are not an S3 error code. */
-const GENERIC_NAMES = new Set(['Unknown', 'Error', 'S3ServiceException']);
-const STATUS_TEXT = {
-    301: 'Moved Permanently',
-    400: 'Bad Request',
-    401: 'Unauthorized',
-    403: 'Forbidden',
-    404: 'Not Found',
-    405: 'Method Not Allowed',
-    409: 'Conflict',
-    412: 'Precondition Failed',
-    429: 'Too Many Requests',
-    500: 'Internal Server Error',
-    501: 'Not Implemented',
-    502: 'Bad Gateway',
-    503: 'Service Unavailable',
-    504: 'Gateway Timeout',
-};
-const REDIRECT_HINT = 'The bucket is probably in another region. Set the region input to the bucket region. S3 gives this region in the x-amz-bucket-region response header.';
-/** `HTTP 403 Forbidden`, or `HTTP 418` for a status with no known text. */
-function httpStatusText(status) {
-    const text = STATUS_TEXT[status];
-    return text ? `HTTP ${status} ${text}` : `HTTP ${status}`;
-}
-/** The error message, or undefined when the SDK had no message to give. */
-function usefulMessage(err) {
-    const message = err?.message?.trim() ?? '';
-    return EMPTY_MESSAGES.has(message) ? undefined : message;
-}
-/** `HeadObject s3://bucket/key`: the operation and the object of a request. */
-function s3RequestLabel(request) {
-    if (!request.bucket) {
-        return request.operation;
-    }
-    const path = request.key ? `${request.bucket}/${request.key}` : request.bucket;
-    return `${request.operation} s3://${path}`;
-}
-/** A short reason for a failed attempt: the S3 message, or else the HTTP status. */
-function s3ErrorReason(err) {
-    const status = err?.$metadata?.httpStatusCode;
-    const message = usefulMessage(err);
-    if (message !== undefined) {
-        return message;
-    }
-    return status === undefined
-        ? String(err?.name ?? err)
-        : httpStatusText(status);
-}
-function accessHint(request, credentialError) {
-    if (credentialError) {
-        return 'Check access-key, secret-key, session-token and region.';
-    }
-    const permission = REQUIRED_PERMISSIONS[request.operation] ?? `the ${request.operation} call`;
-    return `Check access-key, secret-key and region, and check that the bucket policy allows ${permission}. The Security guide lists the permission for each S3 call.`;
-}
-/**
- * The message for a failed S3 request. A 403 gets the operation, the object, the status and a
- * likely fix. An error with no message (a `HEAD` response has no body, so the SDK says
- * `UnknownError`) gets the operation, the object and the status. A network error after SDK
- * retries gets the operation and the attempt count. Other messages stay as they are.
- */
-function s3ErrorMessage(err, request) {
-    const error = (typeof err === 'object' && err !== null ? err : {});
-    const message = usefulMessage(error);
-    const status = error.$metadata?.httpStatusCode;
-    const attempts = error.$metadata?.attempts ?? 1;
-    const afterAttempts = attempts > 1 ? ` after ${attempts} attempts` : '';
-    if (status === undefined) {
-        if (message !== undefined && attempts > 1) {
-            return `${s3RequestLabel(request)} failed${afterAttempts}: ${message}`;
-        }
-        return error.message ?? String(err);
-    }
-    if (status === 301 && message === undefined) {
-        return `${s3RequestLabel(request)} returned ${httpStatusText(status)}${afterAttempts}. ${REDIRECT_HINT}`;
-    }
-    if (status !== 403) {
-        return (message ?? `${s3RequestLabel(request)} returned ${httpStatusText(status)}${afterAttempts}`);
-    }
-    const code = [error.Code, error.name].find((name) => !!name && !GENERIC_NAMES.has(name));
-    const detail = message === undefined || message === code ? '' : `: ${message.replace(/\.$/, '')}`;
-    const codeText = code === undefined ? '' : ` (${code})`;
-    const credentialError = code !== undefined && CREDENTIAL_ERROR_NAMES.has(code);
-    return `${s3RequestLabel(request)} returned ${httpStatusText(403)}${detail}${codeText}. ${accessHint(request, credentialError)}`;
-}
-const S3_REQUEST = Symbol('cloudCacheS3Request');
-/**
- * Records the request on the error and rewrites its message with `s3ErrorMessage`. The name, the
- * code and `$metadata` stay, so the checks that read them give the same result.
- */
-function annotateS3Error(err, request) {
-    if (typeof err !== 'object' || err === null || S3_REQUEST in err) {
-        return;
-    }
-    const message = s3ErrorMessage(err, request);
-    Object.defineProperty(err, S3_REQUEST, { value: request });
-    if (err instanceof Error && message !== err.message) {
-        err.message = message;
-    }
-}
-/** The S3 operation that `annotateS3Error` recorded on the error or on one of its causes. */
-function s3OperationOf(err) {
-    for (let current = err, depth = 0; depth < 5; depth++) {
-        if (typeof current !== 'object' || current === null) {
-            return undefined;
-        }
-        const request = current[S3_REQUEST];
-        if (request) {
-            return request.operation;
-        }
-        current = current.cause;
-    }
-    return undefined;
-}
-/**
- * True when S3 refused a write call for a missing permission. Only then can `read-only: true` be
- * the fix: a 403 on a read call or a credential error means a broken setup.
- */
-function isWriteAccessDeniedError(err) {
-    const operation = s3OperationOf(err);
-    return operation !== undefined && WRITE_OPERATIONS.has(operation) && isAccessDeniedError(err);
-}
-
-;// CONCATENATED MODULE: ./src/storage/client.ts
-
-
-
-
-
-
-
-const UNSIGNED_PAYLOAD = 'UNSIGNED-PAYLOAD';
-const CONTENT_SHA256_HEADER = 'x-amz-content-sha256';
-const UNSIGNED_PAYLOAD_MIDDLEWARE = 'cloudCacheUnsignedPayload';
-/** Commands that carry the large upload bodies. */
-const UNSIGNED_PAYLOAD_COMMANDS = new Set(['UploadPartCommand', 'PutObjectCommand']);
-/**
- * S3 error codes that can mean the server refuses `UNSIGNED-PAYLOAD`. `SignatureDoesNotMatch`
- * is also the code for wrong credentials. In that case the signed retry fails with the same
- * error, so the cost is one request.
- */
-const UNSIGNED_PAYLOAD_REFUSALS = new Set([
-    'XAmzContentSHA256Mismatch',
-    'InvalidRequest',
-    'NotImplemented',
-    'SignatureDoesNotMatch',
-]);
-/**
- * Decides whether upload requests carry `UNSIGNED-PAYLOAD` instead of a payload hash. The action
- * checks its own sha256 on restore, and TLS protects the bytes in transit. Over plain HTTP the
- * payload hash is the only integrity in transit, so the default is off there.
- * `CLOUD_CACHE_UNSIGNED_PAYLOAD` overrides the default with `true` or `false`.
- */
-function useUnsignedPayload(endpoint, env = process.env) {
-    const override = env.CLOUD_CACHE_UNSIGNED_PAYLOAD?.trim().toLowerCase();
-    if (override === 'true') {
-        return true;
-    }
-    if (override === 'false') {
-        return false;
-    }
-    return !endpoint || endpoint.startsWith('https://');
-}
-/**
- * Decides whether the SDK adds its own CRC checksums where an operation allows them. The default
- * is off: the sha256 check on restore covers the archive, and the CRC32 costs main-thread CPU.
- * `CLOUD_CACHE_SDK_CHECKSUMS=true` turns them back on, for example for an AWS bucket with an
- * Object Lock default retention, which requires a checksum on each upload.
- */
-function useSdkChecksums(env = process.env) {
-    return env.CLOUD_CACHE_SDK_CHECKSUMS?.trim().toLowerCase() === 'true';
-}
-const DEFAULT_CONNECTION_TIMEOUT_MS = 10_000;
-const DEFAULT_SOCKET_TIMEOUT_MS = 120_000;
-function timeoutFromEnv(env, name, fallback) {
-    const raw = env[name];
-    if (raw === undefined || raw.trim() === '') {
-        return fallback;
-    }
-    if (/^\d+$/.test(raw.trim())) {
-        return Number(raw.trim());
-    }
-    log/* log */.R.warning(`Ignoring ${name}="${raw}": it must be a whole number of milliseconds (0 turns the timeout off). Using ${fallback}.`);
-    return fallback;
-}
-/**
- * The timeouts of the S3 client's HTTP handler. Without them, an endpoint that does not answer
- * holds each attempt for the TCP connect timeout of the OS (about 130 s on Linux), and a stalled
- * response body holds a transfer with no limit.
- *
- * - `connectionTimeout` (10 s): a TCP connection that is not open by then fails, and the SDK
- *   tries again.
- * - `socketTimeout` (120 s): a socket with no data in either direction for this time fails, and
- *   the SDK or the part retry tries again. `addBodyIdleTimeout` applies the same limit to a
- *   response body. It is an idle limit, not a total limit, so a long transfer that moves data
- *   never hits it. It is long, so that tar back-pressure on a streaming restore, or a slow server
- *   reply to CompleteMultipartUpload, does not cause a false retry.
- *
- * `CLOUD_CACHE_CONNECTION_TIMEOUT_MS` and `CLOUD_CACHE_SOCKET_TIMEOUT_MS` override the defaults.
- * The value 0 turns the timeout off.
- */
-function storageTimeouts(env = process.env) {
-    return {
-        connectionTimeout: timeoutFromEnv(env, 'CLOUD_CACHE_CONNECTION_TIMEOUT_MS', DEFAULT_CONNECTION_TIMEOUT_MS),
-        socketTimeout: timeoutFromEnv(env, 'CLOUD_CACHE_SOCKET_TIMEOUT_MS', DEFAULT_SOCKET_TIMEOUT_MS),
-    };
-}
-/**
- * Returns the S3 error code when the error is a refusal of `UNSIGNED-PAYLOAD`, and undefined
- * otherwise. The SDK always sets `name`, so `name` and `Code` are checked separately.
- */
-function unsignedPayloadRefusal(error) {
-    const e = error;
-    const status = e?.$metadata?.httpStatusCode;
-    if (status !== 400 && status !== 403) {
-        return undefined;
-    }
-    return [e?.name, e?.Code].find((code) => code !== undefined && UNSIGNED_PAYLOAD_REFUSALS.has(code));
-}
-/**
- * Adds the `UNSIGNED-PAYLOAD` middleware. SigV4 then skips the second hash pass over each part.
- * When the server refuses the header, the middleware turns off for this client and sends the
- * request again with a signed payload.
- */
-function addUnsignedPayloadMiddleware(client) {
-    let enabled = true;
-    client.middlewareStack.add((next, context) => async (args) => {
-        const request = args.request;
-        const applies = UNSIGNED_PAYLOAD_COMMANDS.has(context.commandName ?? '');
-        if (!enabled || !applies || !request?.headers) {
-            return next(args);
-        }
-        request.headers[CONTENT_SHA256_HEADER] = UNSIGNED_PAYLOAD;
-        try {
-            return await next(args);
-        }
-        catch (error) {
-            const code = unsignedPayloadRefusal(error);
-            if (code === undefined) {
-                throw error;
-            }
-            if (enabled) {
-                enabled = false;
-                log/* log */.R.info(`The server refused UNSIGNED-PAYLOAD (${code}). Uploads for this client now sign the payload hash.`);
-            }
-            delete request.headers[CONTENT_SHA256_HEADER];
-            return next(args);
-        }
-    }, { step: 'build', name: UNSIGNED_PAYLOAD_MIDDLEWARE });
-}
-const GCS_GENERATION_HEADER = 'x-goog-generation';
-const GCS_GENERATION_MIDDLEWARE = 'cloudCacheGcsGeneration';
-/** Commands that write an object, whose generation the metadata copy pins its source to. */
-const OBJECT_WRITE_COMMANDS = new Set(['PutObjectCommand', 'CompleteMultipartUploadCommand']);
-/**
- * Reports the generation that GCS gives each written object as its `VersionId`, as GCS maps
- * `x-amz-version-id` to `x-goog-generation`. The SDK reads only the `x-amz-*` header, so without
- * this a write on GCS has no version id.
- */
-function addGcsGenerationMiddleware(client) {
-    client.middlewareStack.add((next, context) => async (args) => {
-        const result = await next(args);
-        if (!OBJECT_WRITE_COMMANDS.has(context.commandName ?? '')) {
-            return result;
-        }
-        const headers = result.response
-            ?.headers;
-        const generation = headers?.[GCS_GENERATION_HEADER];
-        const output = result.output;
-        if (generation && output.VersionId === undefined) {
-            output.VersionId = generation;
-        }
-        return result;
-    }, { step: 'build', name: GCS_GENERATION_MIDDLEWARE });
-}
-const ERROR_MESSAGE_MIDDLEWARE = 'cloudCacheErrorMessage';
-const ATTEMPT_MIDDLEWARE = 'cloudCacheAttempt';
-const BODY_TIMEOUT_MIDDLEWARE = 'cloudCacheBodyTimeout';
-/** The request a failed attempt made and how long the attempt took, by error object. */
-const attemptFailures = new WeakMap();
-function s3RequestOf(commandName, input) {
-    const { Bucket, Key } = (input ?? {});
-    return {
-        operation: (commandName ?? 'S3 request').replace(/Command$/, ''),
-        bucket: Bucket,
-        key: Key,
-    };
-}
-/**
- * Gives every failed request an error message that names the operation and the object (see
- * `annotateS3Error`). An inner middleware also records each failed attempt, so the retry log
- * line can name the request.
- */
-function addErrorMiddleware(client) {
-    client.middlewareStack.add((next, context) => async (args) => {
-        try {
-            return await next(args);
-        }
-        catch (error) {
-            annotateS3Error(error, s3RequestOf(context.commandName, args.input));
-            throw error;
-        }
-    }, { step: 'initialize', name: ERROR_MESSAGE_MIDDLEWARE, priority: 'high' });
-    // In the finalizeRequest step, a lower priority than the SDK retry middleware ('high') puts
-    // this one inside the retry loop, so it sees each attempt.
-    client.middlewareStack.add((next, context) => async (args) => {
-        const start = Date.now();
-        try {
-            return await next(args);
-        }
-        catch (error) {
-            if (typeof error === 'object' && error !== null) {
-                attemptFailures.set(error, {
-                    request: s3RequestOf(context.commandName, args.input),
-                    durationMs: Date.now() - start,
-                });
-            }
-            throw error;
-        }
-    }, { step: 'finalizeRequest', name: ATTEMPT_MIDDLEWARE, priority: 'normal' });
-}
-const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
-function isResponseBody(body) {
-    const candidate = body;
-    return typeof candidate?.setTimeout === 'function' && typeof candidate.destroy === 'function';
-}
-/**
- * Stops a response body that sends no data for `timeoutMs`. The SDK `socketTimeout` does not do
- * this for a value of 6 s or more: it starts its timer after 3 s and clears it when the response
- * headers arrive. A GetObject body that stalls after the headers would then wait with no limit.
- * The error is a `TimeoutError` with no `$metadata`, so the part retry tries the part again.
- */
-function addBodyIdleTimeout(client, timeoutMs) {
-    if (timeoutMs <= 0) {
-        return;
-    }
-    client.middlewareStack.add((next, context) => async (args) => {
-        const result = await next(args);
-        const body = result.response?.body;
-        if (isResponseBody(body) && body.socket && !body.complete) {
-            const label = s3RequestLabel(s3RequestOf(context.commandName, args.input));
-            body.setTimeout(timeoutMs, () => {
-                body.destroy(Object.assign(new Error(`${label}: no data from the server for ${seconds(timeoutMs)}`), {
-                    name: 'TimeoutError',
-                    code: 'ETIMEDOUT',
-                }));
-            });
-        }
-        return result;
-    }, { step: 'finalizeRequest', name: BODY_TIMEOUT_MIDDLEWARE, priority: 'normal' });
-}
-/**
- * Wraps the SDK retry strategy and logs one line for each retry it grants. Without the line, a
- * job log shows nothing while the SDK tries an endpoint that does not answer again and again.
- * The SDK waits inside `refreshRetryTokenForRetry`, so the line comes just before the next attempt.
- */
-class LoggedRetryStrategy {
-    inner;
-    maxAttempts;
-    constructor(inner, maxAttempts) {
-        this.inner = inner;
-        this.maxAttempts = maxAttempts;
-    }
-    get mode() {
-        return this.inner.mode;
-    }
-    acquireInitialRetryToken(scope) {
-        return this.inner.acquireInitialRetryToken(scope);
-    }
-    recordSuccess(token) {
-        this.inner.recordSuccess(token);
-    }
-    async refreshRetryTokenForRetry(token, info) {
-        const next = await this.inner.refreshRetryTokenForRetry(token, info);
-        const failure = info.error ? attemptFailures.get(info.error) : undefined;
-        const label = s3RequestLabel(failure?.request ?? { operation: 'S3 request' });
-        const failed = token.getRetryCount() + 1;
-        const took = failure === undefined ? '' : ` after ${seconds(failure.durationMs)}`;
-        const wait = next.$retryLog?.acquisitionDelay ??
-            next.getRetryDelay();
-        log/* log */.R.info(`${label}: attempt ${failed} of ${this.maxAttempts} failed${took}: ${s3ErrorReason(info.error).replace(/\.$/, '')}. Starting attempt ${failed + 1} after a wait of ${seconds(wait)}.`);
-        return next;
-    }
-}
-function logSdkRetries(client, maxAttempts) {
-    const resolve = client.config.retryStrategy;
-    let logged;
-    client.config.retryStrategy = () => {
-        logged ??= resolve().then((strategy) => 'refreshRetryTokenForRetry' in strategy
-            ? new LoggedRetryStrategy(strategy, maxAttempts)
-            : strategy);
-        return logged;
-    };
-}
-function createStorageContext(options) {
-    const bucket = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Bucket, ['AWS_S3_BUCKET', 'S3_BUCKET']);
-    if (!bucket) {
-        throw new Error('Bucket name is required. Please set "bucket" input or AWS_S3_BUCKET environment variable.');
-    }
-    const endpointInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Endpoint, [
-        'AWS_ENDPOINT_URL_S3',
-        'AWS_ENDPOINT_URL',
-    ]);
-    const regionInput = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.Region, ['AWS_REGION', 'AWS_DEFAULT_REGION']);
-    const providerInput = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Provider);
-    if (providerInput && !isKnownProvider(providerInput)) {
-        log/* log */.R.warning(`Unknown provider "${providerInput}"; using generic S3-compatible defaults.`);
-    }
-    const forcePathStyleRaw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.ForcePathStyle);
-    const forcePathStyleInput = forcePathStyleRaw !== '' ? (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ForcePathStyle) : undefined;
-    const providerConfig = resolveProviderDefaults(endpointInput, regionInput, forcePathStyleInput, providerInput);
-    const accessKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.AccessKey, ['AWS_ACCESS_KEY_ID'], constants/* Inputs */.G0.AccessKeyCamel);
-    const secretKey = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SecretKey, ['AWS_SECRET_ACCESS_KEY'], constants/* Inputs */.G0.SecretKeyCamel);
-    const sessionToken = (0,inputUtils/* getInputWithEnv */.oh)(constants/* Inputs */.G0.SessionToken, ['AWS_SESSION_TOKEN'], constants/* Inputs */.G0.SessionTokenCamel);
-    const maxAttempts = Math.max(1, options.maxAttempts);
-    const timeouts = storageTimeouts();
-    const clientConfig = {
-        region: providerConfig.region,
-        forcePathStyle: providerConfig.forcePathStyle,
-        maxAttempts,
-        retryMode: 'standard',
-        requestHandler: timeouts,
-    };
-    if (providerConfig.endpoint) {
-        clientConfig.endpoint = providerConfig.endpoint;
-    }
-    else if (providerConfig.provider === 'aws') {
-        // A bucket in another region answers 301. The SDK then repeats the request in the right region.
-        clientConfig.followRegionRedirects = true;
-    }
-    // Several S3-compatible services reject the CRC checksums the SDK sends by default. On AWS the
-    // CRC32 costs about 100 ms of main-thread CPU per 64 MiB part, and the sha256 check on restore
-    // already covers the archive, so no provider sends a checksum unless the operation needs one.
-    if (!useSdkChecksums()) {
-        clientConfig.requestChecksumCalculation = 'WHEN_REQUIRED';
-        clientConfig.responseChecksumValidation = 'WHEN_REQUIRED';
-    }
-    if (accessKey && secretKey) {
-        clientConfig.credentials = {
-            accessKeyId: accessKey,
-            secretAccessKey: secretKey,
-            sessionToken: sessionToken || undefined,
-        };
-    }
-    else if (accessKey || secretKey) {
-        log/* log */.R.warning('Only one of access-key and secret-key is set; ignoring it and using the default AWS credential chain.');
-    }
-    log/* log */.R.debug(`Configuring S3 client for provider: ${providerConfig.provider} (endpoint: ${providerConfig.endpoint || 'AWS default'}, region: ${providerConfig.region}, forcePathStyle: ${providerConfig.forcePathStyle}, maxAttempts: ${maxAttempts}, connectionTimeout: ${timeouts.connectionTimeout} ms, socketTimeout: ${timeouts.socketTimeout} ms)`);
-    const client = new dist_cjs.S3Client(clientConfig);
-    addErrorMiddleware(client);
-    addBodyIdleTimeout(client, timeouts.socketTimeout);
-    logSdkRetries(client, maxAttempts);
-    if (useUnsignedPayload(providerConfig.endpoint)) {
-        addUnsignedPayloadMiddleware(client);
-    }
-    if (providerConfig.provider === 'gcs') {
-        addGcsGenerationMiddleware(client);
-    }
-    return {
-        client,
-        providerConfig,
-        bucket,
-    };
 }
 
 // EXTERNAL MODULE: ./node_modules/@aws-sdk/lib-storage/dist-cjs/index.js
@@ -72992,8 +73673,6 @@ function compileKeyTemplate(rawOptions) {
     };
 }
 
-// EXTERNAL MODULE: ./src/core/outcomes.ts
-var outcomes = __nccwpck_require__(9570);
 ;// CONCATENATED MODULE: ./src/core/version.ts
 
 
@@ -73133,7 +73812,7 @@ async function buildS3Tier(config, env, options = {}) {
     // process.env is the live environment, so it means "the CI host of this run". Any other env
     // object is a test or caller fixture, read as GitHub variables.
     const ctx = env === undefined || env === process.env
-        ? (0,host/* getHost */.L)().context()
+        ? (0,ci_host/* getHost */.L)().context()
         : new github/* GitHubActionsHost */.p(env).context();
     const storage = createStorageContext({
         maxAttempts: config.retryEnabled ? config.retryCount + 1 : 1,
@@ -73487,7 +74166,7 @@ async function restoreFromS3(tier, primaryKey, restoreKeys, lookupOnly) {
     // Created inside the try: a failure here is a failed tier, not a failed step.
     let tempDir;
     try {
-        tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-restore-'));
+        tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-restore-'));
         const archivePath = external_node_path_.join(tempDir, tier.compression.archiveFilename);
         const { bucket } = tier.storage;
         const transferStart = Date.now();
@@ -73645,7 +74324,7 @@ function markReplaced(outcome, replace) {
  */
 async function saveToS3FileMode(tier, objectKey, entries, primaryKey, windowLog, { retryConflict = true, omitTags = false, replace = false } = {}) {
     const { client, bucket } = tier.storage;
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     try {
         const archivePath = external_node_path_.join(tempDir, tier.compression.archiveFilename);
         const archiveStart = Date.now();
@@ -73967,7 +74646,7 @@ function withStderrTail(err, tail) {
  */
 async function saveToS3Streaming(tier, objectKey, entries, tar, primaryKey, windowLog, replace = false) {
     const { client, bucket } = tier.storage;
-    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
+    const tempDir = external_node_fs_.mkdtempSync(external_node_path_.join((0,ci_host/* getHost */.L)().context().tempDir, 'cloud-cache-save-'));
     let child;
     let tarClose;
     // Set once the inner catch below has killed tar and waited for it, so the outer catch (which
@@ -74216,7 +74895,7 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
             compression: tier.compression.method,
             archivePath: '-',
             workspace: tier.workspace,
-            tempDir: (0,host/* getHost */.L)().context().tempDir,
+            tempDir: (0,ci_host/* getHost */.L)().context().tempDir,
         });
         child = spawnArchiveCommand(command, ['pipe', 'ignore', 'pipe']);
         const stderrTail = captureStderrTail(child.stderr);
@@ -74279,190 +74958,6 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
         body?.destroy();
         return { kind: 'error', error: (0,outcomes/* toError */.i)(err) };
     }
-}
-
-// EXTERNAL MODULE: ./src/utils/redact.ts
-var redact = __nccwpck_require__(8476);
-;// CONCATENATED MODULE: ./src/core/summary.ts
-
-
-
-
-
-/** The restore Result. A tier error with no hit is an error, not a miss. */
-function restoreResult(data) {
-    if (data.skipped !== undefined) {
-        return 'skipped';
-    }
-    if (data.failed) {
-        return 'error (no cache)';
-    }
-    if (data.matchedKey !== undefined) {
-        if (data.lookupOnly) {
-            return 'found (lookup only)';
-        }
-        return data.cacheHit ? 'exact hit' : 'partial hit (restore key)';
-    }
-    return (data.errors?.length ?? 0) > 0 ? 'error (no cache)' : 'miss';
-}
-/** The save Result. A tier error with no saved tier is an error. */
-function saveResult(data) {
-    if (data.skipped !== undefined) {
-        return 'skipped';
-    }
-    if (data.outcome === 'error' || (data.savedTo.length === 0 && (data.errors?.length ?? 0) > 0)) {
-        return 'error (not saved)';
-    }
-    switch (data.outcome) {
-        case 'saved':
-            return 'saved';
-        case 'exists':
-            return data.exactHit ? 'not necessary (exact hit)' : 'already saved';
-        case 'skipped':
-            return data.skipReason === 'no paths matched' ? 'no files' : 'skipped';
-        default:
-            return data.savedTo.length > 0 ? 'saved' : 'skipped';
-    }
-}
-/** One line that names the preset and the paths it resolved, under the table. */
-function addPresetLine(preset, paths) {
-    if (!preset) {
-        return;
-    }
-    const list = (paths ?? []).map((p) => `<code>${escapeHtml(p)}</code>`).join(', ');
-    writer().addRaw(`<p>Preset <code>${escapeHtml(preset)}</code>, path ${list}</p>`, true);
-}
-/**
- * One line for each error, under the table. A line break becomes `<br>`: a blank line in the text
- * (for example in a tar stderr tail) would otherwise end the HTML block, and GitHub would read the
- * rest as Markdown.
- */
-function addErrorLines(errors) {
-    for (const error of errors ?? []) {
-        const html = escapeHtml((0,redact/* redactError */.ki)(error)).replace(/\r\n|\r|\n/g, '<br>');
-        writer().addRaw(`<p>Error: ${html}</p>`, true);
-    }
-}
-/** One line that tells why the step did not ask any tier, under the table. */
-function addSkippedLine(reason) {
-    if (reason === undefined) {
-        return;
-    }
-    writer().addRaw(`<p>Skipped: ${escapeHtml(reason)}</p>`, true);
-}
-function formatSavedTo(data) {
-    if (data.savedTo.length > 0) {
-        return escapeHtml(data.savedTo.join(', '));
-    }
-    return data.skipped === undefined ? 'none' : 'skipped';
-}
-function formatDuration(durationMs) {
-    return `${(durationMs / 1000).toFixed(2)} s`;
-}
-function formatOptionalSize(size) {
-    return size === undefined ? '—' : (0,inputUtils/* formatSize */.Xq)(size);
-}
-/**
- * The job summary writes the text it is given into the HTML as is, so a key containing `<` or `&`
- * would break the markup. Every table cell and every `<pre>` line built from user data — here
- * and in the explain report's summary section — goes through this.
- */
-function escapeHtml(text) {
-    return text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-}
-/** Only write when the job-summary input is on and GitHub gave us a summary file to write to. */
-function canWrite(jobSummary) {
-    return jobSummary && (0,host/* getHost */.L)().summary !== undefined;
-}
-/** The host summary writer. Callers pass `canWrite` first, so it exists here. */
-function writer() {
-    const summary = (0,host/* getHost */.L)().summary;
-    if (summary === undefined) {
-        throw new Error('The CI host has no job summary writer.');
-    }
-    return summary;
-}
-/** A write failure (missing/unwritable summary file) is logged at debug level and never thrown. */
-async function flush() {
-    if ((0,host/* getHost */.L)().summary === undefined) {
-        return;
-    }
-    try {
-        await writer().write();
-    }
-    catch (err) {
-        log/* log */.R.debug(`Failed to write the job summary: ${(0,outcomes/* toError */.i)(err).message}`);
-        writer().emptyBuffer();
-    }
-}
-async function writeRestoreSummary(data) {
-    if (!canWrite(data.jobSummary)) {
-        return;
-    }
-    writer()
-        .addHeading('Cloud cache restore', 3)
-        .addTable([
-        [
-            { data: 'Result', header: true },
-            { data: 'Primary key', header: true },
-            { data: 'Matched key', header: true },
-            { data: 'Source', header: true },
-            { data: 'Size', header: true },
-            { data: 'Duration', header: true },
-        ],
-        [
-            restoreResult(data),
-            escapeHtml(data.primaryKey),
-            data.matchedKey === undefined ? '—' : escapeHtml(data.matchedKey),
-            escapeHtml(data.source),
-            formatOptionalSize(data.size),
-            formatDuration(data.durationMs),
-        ],
-    ]);
-    addErrorLines(data.errors);
-    addSkippedLine(data.skipped);
-    addPresetLine(data.preset, data.paths);
-    if (data.metadata && Object.keys(data.metadata).length > 0) {
-        writer().addDetails('Object metadata', `<ul>${Object.entries(data.metadata)
-            .map(([k, v]) => `<li><code>${escapeHtml(k)}</code>: ${escapeHtml(v)}</li>`)
-            .join('')}</ul>`);
-    }
-    await flush();
-}
-async function writeSaveSummary(data) {
-    if (!canWrite(data.jobSummary)) {
-        return;
-    }
-    writer()
-        .addHeading('Cloud cache save', 3)
-        .addTable([
-        [
-            { data: 'Result', header: true },
-            { data: 'Key', header: true },
-            { data: 'Saved to', header: true },
-            { data: 'Size', header: true },
-            { data: 'Duration', header: true },
-        ],
-        [
-            saveResult(data),
-            escapeHtml(data.key),
-            formatSavedTo(data),
-            formatOptionalSize(data.size),
-            formatDuration(data.durationMs),
-        ],
-    ]);
-    addErrorLines(data.errors);
-    addSkippedLine(data.skipped ?? (data.outcome === 'skipped' ? notNoFiles(data.skipReason) : undefined));
-    addPresetLine(data.preset, data.paths);
-    await flush();
-}
-/** A tier skip reason for the Skipped line. "no files" is already the Result, so it gets no line. */
-function notNoFiles(reason) {
-    return reason === 'no paths matched' ? undefined : reason;
 }
 
 ;// CONCATENATED MODULE: ./src/core/explain.ts
@@ -74647,7 +75142,7 @@ async function writeExplainSummary(report, jobSummary) {
     if (!canWrite(jobSummary)) {
         return;
     }
-    (0,host/* getHost */.L)()
+    (0,ci_host/* getHost */.L)()
         .summary?.addHeading('Cache lookup explained', 3)
         .addRaw(`<pre>${renderExplain(report).map(escapeHtml).join('\n')}</pre>`, true);
     await flush();
@@ -74687,7 +75182,7 @@ function emitMetrics(metrics, metricsFile, workspace) {
  * again.
  */
 function hostMetricsFields(compression, region, step) {
-    const context = (0,host/* getHost */.L)().context();
+    const context = (0,ci_host/* getHost */.L)().context();
     if (context.platform === 'github') {
         return {};
     }
@@ -74755,9 +75250,9 @@ async function inspectImpl() {
         if (config.paths.length === 0) {
             throw new Error('Input required and not supplied: path');
         }
-        const maxCandidates = (0,inputUtils/* parsePositiveInt */.EJ)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.MaxCandidates) || '20', 'max-candidates');
+        const maxCandidates = (0,inputUtils/* parsePositiveInt */.EJ)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MaxCandidates) || '20', 'max-candidates');
         const tier = await buildS3Tier(config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         const report = await buildExplainReport(tier, config, { maxCandidates });
         log/* log */.R.startGroup('Cache lookup explained');
         try {
@@ -74770,11 +75265,11 @@ async function inspectImpl() {
         }
         await writeExplainSummary(report, config.jobSummary);
         const candidateCount = report.searches.reduce((total, searched) => total + searched.candidates.length + searched.truncated, 0);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldHit, String(Boolean(report.wouldHit)));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchKey, report.wouldHit?.matchedKey ?? '');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchObject, report.wouldHit?.objectKey ?? '');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CandidateCount, String(candidateCount));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.Report, reportJson(report, candidateCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldHit, String(Boolean(report.wouldHit)));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchKey, report.wouldHit?.matchedKey ?? '');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.WouldMatchObject, report.wouldHit?.objectKey ?? '');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CandidateCount, String(candidateCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.Report, reportJson(report, candidateCount));
         emitMetrics({
             step: 'inspect',
             timestamp: new Date().toISOString(),
@@ -74786,13 +75281,13 @@ async function inspectImpl() {
             durationMs: Date.now() - start,
             outcome: report.wouldHit ? 'would-hit' : 'would-miss',
             extra: { candidateCount },
-        }, config.metricsFile, (0,host/* getHost */.L)().context().workspace);
+        }, config.metricsFile, (0,ci_host/* getHost */.L)().context().workspace);
         if (!report.wouldHit && config.failOnCacheMiss) {
             throw new Error(`No cache would be restored for key "${config.primaryKey}".`);
         }
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
     }
 }
 async function runInspect(earlyExit = true) {
@@ -75154,10 +75649,10 @@ function parseDryRun(raw) {
  */
 function readPruneRules() {
     const rules = {
-        olderThanDays: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.OlderThanDays), constants/* Inputs */.G0.OlderThanDays),
-        keepLatest: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.KeepLatest), constants/* Inputs */.G0.KeepLatest),
-        maxTotalSize: (0,inputUtils/* parseOptionalNonNegativeInt */.Js)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.MaxTotalSize), constants/* Inputs */.G0.MaxTotalSize),
-        abortUploadsOlderThanHours: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,host/* getHost */.L)().input(constants/* Inputs */.G0.AbortUploadsOlderThanHours), constants/* Inputs */.G0.AbortUploadsOlderThanHours),
+        olderThanDays: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.OlderThanDays), constants/* Inputs */.G0.OlderThanDays),
+        keepLatest: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.KeepLatest), constants/* Inputs */.G0.KeepLatest),
+        maxTotalSize: (0,inputUtils/* parseOptionalNonNegativeInt */.Js)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MaxTotalSize), constants/* Inputs */.G0.MaxTotalSize),
+        abortUploadsOlderThanHours: (0,inputUtils/* parseOptionalPositiveInt */.or)((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.AbortUploadsOlderThanHours), constants/* Inputs */.G0.AbortUploadsOlderThanHours),
     };
     if (!hasPruneRule(rules)) {
         throw new Error(NO_RULE_MESSAGE);
@@ -75167,15 +75662,15 @@ function readPruneRules() {
 function readPruneConfig() {
     return {
         rules: readPruneRules(),
-        ref: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Ref).trim(),
-        dryRun: parseDryRun((0,host/* getHost */.L)().input(constants/* Inputs */.G0.DryRun)),
-        prefix: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix),
-        s3KeyPattern: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern,
+        ref: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Ref).trim(),
+        dryRun: parseDryRun((0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.DryRun)),
+        prefix: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Prefix),
+        s3KeyPattern: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.S3KeyPattern) || constants/* Defaults */.Hw.DefaultS3KeyPattern,
         scopedToRepository: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRepository, true),
         scopedToRef: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.ScopedToRef, true),
         retryEnabled: (0,inputUtils/* getInputAsBool */.$x)(constants/* Inputs */.G0.Retry, true),
         retryCount: (0,inputUtils/* getInputAsInt */.Gd)(constants/* Inputs */.G0.RetryCount) ?? constants/* Defaults */.Hw.DefaultRetryCount,
-        metricsFile: (0,host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim(),
+        metricsFile: (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.MetricsFile).trim(),
     };
 }
 /**
@@ -75188,7 +75683,7 @@ function buildPruneTier(config, env) {
     // process.env is the live environment, so it means "the CI host of this run". Any other env
     // object is a test or caller fixture, read as GitHub variables.
     const ctx = env === undefined || env === process.env
-        ? (0,host/* getHost */.L)().context()
+        ? (0,ci_host/* getHost */.L)().context()
         : new github/* GitHubActionsHost */.p(env).context();
     const storage = createStorageContext({
         maxAttempts: config.retryEnabled ? config.retryCount + 1 : 1,
@@ -75224,10 +75719,10 @@ async function pruneImpl() {
             ref: config.ref || undefined,
             dryRun: config.dryRun,
         });
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedCount, String(result.pruned.length));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedBytes, String(result.prunedBytes));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.KeptCount, String(result.keptCount));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.AbortedUploads, String(result.abortedUploads));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedCount, String(result.pruned.length));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.PrunedBytes, String(result.prunedBytes));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.KeptCount, String(result.keptCount));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.AbortedUploads, String(result.abortedUploads));
         emitMetrics({
             step: 'prune',
             timestamp: new Date().toISOString(),
@@ -75242,10 +75737,10 @@ async function pruneImpl() {
                 abortedUploads: result.abortedUploads,
                 dryRun: result.dryRun,
             },
-        }, config.metricsFile, (0,host/* getHost */.L)().context().workspace);
+        }, config.metricsFile, (0,ci_host/* getHost */.L)().context().workspace);
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
     }
 }
 async function runPrune(earlyExit = true) {
@@ -75449,7 +75944,7 @@ const PRESETS = {
     },
 };
 /** Reads the `preset` input; an unknown value fails the step, because a typo caches nothing. */
-function readPreset(raw = (0,host/* getHost */.L)().input(constants/* Inputs */.G0.Preset)) {
+function readPreset(raw = (0,ci_host/* getHost */.L)().input(constants/* Inputs */.G0.Preset)) {
     const value = raw.trim();
     if (value === '') {
         return undefined;
@@ -75470,8 +75965,8 @@ async function applyPreset(config, name, options = {}) {
         return config;
     }
     const preset = PRESETS[name];
-    const os = options.os ?? (0,host/* getHost */.L)().context().runnerOs;
-    const workspace = options.workspace ?? (0,host/* getHost */.L)().context().workspace;
+    const os = options.os ?? (0,ci_host/* getHost */.L)().context().runnerOs;
+    const workspace = options.workspace ?? (0,ci_host/* getHost */.L)().context().workspace;
     const hash = options.hash ?? ((patterns, ws) => glob/* hashFiles */.y(patterns, ws));
     const paths = config.paths.length > 0 ? config.paths : [...preset.paths[os]];
     let primaryKey = config.primaryKey;
@@ -75529,7 +76024,7 @@ function restoreOrder(config) {
 async function setUpS3(config, state, errors) {
     try {
         const tier = await buildS3Tier(config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         state.setState(constants/* State */.Uw.CacheStorageProvider, tier.storage.providerConfig.provider);
         // The post step reuses this method, so zstd appearing mid-job cannot change the keys.
         state.setState(constants/* State */.Uw.CacheCompression, tier.compression.method);
@@ -75564,16 +76059,16 @@ function reportHit(state, config, source, hit) {
     }
     if (hit.s3) {
         state.setState(constants/* State */.Uw.CacheS3Key, hit.s3.objectKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, hit.s3.objectKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(hit.s3.size));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, hit.s3.objectKey);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(hit.s3.size));
         if (hit.s3.etag) {
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, hit.s3.etag);
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, hit.s3.etag);
         }
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, JSON.stringify(hit.s3?.metadata ?? {}));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, String(hit.exact));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMatchedKey, hit.matchedKey);
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, source);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, JSON.stringify(hit.s3?.metadata ?? {}));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, String(hit.exact));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMatchedKey, hit.matchedKey);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, source);
     log/* log */.R.info(config.lookupOnly
         ? `Cache found in ${source} and can be restored from key: ${(0,inputUtils/* escapeKey */.jv)(hit.matchedKey)}`
         : `Cache restored from ${source} with key: ${(0,inputUtils/* escapeKey */.jv)(hit.matchedKey)}`);
@@ -75624,7 +76119,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         if (timings) {
             log/* log */.R.info(timings);
         }
-        emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
+        emitMetrics(full, config?.metricsFile ?? '', (0,ci_host/* getHost */.L)().context().workspace);
     };
     // Tier errors that the step warned about. The job summary shows them under the table.
     const errors = [];
@@ -75648,7 +76143,7 @@ async function restoreImpl(stateProvider, earlyExit) {
     (0,log/* setWarningTitle */.h)(WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, WARNING_TITLE);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,ci_host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, WARNING_TITLE);
         }
         config = await applyPreset(readCacheConfig(), readPreset());
         if (!config.primaryKey) {
@@ -75658,22 +76153,22 @@ async function restoreImpl(stateProvider, earlyExit) {
             throw new Error('Input required and not supplied: path. Set key and path, or set preset.');
         }
         persistCacheConfig(stateProvider, config);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CachePrimaryKey, config.primaryKey);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, 'false');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, 'none');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, '{}');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CachePrimaryKey, config.primaryKey);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHit, 'false');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheHitSource, 'none');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheMetadata, '{}');
         // Set up front and overwritten on success, so every path — including an error handled as a
         // warning — leaves the timing and size outputs defined.
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
         // S3 tier obeys the same mode and the step reports one skip.
         const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
         if (!(0,core_cacheMode/* isCacheReadable */.bv)(cacheMode)) {
             log/* log */.R.info(`Cache restore skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit reads.`);
             stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
             report({
                 step: 'restore',
                 key: config.primaryKey,
@@ -75734,9 +76229,9 @@ async function restoreImpl(stateProvider, earlyExit) {
                 case 'hit': {
                     const matchedKey = reportHit(stateProvider, config, source, outcome);
                     const bytes = outcome.s3?.size ?? 0;
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(outcome.transferMs ?? 0));
-                    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(bytes));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(outcome.transferMs ?? 0));
+                    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(bytes));
                     report({
                         step: 'restore',
                         provider,
@@ -75798,7 +76293,7 @@ async function restoreImpl(stateProvider, earlyExit) {
             }
         }
         stateProvider.setState(constants/* State */.Uw.CacheHitSource, 'none');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheRestoreDurationMs, String(Date.now() - start));
         report({
             step: 'restore',
             provider,
@@ -75839,7 +76334,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         return undefined;
     }
     catch (err) {
-        (0,host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
+        (0,ci_host/* getHost */.L)().setFailed((0,outcomes/* toError */.i)(err).message);
         // A step that throws (no bucket, a strict tier error) still writes its row and the error.
         await summarize({
             cacheHit: false,
@@ -75866,7 +76361,7 @@ async function restoreImpl(stateProvider, earlyExit) {
     }
 }
 async function runRestore(earlyExit = true) {
-    await restoreImpl((0,host/* getHost */.L)().state, earlyExit);
+    await restoreImpl((0,ci_host/* getHost */.L)().state, earlyExit);
     if (earlyExit) {
         // An explicit exit code overrides process.exitCode, so keep the one core.setFailed set.
         process.exit(process.exitCode ?? 0);
@@ -75945,10 +76440,10 @@ function reportS3(info) {
     if (!info) {
         return;
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, info.objectKey);
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(info.size));
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheS3Key, info.objectKey);
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSize, String(info.size));
     if (info.etag) {
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, info.etag);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheETag, info.etag);
     }
 }
 async function saveImpl_setUpS3(config, stateProvider) {
@@ -75957,7 +76452,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
             compression: stateProvider.getState(constants/* State */.Uw.CacheCompression),
             uploads: true,
         });
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheStorageProvider, tier.storage.providerConfig.provider);
         return tier;
     }
     catch (err) {
@@ -75972,7 +76467,7 @@ async function saveImpl_setUpS3(config, stateProvider) {
 async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
     if (s3ExactHit) {
         log/* log */.R.info(`Cache hit occurred on the primary key ${config.primaryKey}, not saving cache.`);
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
         return { sources: [], outcome: 'exists' };
     }
     // A tier error the step only warned about still makes the outcome an error, not a plain skip.
@@ -75984,7 +76479,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
             case 'saved':
             case 'exists':
                 reportS3(outcome.s3);
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 's3');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 's3');
                 return {
                     size: outcome.s3?.size,
                     sources: ['s3'],
@@ -75995,7 +76490,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
                     replaced: outcome.kind === 'saved' && outcome.replaced === true ? true : undefined,
                 };
             case 'skipped':
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
                 return { sources: [], outcome: 'skipped', skipReason: outcome.reason };
             case 'error': {
                 const error = s3SaveError(outcome.error);
@@ -76016,7 +76511,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
         const outcome = await saveToGitHub(config.paths, config.primaryKey, config.uploadChunkSize, config.enableCrossOsArchive);
         switch (outcome.kind) {
             case 'saved':
-                (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'github');
+                (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'github');
                 return { sources: ['github'], outcome: 'saved' };
             case 'error':
                 warnTierError(`Failed to save cache to GitHub Actions Cache: ${outcome.error.message}`);
@@ -76033,7 +76528,7 @@ async function saveSingleTier(config, s3, s3ExactHit, s3Options) {
             }
         }
     }
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
     return warnedError
         ? { sources: [], outcome: 'error', error: warnedError }
         : { sources: [], outcome: 'skipped', skipReason };
@@ -76141,7 +76636,7 @@ async function saveBothTiers(config, s3, s3ExactHit, githubExactHit, s3Options) 
         }
     }
     const sources = ['s3', 'github'].filter((source) => present.has(source));
-    (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, sources.join(',') || 'none');
+    (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, sources.join(',') || 'none');
     log/* log */.R.info(`Dual-cache save complete. Cache present in: ${sources.join(', ') || 'none'}`);
     if (sources.length === 0) {
         return warnedError
@@ -76182,7 +76677,7 @@ async function saveImpl(stateProvider) {
         if (timings) {
             log/* log */.R.info(timings);
         }
-        emitMetrics(full, config?.metricsFile ?? '', (0,host/* getHost */.L)().context().workspace);
+        emitMetrics(full, config?.metricsFile ?? '', (0,ci_host/* getHost */.L)().context().workspace);
     };
     stepErrors = [];
     // One summary per step: a throw after the summary must not write a second one.
@@ -76191,16 +76686,16 @@ async function saveImpl(stateProvider) {
     (0,log/* setWarningTitle */.h)(saveImpl_WARNING_TITLE);
     try {
         if (!(0,inputUtils/* isValidEvent */.FR)()) {
-            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, saveImpl_WARNING_TITLE);
+            log/* log */.R.warning(`Event Validation Warning: The event type ${(0,ci_host/* getHost */.L)().context().eventName} may not be tied to a branch or tag ref.`, saveImpl_WARNING_TITLE);
         }
         // In the post step the key and the paths come from state, so the preset does not hash again.
         config = await applyPreset(readCacheConfig(stateProvider), readPreset());
         strict = config.dualCache && config.dualCacheStrict;
         // Set up front and overwritten on success, so every path — an early skip or an error
         // handled as a warning included — leaves the timing and size outputs defined.
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, '0');
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, '0');
         /** Records a save that never reached the tiers, so the metrics file still gets its line. */
         const skip = (reason) => {
             report({
@@ -76232,8 +76727,8 @@ async function saveImpl(stateProvider) {
         const cacheMode = (0,core_cacheMode/* getCacheMode */.as)();
         if (!(0,core_cacheMode/* isCacheWritable */.J)(cacheMode)) {
             log/* log */.R.info(`Cache save skipped: ACTIONS_CACHE_MODE is '${cacheMode}', which does not permit writes.`);
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
-            (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSavedSources, 'none');
+            (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
             skip(`ACTIONS_CACHE_MODE=${cacheMode}`);
             summarized = true;
             await writeSaveSummary({
@@ -76264,9 +76759,9 @@ async function saveImpl(stateProvider) {
             // state (a CLI state file) must not replace that object again.
             stateProvider.setState(constants/* State */.Uw.CacheS3RejectedKey, '');
         }
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(result.transferMs ?? 0));
-        (0,host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(result.size ?? 0));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheSaveDurationMs, String(Date.now() - start));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheTransferDurationMs, String(result.transferMs ?? 0));
+        (0,ci_host/* getHost */.L)().setOutput(constants/* Outputs */.tY.CacheBytes, String(result.size ?? 0));
         report({
             step: 'save',
             provider,
@@ -76314,7 +76809,7 @@ async function saveImpl(stateProvider) {
             extra: { error: message },
         });
         if (strict) {
-            (0,host/* getHost */.L)().setFailed(message);
+            (0,ci_host/* getHost */.L)().setFailed(message);
         }
         else {
             log/* log */.R.warning(`Save cache encountered error: ${message}`, saveImpl_WARNING_TITLE);
@@ -76338,7 +76833,7 @@ async function saveImpl(stateProvider) {
     }
 }
 async function runSave(earlyExit = true) {
-    await saveImpl((0,host/* getHost */.L)().state);
+    await saveImpl((0,ci_host/* getHost */.L)().state);
     if (earlyExit) {
         // An explicit exit code overrides process.exitCode, so keep the one core.setFailed set.
         process.exit(process.exitCode ?? 0);
@@ -76360,10 +76855,12 @@ async function runSaveOnly(earlyExit = true) {
 
 
 
+
+var __webpack_exports__runCheck = __webpack_exports__.k_;
 var __webpack_exports__runInspect = __webpack_exports__.sC;
 var __webpack_exports__runPrune = __webpack_exports__.uf;
 var __webpack_exports__runRestore = __webpack_exports__.YL;
 var __webpack_exports__runRestoreOnly = __webpack_exports__.ud;
 var __webpack_exports__runSave = __webpack_exports__.n0;
 var __webpack_exports__runSaveOnly = __webpack_exports__.h2;
-export { __webpack_exports__runInspect as runInspect, __webpack_exports__runPrune as runPrune, __webpack_exports__runRestore as runRestore, __webpack_exports__runRestoreOnly as runRestoreOnly, __webpack_exports__runSave as runSave, __webpack_exports__runSaveOnly as runSaveOnly };
+export { __webpack_exports__runCheck as runCheck, __webpack_exports__runInspect as runInspect, __webpack_exports__runPrune as runPrune, __webpack_exports__runRestore as runRestore, __webpack_exports__runRestoreOnly as runRestoreOnly, __webpack_exports__runSave as runSave, __webpack_exports__runSaveOnly as runSaveOnly };
