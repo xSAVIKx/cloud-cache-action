@@ -291,12 +291,15 @@ function failed(
   };
 }
 
-/** Check 1: list under the scope. `stop` is set when each later call must fail the same way. */
+/**
+ * Check 1: list under the scope. `stop` is set when each later call must fail the same way. `kind`
+ * is set when the list failed.
+ */
 async function listCheck(
   storage: StorageContext,
   keys: CheckKeys,
   readOnly: boolean
-): Promise<{ row: CheckRow; stop?: string }> {
+): Promise<{ row: CheckRow; stop?: string; kind?: ErrorKind }> {
   const { client, bucket } = storage;
   const name = 'List the bucket';
   try {
@@ -319,6 +322,7 @@ async function listCheck(
         `The key cannot list the bucket. Give it s3:ListBucket. ${users}`
       ),
       stop: stopsLaterChecks(errorKind(err)) ? 'The list failed.' : undefined,
+      kind: errorKind(err),
     };
   }
 }
@@ -513,6 +517,7 @@ async function multipartCheck(
 async function runReadChecksOnly(storage: StorageContext, keys: CheckKeys): Promise<CheckRow[]> {
   const { client, bucket } = storage;
   const list = await listCheck(storage, keys, true);
+  const listDenied = list.kind === 'denied';
   const rows: CheckRow[] = [list.row];
   const stop = list.stop;
 
@@ -537,15 +542,12 @@ async function runReadChecksOnly(storage: StorageContext, keys: CheckKeys): Prom
         detail: `HeadObject returned ${httpStatusText(404)} for a key with no object, as expected, ${seconds(Date.now() - start)}`,
       });
     } else {
-      rows.push(
-        failed(
-          readName,
-          'HeadObject',
-          err,
-          bucket,
-          'The key cannot read objects. Give it s3:GetObject. A restore needs it.'
-        )
-      );
+      // On AWS S3, HeadObject of a key with no object returns 403, not 404, without s3:ListBucket.
+      // When the list was also denied, the 403 can come from the missing s3:ListBucket only.
+      const callHint = listDenied
+        ? 'The key cannot read objects, or it cannot list the bucket. Without s3:ListBucket, AWS S3 returns 403, not 404, for HeadObject of a key with no object. Give it s3:ListBucket and s3:GetObject. A restore needs both.'
+        : 'The key cannot read objects. Give it s3:GetObject. A restore needs it.';
+      rows.push(failed(readName, 'HeadObject', err, bucket, callHint));
     }
   }
   return rows;

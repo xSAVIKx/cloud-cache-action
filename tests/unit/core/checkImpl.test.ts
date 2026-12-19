@@ -569,6 +569,33 @@ describe('checkImpl', () => {
       expect(host.failed).toEqual(['Cloud cache check failed: 1 of 2 checks.']);
       expect(host.outputs.get(Outputs.CheckResult)).toBe('failed');
     });
+
+    it('names s3:GetObject only when the list passed', async () => {
+      healthyBucket();
+      s3Mock.on(HeadObjectCommand).rejects(s3Error('Forbidden', 403, 'UnknownError'));
+      await checkImpl();
+      const log = host.infos.join('\n');
+      expect(log).toContain('Give it s3:GetObject');
+      expect(log).not.toContain('HeadObject of a key with no object');
+    });
+
+    it('names s3:ListBucket for a 403 from the read when the list was also denied', async () => {
+      healthyBucket();
+      s3Mock.on(ListObjectsV2Command).rejects(s3Error('AccessDenied', 403));
+      s3Mock.on(HeadObjectCommand).rejects(s3Error('Forbidden', 403, 'UnknownError'));
+      await checkImpl();
+      expect(tableResults(host)).toEqual([
+        ['List the bucket', 'FAILED'],
+        ['Read an object', 'FAILED'],
+      ]);
+      expect(host.outputs.get(Outputs.CheckResult)).toBe('failed');
+      const log = host.infos.join('\n');
+      expect(log).toContain(
+        'Without s3:ListBucket, AWS S3 returns 403, not 404, for HeadObject of a key with no object.'
+      );
+      expect(log).toContain('s3:ListBucket');
+      expect(log).toContain('s3:GetObject');
+    });
   });
 
   it('writes the summary only when job-summary is on', async () => {
