@@ -579,7 +579,7 @@ jobs:
       AWS_S3_BUCKET: cloud-cache-test
       AWS_ACCESS_KEY_ID: cloudcacheci
       AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: xos-${{ github.run_id }}-${{ github.run_attempt }}
+      KEY: xos-${{ github.run_id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -626,7 +626,7 @@ jobs:
       AWS_S3_BUCKET: cloud-cache-test
       AWS_ACCESS_KEY_ID: cloudcacheci
       AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: xos-${{ github.run_id }}-${{ github.run_attempt }}
+      KEY: xos-${{ github.run_id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
