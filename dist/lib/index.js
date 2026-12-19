@@ -651,6 +651,7 @@ exports.resolveFlexibleChecksumsConfig = resolveFlexibleChecksumsConfig;
 var __webpack_unused_export__;
 const { toUint8Array, concatBytes } = __nccwpck_require__(2430);
 const { createHmac, createHash } = __nccwpck_require__(7598);
+const { resolveShaWebCryptoOptions } = __nccwpck_require__(9542);
 const { Sha256, Sha256Js, Sha256Node } = __nccwpck_require__(9542);
 __webpack_unused_export__ = Sha256;
 __webpack_unused_export__ = Sha256Js;
@@ -891,7 +892,6 @@ const { digest: digest$1, sign: sign$1, importKey: importKey$1 } = globalThis?.c
 const subtle$1 = typeof digest$1 === "function" && typeof sign$1 === "function" && typeof importKey$1 === "function"
     ? globalThis.crypto.subtle
     : undefined;
-const MAX_PENDING_BYTES$1 = 8 * 1024 * 1024;
 class Sha1WebCrypto {
     digestLength = 20;
     secret;
@@ -899,7 +899,17 @@ class Sha1WebCrypto {
     pendingBytes = 0;
     fallback;
     finished = false;
-    constructor(secret) {
+    options;
+    static withOptions(options) {
+        const resolved = resolveShaWebCryptoOptions(options);
+        return class extends this {
+            constructor(secret) {
+                super(secret, resolved);
+            }
+        };
+    }
+    constructor(secret, options) {
+        this.options = resolveShaWebCryptoOptions(options);
         if (secret) {
             this.secret = toUint8Array(secret);
         }
@@ -914,7 +924,7 @@ class Sha1WebCrypto {
         }
         this.pending.push(data.slice());
         this.pendingBytes += data.byteLength;
-        if (this.pendingBytes >= MAX_PENDING_BYTES$1) {
+        if (this.pendingBytes >= this.options.maxPendingBytes) {
             this.switchToFallback();
         }
     }
@@ -1307,7 +1317,6 @@ const { digest, sign, importKey } = globalThis?.crypto?.subtle ?? {};
 const subtle = typeof digest === "function" && typeof sign === "function" && typeof importKey === "function"
     ? globalThis.crypto.subtle
     : undefined;
-const MAX_PENDING_BYTES = 8 * 1024 * 1024;
 const BLOCK_SIZE = 128;
 class Sha512WebCrypto {
     digestLength = 64;
@@ -1316,7 +1325,17 @@ class Sha512WebCrypto {
     pendingBytes = 0;
     fallback;
     finished = false;
-    constructor(secret) {
+    options;
+    static withOptions(options) {
+        const resolved = resolveShaWebCryptoOptions(options);
+        return class extends this {
+            constructor(secret) {
+                super(secret, resolved);
+            }
+        };
+    }
+    constructor(secret, options) {
+        this.options = resolveShaWebCryptoOptions(options);
         if (secret !== undefined) {
             const key = toUint8Array(secret);
             this.secret = key.byteLength === 0 ? new Uint8Array(BLOCK_SIZE) : key;
@@ -1335,7 +1354,7 @@ class Sha512WebCrypto {
         }
         this.pending.push(data.slice());
         this.pendingBytes += data.byteLength;
-        if (this.pendingBytes >= MAX_PENDING_BYTES) {
+        if (this.pendingBytes >= this.options.maxPendingBytes) {
             this.switchToFallback();
         }
     }
@@ -6271,7 +6290,7 @@ var WriteGetObjectResponse$ = [9, n0, _WGOR,
 class CreateSessionCommand extends command(_ep4, _mw0, "CreateSession", CreateSession$) {
 }
 
-var version = "3.1188.0";
+var version = "3.1193.0";
 var packageInfo = {
 	version: version};
 
@@ -8120,7 +8139,7 @@ __webpack_unused_export__ = RestoreRequestType;
 __webpack_unused_export__ = RestoreStatus$;
 __webpack_unused_export__ = RoutingRule$;
 __webpack_unused_export__ = S3;
-exports.YxF = S3Client;
+exports.S3Client = S3Client;
 __webpack_unused_export__ = S3KeyFilter$;
 __webpack_unused_export__ = S3Location$;
 __webpack_unused_export__ = S3ServiceException;
@@ -13174,7 +13193,7 @@ __webpack_unused_export__ = fromWebToken;
 /***/ 2358
 (__unused_webpack_module, exports, __nccwpck_require__) {
 
-const { PutObjectCommand, ChecksumAlgorithm, CreateMultipartUploadCommand, AbortMultipartUploadCommand, UploadPartCommand, CompleteMultipartUploadCommand, PutObjectTaggingCommand } = __nccwpck_require__(3711);
+const { S3Client, PutObjectCommand, ChecksumAlgorithm, CreateMultipartUploadCommand, AbortMultipartUploadCommand, UploadPartCommand, CompleteMultipartUploadCommand, PutObjectTaggingCommand } = __nccwpck_require__(3711);
 const { toEndpointV1, getEndpointFromInstructions } = __nccwpck_require__(2085);
 const { extendedEncodeURIComponent } = __nccwpck_require__(3422);
 const { EventEmitter } = __nccwpck_require__(4434);
@@ -13373,12 +13392,15 @@ const getChunk = (data, partSize) => {
 
 class Upload extends EventEmitter {
     static MIN_PART_SIZE = 1024 * 1024 * 5;
+    static DESTROY_GRACE_MS = 30_000;
     MAX_PARTS = 10_000;
     queueSize = 4;
     partSize;
     leavePartsOnError = false;
     tags = [];
     client;
+    clientConfig;
+    ownsClient;
     params;
     totalBytes;
     totalBytesSource;
@@ -13400,10 +13422,12 @@ class Upload extends EventEmitter {
         this.queueSize = options.queueSize || this.queueSize;
         this.leavePartsOnError = options.leavePartsOnError || this.leavePartsOnError;
         this.tags = options.tags || this.tags;
-        this.client = options.client;
         this.params = options.params;
         if (!this.params) {
             throw new Error(`InputError: Upload requires params to be passed to upload.`);
+        }
+        if (!options.client) {
+            throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
         }
         this.totalBytes = this.params.ContentLength ?? byteLength(this.params.Body);
         this.totalBytesSource = byteLengthSource(this.params.Body, this.params.ContentLength);
@@ -13415,6 +13439,13 @@ class Upload extends EventEmitter {
             this.expectedPartsCount = Math.ceil(this.totalBytes / this.partSize);
         }
         this.__validateInput();
+        this.ownsClient = typeof options.client.send !== "function";
+        if (this.ownsClient) {
+            this.clientConfig = options.client;
+        }
+        else {
+            this.client = options.client;
+        }
     }
     async abort() {
         this.abortController.abort();
@@ -13424,7 +13455,28 @@ class Upload extends EventEmitter {
             throw new Error("@aws-sdk/lib-storage: this instance of Upload has already executed .done(). Create a new instance.");
         }
         this.sent = true;
-        return await Promise.race([this.__doMultipartUpload(), this.__abortTimeout(this.abortController.signal)]);
+        if (this.ownsClient) {
+            this.client = new S3Client(this.clientConfig);
+        }
+        const upload = this.__doMultipartUpload();
+        try {
+            return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
+        }
+        finally {
+            if (this.ownsClient && !this.clientConfig?.requestHandler) {
+                let destroyed = false;
+                const destroy = () => {
+                    if (!destroyed) {
+                        destroyed = true;
+                        clearTimeout(timer);
+                        this.client.destroy();
+                    }
+                };
+                const timer = setTimeout(destroy, Upload.DESTROY_GRACE_MS);
+                timer.unref?.();
+                upload.then(destroy, destroy);
+            }
+        }
     }
     on(event, listener) {
         this.uploadEvent = event;
@@ -13698,9 +13750,6 @@ to input.params.ContentLength in bytes.
         }
     }
     __validateInput() {
-        if (!this.client) {
-            throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
-        }
         if (this.partSize < Upload.MIN_PART_SIZE) {
             throw new Error(`EntityTooSmall: Your proposed upload part size [${this.partSize}] is smaller than the minimum allowed size [${Upload.MIN_PART_SIZE}] (5MB)`);
         }
@@ -14871,7 +14920,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.8";
+var version = "3.998.9";
 var packageInfo = {
 	version: version};
 
@@ -15483,7 +15532,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.8";
+var version = "3.998.9";
 var packageInfo = {
 	version: version};
 
@@ -16178,7 +16227,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.8";
+var version = "3.998.9";
 var packageInfo = {
 	version: version};
 
@@ -16840,7 +16889,7 @@ const commonParams = {
     UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
 };
 
-var version = "3.998.8";
+var version = "3.998.9";
 var packageInfo = {
 	version: version};
 
@@ -21905,7 +21954,7 @@ __webpack_unused_export__ = blobHasher;
 __webpack_unused_export__ = blobReader;
 __webpack_unused_export__ = fileStreamHasher;
 exports.readableStreamHasher = readableStreamHasher;
-__webpack_unused_export__ = resolveShaWebCryptoOptions;
+exports.resolveShaWebCryptoOptions = resolveShaWebCryptoOptions;
 
 
 /***/ },
@@ -72628,7 +72677,7 @@ function createStorageContext(options) {
         log/* log */.R.warning('Only one of access-key and secret-key is set; ignoring it and using the default AWS credential chain.');
     }
     log/* log */.R.debug(`Configuring S3 client for provider: ${providerConfig.provider} (endpoint: ${providerConfig.endpoint || 'AWS default'}, region: ${providerConfig.region}, forcePathStyle: ${providerConfig.forcePathStyle}, maxAttempts: ${maxAttempts}, connectionTimeout: ${timeouts.connectionTimeout} ms, socketTimeout: ${timeouts.socketTimeout} ms)`);
-    const client = new dist_cjs/* S3Client */.YxF(clientConfig);
+    const client = new dist_cjs.S3Client(clientConfig);
     addErrorMiddleware(client);
     addBodyIdleTimeout(client, timeouts.socketTimeout);
     logSdkRetries(client, maxAttempts);
