@@ -73747,23 +73747,25 @@ const MAX_COPY_SIZE = 5 * 1024 * 1024 * 1024;
 const isMultipartEtag = (etag) => /-\d+"?$/.test(etag);
 /**
  * How the metadata copy proves that the object still holds this upload. Elsewhere, the ETag the
- * upload reported (`CopySourceIfMatch`), or no guard when there is none. GCS cannot evaluate
+ * upload reported (`CopySourceIfMatch`). GCS cannot evaluate
  * `CopySourceIfMatch` against a multipart ETag (400 InvalidArgument), and refuses its own
  * `x-goog-copy-source-if-generation-match` next to the SDK's `x-amz-*` headers. So on GCS the copy
  * source is pinned to the generation of the upload: a replaced object has another generation, and
  * the copy finds no source (404). On a bucket with Object Versioning an old generation stays
  * readable, so the pinned copy can put this save back over a newer one; its checksum still
- * matches its bytes. Undefined when no guard can work: a multipart upload on GCS with no
- * generation.
+ * matches its bytes. Undefined when no guard can work: an upload with no ETag and no GCS
+ * generation, or a multipart upload on GCS with no generation. An unguarded copy can put the
+ * checksum of this save on the bytes of another job, and a false checksum rejects a good cache.
  */
 function copyGuard(tier, uploaded) {
-    if (tier.storage.providerConfig.provider !== 'gcs') {
-        return { ifMatch: uploaded.etag };
-    }
-    if (uploaded.versionId !== undefined) {
+    const gcs = tier.storage.providerConfig.provider === 'gcs';
+    if (gcs && uploaded.versionId !== undefined) {
         return { versionId: uploaded.versionId };
     }
-    if (uploaded.etag !== undefined && isMultipartEtag(uploaded.etag)) {
+    if (uploaded.etag === undefined) {
+        return undefined;
+    }
+    if (gcs && isMultipartEtag(uploaded.etag)) {
         return undefined;
     }
     return { ifMatch: uploaded.etag };
@@ -73784,7 +73786,10 @@ async function attachStreamedMetadataByCopy(tier, objectKey, sha256, size, uploa
     }
     const guard = copyGuard(tier, uploaded);
     if (guard === undefined) {
-        log/* log */.R.warning(`Saved s3://${bucket}/${objectKey} without a checksum: GCS reported no generation for this multipart upload, so this save cannot prove that it still owns the object, and that cache is kept without an integrity check.`);
+        const reason = uploadedEtag === undefined
+            ? 'the upload reported no ETag'
+            : 'GCS reported no generation for this multipart upload';
+        log/* log */.R.warning(`Saved s3://${bucket}/${objectKey} without a checksum: ${reason}, so this save cannot prove that it still owns the object, and that cache is kept without an integrity check.`);
         return uploadedEtag;
     }
     try {

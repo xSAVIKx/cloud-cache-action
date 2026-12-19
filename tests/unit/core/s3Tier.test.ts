@@ -1190,6 +1190,35 @@ describe('saveToS3', () => {
       );
     });
 
+    it('streams over the rejected object, and keeps no checksum, when the upload reports no ETag', async () => {
+      // Without an ETag, nothing guards the copy. Another job can write the key after this
+      // upload, and an unguarded copy then puts the checksum of this save on its bytes.
+      const objectKey = put(FEATURE, 'k', 1);
+      mockSpawnArchiveCommand.mockImplementation(() => makeFakeChild());
+      mockWaitForExit.mockImplementation(async (c) => {
+        c.stdout.end(Buffer.from('streamed-archive-bytes'));
+        return 0;
+      });
+      mockCreateStreamUpload.mockImplementation(() => ({
+        done: jest.fn(async () => ({})),
+        abort: jest.fn(async () => undefined),
+      }));
+      const outcome = await saveToS3(
+        tier({ streaming: true }),
+        'k',
+        ['node_modules'],
+        rejectedAt(objectKey)
+      );
+      expect(outcome).toMatchObject({ kind: 'saved', s3: { objectKey }, replaced: true });
+      expect(mockPutObjectTags).not.toHaveBeenCalled();
+      expect(mockReplaceObjectMetadata).not.toHaveBeenCalled();
+      expect(mockWarning).toHaveBeenCalledWith(
+        expect.stringContaining(
+          'without a checksum: the upload reported no ETag'
+        ) as unknown as string
+      );
+    });
+
     it('keeps the replace in the file-mode retry after a streamed upload rejects tagging', async () => {
       // Without the replace in that retry, the retry sends If-None-Match, gets 412 and keeps the
       // bad object.
@@ -2195,6 +2224,31 @@ describe('saveToS3 streaming', () => {
       expect(guard).toEqual({ versionId: '18' });
     });
 
+    it('pins the copy to the generation when the upload reports no ETag', async () => {
+      uploadReturning({ VersionId: '19' });
+
+      await saveToS3(tier({ storage: gcs(), streaming: true }), 'k', ['node_modules']);
+
+      const [, , , , guard] = mockReplaceObjectMetadata.mock.calls[0];
+      expect(guard).toEqual({ versionId: '19' });
+    });
+
+    it('keeps no checksum when the upload reports no ETag and no generation', async () => {
+      uploadReturning({});
+
+      const outcome = await saveToS3(tier({ storage: gcs(), streaming: true }), 'k', [
+        'node_modules',
+      ]);
+
+      expect(outcome.kind).toBe('saved');
+      expect(mockReplaceObjectMetadata).not.toHaveBeenCalled();
+      expect(mockWarning).toHaveBeenCalledWith(
+        expect.stringContaining(
+          'without a checksum: the upload reported no ETag'
+        ) as unknown as string
+      );
+    });
+
     it('keeps no checksum when a multipart upload reports no generation', async () => {
       uploadReturning({ ETag: '"0123456789abcdef0123456789abcdef-3"' });
 
@@ -2701,6 +2755,22 @@ describe('saveToS3 streaming', () => {
   ) as unknown as string;
 
   describe('when the upload reports no ETag', () => {
+    it.each([
+      ['the server does not support conditional writes', { conditional: false, metadata: {} }],
+      ['user metadata is set', { conditional: true, metadata: { team: 'build' } }],
+    ])('keeps no checksum, and does not copy, when %s', async (_name, setup) => {
+      // These saves go straight to the copy. Without an ETag, nothing guards it.
+      storage.conditionalWriteUnsupported = !setup.conditional;
+      streamedSave(undefined, () => ({}));
+      const outcome = await saveToS3(tier({ streaming: true, metadata: setup.metadata }), 'k', [
+        'node_modules',
+      ]);
+      expect(outcome.kind).toBe('saved');
+      expect(mockPutObjectTags).not.toHaveBeenCalled();
+      expect(mockReplaceObjectMetadata).not.toHaveBeenCalled();
+      expect(mockWarning).toHaveBeenCalledWith(noChecksumWarning);
+    });
+
     it('keeps the tag when the writer metadata matches this save', async () => {
       streamedSave(undefined, (writerId) => ({
         etag: '"any"',
