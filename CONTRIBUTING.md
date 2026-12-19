@@ -31,6 +31,8 @@ fails when they are different.
 `npm run build` runs ncc with `--no-cache`. The ncc build cache (`~/.cache/ncc`) can keep code
 from a build with other dependency versions. With ncc 0.45.1 such a stale cache dropped an
 export from `dist/lib/index.js`, and every action step failed with "is not a constructor".
+`npm run smoke:dist` runs each `dist/` entry once without a bucket. The CI job runs it after
+the build.
 
 ## Releasing
 
