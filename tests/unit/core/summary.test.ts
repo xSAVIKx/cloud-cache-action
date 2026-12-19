@@ -5,6 +5,7 @@ import * as core from '@actions/core';
 import { makeTempDir, removeDir, setEnv } from '../../support/tempTree';
 import { setHost, type CiHost } from '../../../src/ci/host';
 import { TextSummaryWriter } from '../../../src/ci/textSummary';
+import { SITE_URL } from '../../../docs/.vitepress/site.mjs';
 import { writeRestoreSummary, writeSaveSummary } from '../../../src/core/summary';
 import { MAX_ERROR_LENGTH, redactError, redactSecrets } from '../../../src/utils/redact';
 
@@ -371,6 +372,33 @@ describe('the Result column and the error lines', () => {
     expect(content).toContain(`</table>${os.EOL}<p>Error: ${s3Error}</p>`);
   });
 
+  it('puts one Troubleshooting link under the Error lines, once for many errors', async () => {
+    await writeRestoreSummary({
+      ...restoreBase,
+      cacheHit: false,
+      source: 'none',
+      errors: ['first', 'second'],
+    });
+    const content = fs.readFileSync(summaryFile, 'utf8');
+    expect(content).toMatch(
+      new RegExp(
+        `<p>Error: second</p>${os.EOL}<p>Troubleshooting: <a href="(https://[^"]+/guide/troubleshooting\\.html)">\\1</a></p>`
+      )
+    );
+    expect(content.split('Troubleshooting:').length).toBe(2);
+  });
+
+  it('puts the Troubleshooting link in the save summary when there is an error', async () => {
+    await writeSaveSummary({ ...saveBase, savedTo: [], outcome: 'error', errors: ['boom'] });
+    const content = fs.readFileSync(summaryFile, 'utf8');
+    expect(content).toContain('Troubleshooting: <a href=');
+  });
+
+  it('writes no Troubleshooting link when there is no error', async () => {
+    await writeRestoreSummary({ ...restoreBase, cacheHit: false, source: 'none' });
+    expect(fs.readFileSync(summaryFile, 'utf8')).not.toContain('Troubleshooting');
+  });
+
   it('shows a GitHub fallback hit after an S3 error as a hit, and keeps the S3 error', async () => {
     await writeRestoreSummary({
       ...restoreBase,
@@ -525,6 +553,7 @@ describe('the summary on a host with a text summary (Bitbucket)', () => {
         'Result            Primary key    Matched key  Source  Size  Duration',
         'error (no cache)  Linux-npm-abc  —            none    —     0.41 s',
         'Error: Restoring from s3 failed, so it counts as a cache miss: HTTP 403 Forbidden',
+        `Troubleshooting: ${SITE_URL}guide/troubleshooting.html`,
         '',
       ].join('\n')
     );
@@ -559,6 +588,7 @@ describe('the summary on a host with a text summary (Bitbucket)', () => {
         'Result             Key            Saved to  Size  Duration',
         'error (not saved)  Linux-npm-abc  none      —     2.00 s',
         'Error: Failed to save cache to S3: SlowDown',
+        `Troubleshooting: ${SITE_URL}guide/troubleshooting.html`,
         '### Cloud cache save',
         'Result   Key            Saved to  Size  Duration',
         'skipped  Linux-npm-abc  none      —     0.01 s',

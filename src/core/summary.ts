@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../docs/.vitepress/site.mjs';
 import { getHost, type SummaryWriter } from '../ci/host';
 import { log } from '../ci/log';
 import { formatSize } from '../utils/inputUtils';
@@ -5,6 +6,9 @@ import { redactError } from '../utils/redact';
 import { toError } from './outcomes';
 
 export type CacheSource = 's3' | 'github' | 'none';
+
+/** The documentation page that explains the errors under the summary table. */
+const TROUBLESHOOTING_URL = `${SITE_URL}guide/troubleshooting.html`;
 
 /** The value of the Result column of the restore table. */
 export type RestoreSummaryResult =
@@ -118,13 +122,21 @@ function addPresetLine(preset: string | undefined, paths: readonly string[] | un
 /**
  * One line for each error, under the table. A line break becomes `<br>`: a blank line in the text
  * (for example in a tar stderr tail) would otherwise end the HTML block, and GitHub would read the
- * rest as Markdown.
+ * rest as Markdown. One Troubleshooting link follows the lines.
  */
 function addErrorLines(errors: readonly string[] | undefined): void {
+  if ((errors?.length ?? 0) === 0) {
+    return;
+  }
   for (const error of errors ?? []) {
     const html = escapeHtml(redactError(error)).replace(/\r\n|\r|\n/g, '<br>');
     writer().addRaw(`<p>Error: ${html}</p>`, true);
   }
+  // The URL is the link text, so the plain-text summary of the CLI shows it too.
+  writer().addRaw(
+    `<p>Troubleshooting: <a href="${TROUBLESHOOTING_URL}">${TROUBLESHOOTING_URL}</a></p>`,
+    true
+  );
 }
 
 /** One line that tells why the step did not ask any tier, under the table. */

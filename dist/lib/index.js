@@ -74281,6 +74281,45 @@ async function restoreFromS3Streaming(tier, found, tar, hit, replaceable) {
     }
 }
 
+;// CONCATENATED MODULE: ./docs/.vitepress/site.mjs
+/**
+ * The single place this project's published identity is defined.
+ *
+ * The rule: SITE_ORIGIN is for URLs THIS SITE SERVES. Everything else belongs
+ * to somebody else's namespace and must not derive from it — the repository
+ * name, the GitHub handle, github.com, api.github.com and
+ * raw.githubusercontent.com URLs, and any asset GitHub serves rather than this
+ * site. Those change on a different schedule, or never, and folding them in
+ * here is how a hostname change quietly rewrites something that was never a
+ * site URL.
+ *
+ * Changing where these docs are published is changing SITE_ORIGIN and nothing
+ * else. tests/unit/site-origin.test.ts fails if the literal hostname appears
+ * anywhere outside this file, or if built output points at an unexpected host.
+ */
+const SITE_ORIGIN = 'https://xsavikx.github.io';
+
+/** Path this site is served under, with both slashes. Not part of the origin. */
+const SITE_BASE = '/cloud-cache-action/';
+
+/** Absolute base of every published page, with a trailing slash. */
+const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}`;
+
+/**
+ * Deliberately NOT an allowlist of external hosts.
+ *
+ * Asserting that every absolute URL in built output is either ours or on an
+ * allowlist works for a small hand-authored page, but not here: these docs
+ * legitimately contain dozens of example endpoints (localhost:9000,
+ * s3.<region>.backblazeb2.com, minio.internal), vendor links, XML namespace
+ * URIs and framework URLs inside bundled JS. The allowlist would be noise, and
+ * a noisy test gets disabled.
+ *
+ * What is worth asserting is narrower and stronger: every SELF-REFERENTIAL
+ * surface - sitemap <loc>, canonical, og:url, the Sitemap: directive - must
+ * derive from SITE_URL. See tests/unit/siteOrigin.test.ts.
+ */
+
 // EXTERNAL MODULE: ./src/utils/redact.ts
 var redact = __nccwpck_require__(8476);
 ;// CONCATENATED MODULE: ./src/core/summary.ts
@@ -74289,6 +74328,9 @@ var redact = __nccwpck_require__(8476);
 
 
 
+
+/** The documentation page that explains the errors under the summary table. */
+const TROUBLESHOOTING_URL = `${SITE_URL}guide/troubleshooting.html`;
 /** The restore Result. A tier error with no hit is an error, not a miss. */
 function restoreResult(data) {
     if (data.skipped !== undefined) {
@@ -74335,13 +74377,18 @@ function addPresetLine(preset, paths) {
 /**
  * One line for each error, under the table. A line break becomes `<br>`: a blank line in the text
  * (for example in a tar stderr tail) would otherwise end the HTML block, and GitHub would read the
- * rest as Markdown.
+ * rest as Markdown. One Troubleshooting link follows the lines.
  */
 function addErrorLines(errors) {
+    if ((errors?.length ?? 0) === 0) {
+        return;
+    }
     for (const error of errors ?? []) {
         const html = escapeHtml((0,redact/* redactError */.ki)(error)).replace(/\r\n|\r|\n/g, '<br>');
         writer().addRaw(`<p>Error: ${html}</p>`, true);
     }
+    // The URL is the link text, so the plain-text summary of the CLI shows it too.
+    writer().addRaw(`<p>Troubleshooting: <a href="${TROUBLESHOOTING_URL}">${TROUBLESHOOTING_URL}</a></p>`, true);
 }
 /** One line that tells why the step did not ask any tier, under the table. */
 function addSkippedLine(reason) {

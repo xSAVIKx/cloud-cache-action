@@ -101,7 +101,9 @@ Each tier error that the step logged as a warning, and the error that failed the
 `Error:` line under the table. A hit from the GitHub fallback after an S3 error shows `exact hit` or
 `partial hit (restore key)`, and the S3 error stays under the table. In the same way, a dual-cache
 save that writes to one tier while the other tier fails shows `saved`, with the error under the
-table. An `Error:` line shows at most 1000 characters; the step log has the full text. The
+table. An `Error:` line shows at most 1000 characters; the step log has the full text. When the
+summary has at least one `Error:` line, one link to the [Troubleshooting](./troubleshooting.md) page
+follows the last `Error:` line. The
 `cache-hit` output still gives `true` for an exact hit only. Each table has a level-3 heading. A
 restore with a wrong secret key gives this table:
 
@@ -112,6 +114,7 @@ Cloud cache restore
 
 Error: Restoring from s3 failed, so it counts as a cache miss: HeadObject s3://my-ci-cache-bucket/...
 returned HTTP 403 Forbidden. Check access-key, secret-key and region, ...
+Troubleshooting: <URL of the Troubleshooting page>
 ```
 
 The warnings of the restore step have the annotation title `Cloud cache restore`, and the warnings of
