@@ -6,15 +6,24 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a pull request cancels the run of the old commit. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
 env:
   REQUIRE_S3: '1'
+  npm_config_audit: 'false'
+  npm_config_fund: 'false'
+  npm_config_prefer_offline: 'true'
 
 jobs:
   checks:
     name: Format, lint, types, dist and docs
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,6 +55,7 @@ jobs:
 
   unit:
     name: Jest (${{ matrix.os }})
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -60,21 +70,18 @@ jobs:
       - run: npm ci
       - name: Start SeaweedFS
         run: node tests/ci/startSeaweedfs.ts
-      - name: Run Jest (unit, contract and integration)
-        run: npm test
-      # The cli job tests the CLI bundle on Linux. These steps test it on macOS and Windows.
+      # The rustfs entry of provider-compat tests the CLI bundle on Linux.
       - name: Build the CLI bundle
         if: runner.os != 'Linux'
         run: npm run build:cli
-      - name: Run the CLI integration test against SeaweedFS
-        if: runner.os != 'Linux'
+      - name: Run Jest (unit, contract and integration)
         env:
-          TEST_CLI: '1'
-          REQUIRE_S3: '1'
-        run: npm test -- tests/integration/cli.test.ts --testTimeout=60000
+          TEST_CLI: ${{ runner.os != 'Linux' && '1' || '' }}
+        run: npm test
 
   provider-compat:
     name: S3 compatibility (${{ matrix.server }})
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -138,9 +145,9 @@ jobs:
         run: bash tests/ci/start-garage.sh
       - name: Wait for S3 and create the bucket
         run: |
-          for _ in $(seq 1 60); do
+          for _ in $(seq 1 240); do
             if node tests/support/s3Server.ts; then exit 0; fi
-            sleep 2
+            sleep 0.5
           done
           if [ "${{ matrix.server }}" = aws-emulator ]; then
             docker logs "${{ steps.emulator.outputs.container }}"
@@ -150,6 +157,14 @@ jobs:
           exit 1
       - name: Integration tests
         run: npm run test:integration
+      - name: Build the CLI bundle
+        if: matrix.server == 'rustfs'
+        run: npm run build:cli
+      - name: Run the CLI integration test
+        if: matrix.server == 'rustfs'
+        env:
+          TEST_CLI: '1'
+        run: npm test -- tests/integration/cli.test.ts
       - name: Build the fixture tree
         id: fixture
         run: node tests/support/fixtureTree.ts build "$RUNNER_TEMP/fixture.json" --large-bytes 33554432
@@ -184,132 +199,10 @@ jobs:
           test "${{ steps.restore.outputs.cache-hit }}" = "true"
           node tests/support/fixtureTree.ts verify "$RUNNER_TEMP/fixture.json"
 
-  cli:
-    name: CLI bundle against RustFS
-    runs-on: ubuntu-latest
-    env:
-      TEST_S3_ENDPOINT: http://127.0.0.1:9010
-      TEST_S3_REGION: us-east-1
-      TEST_S3_ACCESS_KEY: cloudcacheci
-      TEST_S3_SECRET_KEY: cloudcachecisecret
-      TEST_S3_PROVIDER: rustfs
-      TEST_CLI: '1'
-      REQUIRE_S3: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build:cli
-      - name: Start RustFS
-        run: docker compose -f docker-compose.test.yml up -d rustfs
-      - name: Wait for S3 and create the bucket
-        run: |
-          for _ in $(seq 1 60); do
-            if node tests/support/s3Server.ts; then exit 0; fi
-            sleep 2
-          done
-          docker compose -f docker-compose.test.yml logs rustfs
-          exit 1
-      - name: Run the CLI integration test
-        run: npm test -- tests/integration/cli.test.ts --testTimeout=60000
-
-  roundtrip:
-    name: Round trip (${{ matrix.os }}, streaming ${{ matrix.streaming }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        streaming: ['false', 'true']
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
-    env:
-      AWS_ENDPOINT_URL: http://127.0.0.1:8333
-      AWS_S3_BUCKET: cloud-cache-test
-      AWS_ACCESS_KEY_ID: cloudcacheci
-      AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: rt-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
-      - run: node tests/ci/startSeaweedfs.ts
-      - name: Build the fixture tree
-        id: fixture
-        run: node tests/support/fixtureTree.ts build "$RUNNER_TEMP/fixture.json" --large-bytes 33554432
-      - name: Save (save-only)
-        uses: ./save
-        with:
-          bucket: cloud-cache-test
-          key: ${{ env.KEY }}-v1
-          path: ${{ steps.fixture.outputs.paths }}
-          streaming: ${{ matrix.streaming }}
-          metrics-file: metrics.jsonl
-      - name: Remove the fixture tree
-        run: node tests/support/fixtureTree.ts clear
-      - name: Restore the exact key
-        id: exact
-        uses: ./restore
-        with:
-          bucket: cloud-cache-test
-          key: ${{ env.KEY }}-v1
-          path: ${{ steps.fixture.outputs.paths }}
-          fail-on-cache-miss: true
-          streaming: ${{ matrix.streaming }}
-          metrics-file: metrics.jsonl
-      - name: Verify the restored tree
-        run: |
-          test "${{ steps.exact.outputs.cache-hit }}" = "true"
-          node tests/support/fixtureTree.ts verify "$RUNNER_TEMP/fixture.json"
-      - name: Verify the metrics file has one line per step
-        run: |
-          cat metrics.jsonl
-          test "$(wc -l < metrics.jsonl)" -eq 2
-      - name: Look up by primary-key prefix
-        id: prefix
-        uses: ./restore
-        with:
-          bucket: cloud-cache-test
-          key: ${{ env.KEY }}-v
-          path: ${{ steps.fixture.outputs.paths }}
-          lookup-only: true
-      - name: Look up by restore-keys
-        id: restore-keys
-        uses: ./restore
-        with:
-          bucket: cloud-cache-test
-          key: ${{ env.KEY }}-other
-          restore-keys: ${{ env.KEY }}-v
-          path: ${{ steps.fixture.outputs.paths }}
-          lookup-only: true
-      - name: Look up with a different path list
-        id: mismatch
-        uses: ./restore
-        with:
-          bucket: cloud-cache-test
-          key: ${{ env.KEY }}-v1
-          path: |
-            ${{ steps.fixture.outputs.paths }}
-            not-in-the-original-list
-          lookup-only: true
-      - name: Verify the lookups
-        run: |
-          test "${{ steps.prefix.outputs.cache-hit }}" = "false"
-          test "${{ steps.prefix.outputs.cache-matched-key }}" = "$KEY-v1"
-          test "${{ steps.restore-keys.outputs.cache-hit }}" = "false"
-          test "${{ steps.restore-keys.outputs.cache-matched-key }}" = "$KEY-v1"
-          test "${{ steps.mismatch.outputs.cache-hit }}" = "false"
-          test -z "${{ steps.mismatch.outputs.cache-matched-key }}"
-
-  main-action:
-    name: Main action post step (${{ matrix.os }})
+  # One job for each OS, because the wait for a runner takes longer than the steps.
+  end-to-end:
+    name: End to end (${{ matrix.os }})
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -323,49 +216,62 @@ jobs:
       AWS_S3_BUCKET: cloud-cache-test
       AWS_ACCESS_KEY_ID: cloudcacheci
       AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: main-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      KEY: e2e-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: npm ci --omit=dev
       - run: node tests/ci/startSeaweedfs.ts
+      - name: Round trip, streaming false
+        uses: ./.github/actions/round-trip
+        with:
+          key: ${{ env.KEY }}-file
+          streaming: 'false'
+      - name: Round trip, streaming true
+        uses: ./.github/actions/round-trip
+        with:
+          key: ${{ env.KEY }}-stream
+          streaming: 'true'
       - name: Create a payload
         run: mkdir -p payload && echo "${{ github.run_id }}" > payload/run.txt
       - name: After every post step, check that the cache was saved
         uses: ./.github/actions/assert-object
         with:
-          key: ${{ env.KEY }}
+          key: ${{ env.KEY }}-main
       - name: Cache the payload (restore now, save in the post step)
         id: cache
         uses: ./
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
+          key: ${{ env.KEY }}-main
           path: payload
       - name: Expect a miss on the first attempt
         run: test "${{ steps.cache.outputs.cache-hit }}" = "false"
 
-  prune:
-    name: Prune sub-action
+  # One job for the short Linux checks. Each group has its own key and its own directory.
+  sub-actions:
+    name: Prune, inspect and dual-cache
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     env:
       AWS_ENDPOINT_URL: http://127.0.0.1:8333
       AWS_S3_BUCKET: cloud-cache-test
       AWS_ACCESS_KEY_ID: cloudcacheci
       AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: prune-${{ github.run_id }}-${{ github.run_attempt }}
+      KEY: sub-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: npm ci --omit=dev
       - run: node tests/ci/startSeaweedfs.ts
-      - name: Create two payloads
+      # Prune sub-action
+      - name: Create the prune payloads
         run: |
           mkdir -p payload-a payload-b
           echo "a-${{ github.run_id }}" > payload-a/data.txt
@@ -374,13 +280,13 @@ jobs:
         uses: ./save
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}-a
+          key: ${{ env.KEY }}-prune-a
           path: payload-a
       - name: Save the second key
         uses: ./save
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}-b
+          key: ${{ env.KEY }}-prune-b
           path: payload-b
       - name: Dry-run prune of caches older than 1 day
         id: prune
@@ -393,54 +299,37 @@ jobs:
         run: test "${{ steps.prune.outputs.pruned-count }}" = "0"
       - name: Confirm both objects still exist
         run: |
-          count=$(node tests/ci/s3Objects.ts count "$GITHUB_REPOSITORY/" "/$KEY-")
+          count=$(node tests/ci/s3Objects.ts count "$GITHUB_REPOSITORY/" "/$KEY-prune-")
           test "$count" -eq 2
-
-  inspect:
-    name: Inspect sub-action
-    runs-on: ubuntu-latest
-    env:
-      AWS_ENDPOINT_URL: http://127.0.0.1:8333
-      AWS_S3_BUCKET: cloud-cache-test
-      AWS_ACCESS_KEY_ID: cloudcacheci
-      AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: inspect-${{ github.run_id }}-${{ github.run_attempt }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
-      - run: node tests/ci/startSeaweedfs.ts
-      - name: Create two payloads
+      # Inspect sub-action
+      - name: Create the inspect payloads
         run: |
-          mkdir -p payload other-dir
-          echo "payload-${{ github.run_id }}" > payload/data.txt
+          mkdir -p payload-inspect other-dir
+          echo "payload-${{ github.run_id }}" > payload-inspect/data.txt
           echo "other-${{ github.run_id }}" > other-dir/data.txt
       - name: Save the cache
         uses: ./save
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
-          path: payload
+          key: ${{ env.KEY }}-inspect
+          path: payload-inspect
       - name: Inspect the same lookup
         id: inspect
         uses: ./inspect
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
-          path: payload
+          key: ${{ env.KEY }}-inspect
+          path: payload-inspect
       - name: Expect the lookup to hit the object that was just saved
         run: |
           test "${{ steps.inspect.outputs.would-hit }}" = "true"
-          test "${{ steps.inspect.outputs.would-match-key }}" = "$KEY"
+          test "${{ steps.inspect.outputs.would-match-key }}" = "$KEY-inspect"
           test -n "${{ steps.inspect.outputs.would-match-object }}"
       - name: Smoke-test the inspect bundle itself
         env:
           INPUT_BUCKET: cloud-cache-test
-          INPUT_KEY: ${{ env.KEY }}
-          INPUT_PATH: payload
+          INPUT_KEY: ${{ env.KEY }}-inspect
+          INPUT_PATH: payload-inspect
           GITHUB_OUTPUT: ${{ runner.temp }}/inspect-bundle-output.txt
         run: |
           : > "$GITHUB_OUTPUT"
@@ -453,115 +342,71 @@ jobs:
         uses: ./inspect
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
+          key: ${{ env.KEY }}-inspect
           path: other-dir
       - name: Expect a miss, since the paths hash to another version
         run: |
           test "${{ steps.inspect-miss.outputs.would-hit }}" = "false"
           test -z "${{ steps.inspect-miss.outputs.would-match-object }}"
-
-  dual-cache:
-    name: Dual-cache with the live GitHub Actions Cache
-    runs-on: ubuntu-latest
-    env:
-      AWS_ENDPOINT_URL: http://127.0.0.1:8333
-      AWS_S3_BUCKET: cloud-cache-test
-      AWS_ACCESS_KEY_ID: cloudcacheci
-      AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: dual-${{ github.run_id }}-${{ github.run_attempt }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
-      - run: node tests/ci/startSeaweedfs.ts
-      - name: Create a payload
-        run: mkdir -p payload && echo "${{ github.run_id }}" > payload/run.txt
+      # Dual-cache with the live GitHub Actions Cache
+      - name: Create the dual payload
+        run: mkdir -p payload-dual && echo "${{ github.run_id }}" > payload-dual/run.txt
       - name: After the dual-cache post step, check that S3 received the object
         uses: ./.github/actions/assert-object
         with:
-          key: ${{ env.KEY }}
+          key: ${{ env.KEY }}-dual
       - name: Cache the payload in both tiers (restore now, post step saves to S3 and GitHub)
-        id: cache
+        id: dual
         uses: ./
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
-          path: payload
+          key: ${{ env.KEY }}-dual
+          path: payload-dual
           dual-cache: true
       - name: Expect a miss in both tiers on the first attempt
-        run: test "${{ steps.cache.outputs.cache-hit }}" = "false"
-
-  dual-cache-github-tier:
-    name: GitHub tier round trip on a real runner
-    runs-on: ubuntu-latest
-    env:
-      AWS_ENDPOINT_URL: http://127.0.0.1:8333
-      AWS_ACCESS_KEY_ID: cloudcacheci
-      AWS_SECRET_ACCESS_KEY: cloudcachecisecret
-      KEY: dual-gh-${{ github.run_id }}-${{ github.run_attempt }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
-      - run: node tests/ci/startSeaweedfs.ts
-      - name: Create a payload
-        run: mkdir -p payload && echo "${{ github.run_id }}" > payload/run.txt
+        run: test "${{ steps.dual.outputs.cache-hit }}" = "false"
+      # GitHub tier round trip
+      - name: Create the github payload
+        run: mkdir -p payload-github && echo "${{ github.run_id }}" > payload-github/run.txt
       # The availability check must pass here, so a strict save reaches the GitHub cache.
       - name: Save to both tiers in strict mode
-        id: save
+        id: github-save
         uses: ./save
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
-          path: payload
+          key: ${{ env.KEY }}-github
+          path: payload-github
           dual-cache: true
           dual-cache-strict: true
       - name: Expect both tiers in the saved sources
-        run: test "${{ steps.save.outputs.cache-saved-sources }}" = "s3,github"
+        run: test "${{ steps.github-save.outputs.cache-saved-sources }}" = "s3,github"
       - name: Remove the payload
-        run: rm -rf payload
+        run: rm -rf payload-github
       - name: Restore from the GitHub tier first
-        id: restore
+        id: github-restore
         uses: ./restore
         with:
           bucket: cloud-cache-test
-          key: ${{ env.KEY }}
-          path: payload
+          key: ${{ env.KEY }}-github
+          path: payload-github
           dual-cache: true
           dual-cache-strict: true
           restore-priority: github-first
           fail-on-cache-miss: true
       - name: Expect a GitHub hit and the payload
         run: |
-          test "${{ steps.restore.outputs.cache-hit-source }}" = "github"
-          test "$(cat payload/run.txt)" = "${{ github.run_id }}"
-
-  strict-failure:
-    name: Strict dual-cache save failure
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
-      - run: node tests/ci/startSeaweedfs.ts
-      - name: Create a payload
-        run: mkdir -p payload && echo "${{ github.run_id }}" > payload/run.txt
+          test "${{ steps.github-restore.outputs.cache-hit-source }}" = "github"
+          test "$(cat payload-github/run.txt)" = "${{ github.run_id }}"
+      # Strict dual-cache save failure
+      - name: Create the strict payload
+        run: mkdir -p payload-strict && echo "${{ github.run_id }}" > payload-strict/run.txt
       - name: Save with a wrong secret in strict dual-cache mode (must fail)
         id: strict-save
         continue-on-error: true
         uses: ./save
         with:
           key: strict-${{ github.run_id }}-${{ github.run_attempt }}
-          path: payload
+          path: payload-strict
           bucket: cloud-cache-test
           endpoint: http://127.0.0.1:8333
           access-key: cloudcacheci
@@ -573,6 +418,7 @@ jobs:
 
   cross-os-seed:
     name: Cross-OS seed (Linux)
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     env:
       AWS_ENDPOINT_URL: http://127.0.0.1:8333
@@ -586,7 +432,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: npm ci --omit=dev
       - run: node tests/ci/startSeaweedfs.ts
       - name: Build the portable fixture tree
         id: fixture
@@ -608,6 +454,7 @@ jobs:
 
   cross-os-restore:
     name: Cross-OS restore (${{ matrix.os }})
+    timeout-minutes: 15
     needs: cross-os-seed
     strategy:
       fail-fast: false
@@ -633,7 +480,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: npm ci --omit=dev
       - name: Require zstd, which the Linux seed used
         run: zstd --version
       - run: node tests/ci/startSeaweedfs.ts
