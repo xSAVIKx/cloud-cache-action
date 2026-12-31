@@ -338,7 +338,20 @@ async function saveBothTiers(
   };
 }
 
-export async function saveImpl(stateProvider: IStateProvider): Promise<number | void> {
+/** How a save step ended, for a caller that must know whether the save failed. */
+export interface SaveStepResult {
+  /**
+   * True when the step reports the outcome `error`: a thrown error, or a tier error that the
+   * step only warned about while no tier holds the cache. A skip or an existing cache is not
+   * a failure.
+   */
+  failed: boolean;
+  /** The size of the saved archive, as saveImpl returns it. */
+  size?: number;
+}
+
+/** Runs the save step like saveImpl, and also tells the caller whether the save failed. */
+export async function saveStep(stateProvider: IStateProvider): Promise<SaveStepResult> {
   let strict = false;
   const start = Date.now();
   let config: CacheConfig | undefined;
@@ -399,7 +412,7 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
     if (config.readOnly) {
       log.info('Read-only mode enabled. Skipping cache save.');
       skip('read-only');
-      return;
+      return { failed: false };
     }
     if (!config.primaryKey) {
       log.warning(
@@ -407,7 +420,7 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
         WARNING_TITLE
       );
       skip('no key');
-      return;
+      return { failed: false };
     }
     if (config.paths.length === 0) {
       log.warning(
@@ -415,7 +428,7 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
         WARNING_TITLE
       );
       skip('no paths');
-      return;
+      return { failed: false };
     }
     // @actions/cache skips the GitHub tier itself in these modes. Skip both tiers here, so the
     // S3 tier obeys the same mode and the step reports one skip. A skip never fails the step.
@@ -437,7 +450,7 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
         paths: config.paths,
         skipped: `ACTIONS_CACHE_MODE is ${cacheMode}`,
       });
-      return;
+      return { failed: false };
     }
 
     const s3ExactHit = stateProvider.getState(State.CacheS3ExactHit) === 'true';
@@ -495,7 +508,10 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
       skipReason: result.skipReason,
       errors: stepErrors,
     });
-    return config.dualCache ? undefined : result.size;
+    return {
+      failed: result.outcome === 'error',
+      size: config.dualCache ? undefined : result.size,
+    };
   } catch (err) {
     const message = toError(err).message;
     report({
@@ -525,9 +541,15 @@ export async function saveImpl(stateProvider: IStateProvider): Promise<number | 
         errors: [...stepErrors, message],
       });
     }
+    return { failed: true };
   } finally {
     setWarningTitle(undefined);
   }
+}
+
+/** Runs the save step. It returns the size of the saved archive for a single-tier save. */
+export async function saveImpl(stateProvider: IStateProvider): Promise<number | void> {
+  return (await saveStep(stateProvider)).size;
 }
 
 export async function runSave(earlyExit = true): Promise<void> {

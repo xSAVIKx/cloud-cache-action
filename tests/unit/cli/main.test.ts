@@ -13,15 +13,17 @@ import {
 } from '@jest/globals';
 import type { CiHost } from '../../../src/ci/host';
 import { State } from '../../../src/constants';
+import type { SaveStepResult } from '../../../src/core/saveImpl';
 import type { IStateProvider } from '../../../src/state';
 
 const restoreImpl = jest.fn<(state: IStateProvider, earlyExit?: boolean) => Promise<unknown>>();
-const saveImpl = jest.fn<(state: IStateProvider) => Promise<unknown>>();
+// Like the real saveStep, it resolves and reports a failed save with failed: true.
+const saveStep = jest.fn<(state: IStateProvider) => Promise<SaveStepResult>>();
 const inspectImpl = jest.fn<() => Promise<void>>();
 const pruneImpl = jest.fn<() => Promise<void>>();
 
 jest.unstable_mockModule('../../../src/core/restoreImpl', () => ({ restoreImpl }));
-jest.unstable_mockModule('../../../src/core/saveImpl', () => ({ saveImpl }));
+jest.unstable_mockModule('../../../src/core/saveImpl', () => ({ saveStep }));
 jest.unstable_mockModule('../../../src/core/inspectImpl', () => ({ inspectImpl }));
 jest.unstable_mockModule('../../../src/core/pruneImpl', () => ({ pruneImpl }));
 // The real check runs the system tar, which differs per runner OS. tarCheck.test.ts tests it.
@@ -48,9 +50,10 @@ afterAll(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 beforeEach(() => {
-  for (const mock of [restoreImpl, saveImpl, inspectImpl, pruneImpl, checkTar]) {
+  for (const mock of [restoreImpl, saveStep, inspectImpl, pruneImpl, checkTar]) {
     mock.mockReset();
   }
+  saveStep.mockResolvedValue({ failed: false });
   stdout = '';
   stderr = '';
   jest.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
@@ -77,13 +80,20 @@ describe('main', () => {
   it('cli sets the generic host before it runs a command', async () => {
     const seen: CiHost[] = [];
     let key = '';
-    for (const impl of [restoreImpl, saveImpl, inspectImpl, pruneImpl]) {
+    const record = (): void => {
+      seen.push(getHost());
+      key = getHost().input('key');
+    };
+    for (const impl of [restoreImpl, inspectImpl, pruneImpl]) {
       impl.mockImplementation(async () => {
-        seen.push(getHost());
-        key = getHost().input('key');
+        record();
         return undefined;
       });
     }
+    saveStep.mockImplementation(async () => {
+      record();
+      return { failed: false };
+    });
     process.env.CLOUD_CACHE_KEY = 'env-key';
 
     expect(await main(['restore', '--path', 'a'])).toBe(0);
@@ -98,7 +108,7 @@ describe('main', () => {
       expect(host).toBeInstanceOf(GenericHost);
     }
     expect(restoreImpl).toHaveBeenCalledWith(expect.any(FileStateProvider), false);
-    expect(saveImpl).toHaveBeenCalledWith(expect.any(FileStateProvider));
+    expect(saveStep).toHaveBeenCalledWith(expect.any(FileStateProvider));
     expect(inspectImpl).toHaveBeenCalledWith();
     expect(pruneImpl).toHaveBeenCalledWith();
   });
@@ -182,24 +192,24 @@ describe('main', () => {
     process.env.BITBUCKET_BUILD_NUMBER = '7';
     process.env.BITBUCKET_EXIT_CODE = '1';
     expect(await main(['save'])).toBe(0);
-    expect(saveImpl).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
     expect(checkTar).not.toHaveBeenCalled();
     expect(stdout + stderr).toContain('--save-on-failure');
     const lines = (stdout + stderr).split('\n').filter((l) => l.includes('--save-on-failure'));
     expect(lines).toHaveLength(1);
 
     expect(await main(['save', '--save-on-failure'])).toBe(0);
-    expect(saveImpl).toHaveBeenCalledTimes(1);
+    expect(saveStep).toHaveBeenCalledTimes(1);
   });
 
   it('saves after a passed Bitbucket step, and on the generic platform', async () => {
     process.env.BITBUCKET_BUILD_NUMBER = '7';
     process.env.BITBUCKET_EXIT_CODE = '0';
     expect(await main(['save'])).toBe(0);
-    expect(saveImpl).toHaveBeenCalledTimes(1);
+    expect(saveStep).toHaveBeenCalledTimes(1);
     process.env.BITBUCKET_EXIT_CODE = '1';
     expect(await main(['save', '--platform', 'generic'])).toBe(0);
-    expect(saveImpl).toHaveBeenCalledTimes(2);
+    expect(saveStep).toHaveBeenCalledTimes(2);
   });
 
   describe('OIDC', () => {
@@ -362,7 +372,7 @@ describe('main', () => {
       `warning: The paths c differ from the paths a, b in the state file ${stateFile}.`
     );
     expect(stderr).toContain('The state from restore wins');
-    expect(saveImpl).toHaveBeenCalledTimes(1);
+    expect(saveStep).toHaveBeenCalledTimes(1);
 
     // An env var counts as a value that the user gave.
     writeFileSync(stateFile, JSON.stringify(restored));
@@ -406,12 +416,22 @@ describe('main', () => {
     process.env.CLOUD_CACHE_REPOSITORY = 'o/r';
     const stateFile = join(dir, 'state.json');
     expect(await main(['restore', '--key', 'k1', '--path', 'p'])).toBe(0);
-    saveImpl.mockRejectedValueOnce(new Error('boom'));
-    expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(1);
+    // The real save does not throw on a failed save. It resolves with failed: true.
+    saveStep.mockResolvedValueOnce({ failed: true });
+    expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(0);
     expect(existsSync(stateFile)).toBe(true);
 
     expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(0);
     expect(existsSync(stateFile)).toBe(false);
+  });
+
+  it('save keeps the state file when save throws an unexpected error', async () => {
+    process.env.CLOUD_CACHE_REPOSITORY = 'o/r';
+    const stateFile = join(dir, 'state.json');
+    expect(await main(['restore', '--key', 'k1', '--path', 'p'])).toBe(0);
+    saveStep.mockRejectedValueOnce(new Error('boom'));
+    expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(1);
+    expect(existsSync(stateFile)).toBe(true);
   });
 
   it('save keeps the state file when a failed Bitbucket step skips save', async () => {
@@ -420,7 +440,7 @@ describe('main', () => {
     const stateFile = join(dir, 'state.json');
     writeFileSync(stateFile, JSON.stringify({ [State.CachePrimaryKey]: 'k1' }));
     expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(0);
-    expect(saveImpl).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
     expect(existsSync(stateFile)).toBe(true);
   });
 
@@ -428,9 +448,9 @@ describe('main', () => {
     const stateFile = join(dir, 'state.json');
     writeFileSync(stateFile, JSON.stringify({ [State.CachePrimaryKey]: 'k1' }));
     const seen: string[] = [];
-    saveImpl.mockImplementation(async (state) => {
+    saveStep.mockImplementation(async (state) => {
       seen.push(state.getState(State.CachePrimaryKey));
-      return undefined;
+      return { failed: false };
     });
     expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(0);
     expect(seen).toEqual(['k1']);
@@ -445,9 +465,9 @@ describe('main', () => {
     });
     expect(await main(['restore', '--key', 'k1', '--path', 'p'])).toBe(0);
     const seen: string[] = [];
-    saveImpl.mockImplementation(async (state) => {
+    saveStep.mockImplementation(async (state) => {
       seen.push(state.getState(State.CachePrimaryKey));
-      return undefined;
+      return { failed: false };
     });
     expect(await main(['save', '--key', 'k2', '--path', 'p'])).toBe(0);
     expect(seen).toEqual(['k1']);
@@ -465,9 +485,9 @@ describe('main', () => {
     expect(await main(['restore', '--key', 'k1', '--path', 'p'])).toBe(0);
     process.env.CLOUD_CACHE_WORKSPACE = join(dir, 'wa', 'sub');
     const seen: string[] = [];
-    saveImpl.mockImplementation(async (state) => {
+    saveStep.mockImplementation(async (state) => {
       seen.push(state.getState(State.CachePrimaryKey));
-      return undefined;
+      return { failed: false };
     });
     expect(await main(['save', '--key', 'k1', '--path', 'p'])).toBe(0);
     expect(seen).toEqual(['k1']);
@@ -487,9 +507,9 @@ describe('main', () => {
 
     process.env.CLOUD_CACHE_REPOSITORY = 'o/b';
     const seen: string[] = [];
-    saveImpl.mockImplementation(async (state) => {
+    saveStep.mockImplementation(async (state) => {
       seen.push(state.getState(State.CachePrimaryKey));
-      return undefined;
+      return { failed: false };
     });
     expect(await main(['save', '--key', 'projB-key', '--path', 'build'])).toBe(0);
     expect(seen).toEqual(['']);
@@ -509,7 +529,7 @@ describe('main', () => {
     expect(await main(['save', '--key', 'k', '--path', 'p'])).toBe(1);
     expect(stderr).toContain(`error: ${BUSYBOX_ERROR}`);
     expect(restoreImpl).not.toHaveBeenCalled();
-    expect(saveImpl).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
     expect(checkTar).toHaveBeenCalledTimes(2);
 
     // inspect and prune do not run tar, so they do not check it.
@@ -539,9 +559,9 @@ describe('main', () => {
       State.CacheS3ExactHit,
     ];
     let seen: string[] = [];
-    saveImpl.mockImplementation(async (state) => {
+    saveStep.mockImplementation(async (state) => {
       seen = keys.map((key) => state.getState(key));
-      return undefined;
+      return { failed: false };
     });
     const warnings = (): string[] =>
       stderr.split('\n').filter((line) => line.includes('in the state file'));
@@ -611,7 +631,7 @@ describe('main', () => {
     expect(stderr).toContain(`error: Cannot write the outputs file ${outputsFile}: `);
     expect(stderr).toContain('ENOENT');
     expect(stderr).toContain('Save did not upload the cache.');
-    expect(saveImpl).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
     expect(checkTar).not.toHaveBeenCalled();
   });
 
@@ -623,7 +643,7 @@ describe('main', () => {
     expect(stderr).toContain(`error: Cannot write the variables file ${variablesFile}: `);
     expect(stderr).toContain('ENOENT');
     expect(stderr).toContain('Save did not upload the cache.');
-    expect(saveImpl).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
   });
 
   it('save runs when the outputs file can be written', async () => {
@@ -631,7 +651,7 @@ describe('main', () => {
     expect(await main(['save', '--key', 'k', '--path', 'p', '--outputs-file', outputsFile])).toBe(
       0
     );
-    expect(saveImpl).toHaveBeenCalledTimes(1);
+    expect(saveStep).toHaveBeenCalledTimes(1);
     // The check appends nothing.
     expect(readFileSync(outputsFile, 'utf8')).toBe('');
   });
@@ -659,7 +679,7 @@ describe('main', () => {
       expect(await main([command, flag])).toBe(2);
       expect(stderr).toContain('needs the GitHub Actions cache service');
       expect(stderr).toContain('ACTIONS_CACHE_URL is not set (cache service v1)');
-      for (const impl of [restoreImpl, saveImpl, inspectImpl]) {
+      for (const impl of [restoreImpl, saveStep, inspectImpl]) {
         expect(impl).not.toHaveBeenCalled();
       }
     });
@@ -701,7 +721,7 @@ describe('main', () => {
       process.env.BITBUCKET_BUILD_NUMBER = '7';
       process.env.BITBUCKET_EXIT_CODE = '1';
       expect(await main(['save', '--dual-cache'])).toBe(0);
-      expect(saveImpl).not.toHaveBeenCalled();
+      expect(saveStep).not.toHaveBeenCalled();
     });
   });
 });

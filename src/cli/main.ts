@@ -8,7 +8,7 @@ import { gitHubCacheServiceProblem } from '../core/cacheMode';
 import { inspectImpl } from '../core/inspectImpl';
 import { pruneImpl } from '../core/pruneImpl';
 import { restoreImpl } from '../core/restoreImpl';
-import { saveImpl } from '../core/saveImpl';
+import { saveStep } from '../core/saveImpl';
 import { TRUE_VALUES } from '../utils/bool';
 import { getInputAsArray } from '../utils/inputUtils';
 import { type CliArgs, type CliRun, parseCliArgs, shortUsage, UsageError, usage } from './args';
@@ -261,10 +261,12 @@ async function runCommand(args: CliRun, state: FileStateProvider): Promise<void>
       dropForeignState(state, args.stateFile);
       warnOnStateMismatch(state, args.stateFile);
       applySaveFlags(state, args.inputs, args.stateFile);
-      await saveImpl(state);
+      const { failed } = await saveStep(state);
       // A later save must not reuse the state of this job. A failed save keeps the state, so a
       // retry of only the save step still has the state of the restore.
-      state.reset();
+      if (!failed) {
+        state.reset();
+      }
       return;
     }
     case 'inspect':
