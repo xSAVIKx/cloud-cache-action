@@ -1,0 +1,87 @@
+name: 'Round trip'
+description: 'Test helper. Saves a fixture tree, restores it, verifies it, and checks the prefix, restore-keys and path-list lookups.'
+inputs:
+  key:
+    description: 'Cache key prefix. It must be unique for each call in a job.'
+    required: true
+  streaming:
+    description: 'Value of the streaming input of the save and the restore'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - name: Build the fixture tree
+      id: fixture
+      shell: bash
+      run: node tests/support/fixtureTree.ts build "$RUNNER_TEMP/fixture.json" --large-bytes 33554432
+    - name: Save (save-only)
+      uses: ./save
+      with:
+        bucket: cloud-cache-test
+        key: ${{ inputs.key }}-v1
+        path: ${{ steps.fixture.outputs.paths }}
+        streaming: ${{ inputs.streaming }}
+        metrics-file: metrics-${{ inputs.streaming }}.jsonl
+    - name: Remove the fixture tree
+      shell: bash
+      run: node tests/support/fixtureTree.ts clear
+    - name: Restore the exact key
+      id: exact
+      uses: ./restore
+      with:
+        bucket: cloud-cache-test
+        key: ${{ inputs.key }}-v1
+        path: ${{ steps.fixture.outputs.paths }}
+        fail-on-cache-miss: true
+        streaming: ${{ inputs.streaming }}
+        metrics-file: metrics-${{ inputs.streaming }}.jsonl
+    - name: Verify the restored tree
+      shell: bash
+      run: |
+        test "${{ steps.exact.outputs.cache-hit }}" = "true"
+        node tests/support/fixtureTree.ts verify "$RUNNER_TEMP/fixture.json"
+    - name: Verify the metrics file has one line per step
+      shell: bash
+      env:
+        METRICS: metrics-${{ inputs.streaming }}.jsonl
+      run: |
+        cat "$METRICS"
+        test "$(wc -l < "$METRICS")" -eq 2
+    - name: Look up by primary-key prefix
+      id: prefix
+      uses: ./restore
+      with:
+        bucket: cloud-cache-test
+        key: ${{ inputs.key }}-v
+        path: ${{ steps.fixture.outputs.paths }}
+        lookup-only: true
+    - name: Look up by restore-keys
+      id: restore-keys
+      uses: ./restore
+      with:
+        bucket: cloud-cache-test
+        key: ${{ inputs.key }}-other
+        restore-keys: ${{ inputs.key }}-v
+        path: ${{ steps.fixture.outputs.paths }}
+        lookup-only: true
+    - name: Look up with a different path list
+      id: mismatch
+      uses: ./restore
+      with:
+        bucket: cloud-cache-test
+        key: ${{ inputs.key }}-v1
+        path: |
+          ${{ steps.fixture.outputs.paths }}
+          not-in-the-original-list
+        lookup-only: true
+    - name: Verify the lookups
+      shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        test "${{ steps.prefix.outputs.cache-hit }}" = "false"
+        test "${{ steps.prefix.outputs.cache-matched-key }}" = "$KEY-v1"
+        test "${{ steps.restore-keys.outputs.cache-hit }}" = "false"
+        test "${{ steps.restore-keys.outputs.cache-matched-key }}" = "$KEY-v1"
+        test "${{ steps.mismatch.outputs.cache-hit }}" = "false"
+        test -z "${{ steps.mismatch.outputs.cache-matched-key }}"

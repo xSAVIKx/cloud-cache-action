@@ -40,7 +40,7 @@ async function waitForS3(timeoutMs: number): Promise<void> {
     } catch {
       // Not listening yet.
     }
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 200));
   }
   throw new Error(`SeaweedFS S3 did not start within ${timeoutMs / 1000}s`);
 }

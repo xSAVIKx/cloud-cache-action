@@ -1,9 +1,9 @@
-export const id = 80;
-export const ids = [80];
-export const modules = {
+export const __webpack_esm_id__ = 312;
+export const __webpack_esm_ids__ = [312];
+export const __webpack_esm_modules__ = {
 
-/***/ 9497:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9497
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -150,10 +150,10 @@ const SemVer = __webpack_require__(1153)
 const Range = __webpack_require__(6816)
 
 
-/***/ }),
+/***/ },
 
-/***/ 6816:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 6816
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -734,10 +734,10 @@ const testSet = (set, version, options) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1153:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1153
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1091,10 +1091,10 @@ class SemVer {
 module.exports = SemVer
 
 
-/***/ }),
+/***/ },
 
-/***/ 1653:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1653
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1106,10 +1106,10 @@ const clean = (version, options) => {
 module.exports = clean
 
 
-/***/ }),
+/***/ },
 
-/***/ 48:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 48
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1167,10 +1167,10 @@ const cmp = (a, op, b, loose) => {
 module.exports = cmp
 
 
-/***/ }),
+/***/ },
 
-/***/ 4915:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 4915
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1236,10 +1236,10 @@ const coerce = (version, options) => {
 module.exports = coerce
 
 
-/***/ }),
+/***/ },
 
-/***/ 7238:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 7238
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1252,10 +1252,10 @@ const compareBuild = (a, b, loose) => {
 module.exports = compareBuild
 
 
-/***/ }),
+/***/ },
 
-/***/ 1112:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1112
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1264,10 +1264,10 @@ const compareLoose = (a, b) => compare(a, b, true)
 module.exports = compareLoose
 
 
-/***/ }),
+/***/ },
 
-/***/ 6375:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 6375
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1278,10 +1278,10 @@ const compare = (a, b, loose) =>
 module.exports = compare
 
 
-/***/ }),
+/***/ },
 
-/***/ 745:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 745
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1345,10 +1345,10 @@ const diff = (version1, version2) => {
 module.exports = diff
 
 
-/***/ }),
+/***/ },
 
-/***/ 7876:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 7876
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1357,10 +1357,10 @@ const eq = (a, b, loose) => compare(a, b, loose) === 0
 module.exports = eq
 
 
-/***/ }),
+/***/ },
 
-/***/ 4349:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 4349
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1369,10 +1369,10 @@ const gt = (a, b, loose) => compare(a, b, loose) > 0
 module.exports = gt
 
 
-/***/ }),
+/***/ },
 
-/***/ 9822:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9822
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1381,10 +1381,10 @@ const gte = (a, b, loose) => compare(a, b, loose) >= 0
 module.exports = gte
 
 
-/***/ }),
+/***/ },
 
-/***/ 2384:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 2384
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1409,10 +1409,10 @@ const inc = (version, release, options, identifier, identifierBase) => {
 module.exports = inc
 
 
-/***/ }),
+/***/ },
 
-/***/ 8602:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 8602
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1421,10 +1421,10 @@ const lt = (a, b, loose) => compare(a, b, loose) < 0
 module.exports = lt
 
 
-/***/ }),
+/***/ },
 
-/***/ 9667:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9667
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1433,10 +1433,10 @@ const lte = (a, b, loose) => compare(a, b, loose) <= 0
 module.exports = lte
 
 
-/***/ }),
+/***/ },
 
-/***/ 8433:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 8433
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1445,10 +1445,10 @@ const major = (a, loose) => new SemVer(a, loose).major
 module.exports = major
 
 
-/***/ }),
+/***/ },
 
-/***/ 5173:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 5173
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1457,10 +1457,10 @@ const minor = (a, loose) => new SemVer(a, loose).minor
 module.exports = minor
 
 
-/***/ }),
+/***/ },
 
-/***/ 6160:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 6160
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1469,10 +1469,10 @@ const neq = (a, b, loose) => compare(a, b, loose) !== 0
 module.exports = neq
 
 
-/***/ }),
+/***/ },
 
-/***/ 3055:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 3055
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1494,10 +1494,10 @@ const parse = (version, options, throwErrors = false) => {
 module.exports = parse
 
 
-/***/ }),
+/***/ },
 
-/***/ 5902:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 5902
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1506,10 +1506,10 @@ const patch = (a, loose) => new SemVer(a, loose).patch
 module.exports = patch
 
 
-/***/ }),
+/***/ },
 
-/***/ 8408:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 8408
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1521,10 +1521,10 @@ const prerelease = (version, options) => {
 module.exports = prerelease
 
 
-/***/ }),
+/***/ },
 
-/***/ 2375:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 2375
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1533,10 +1533,10 @@ const rcompare = (a, b, loose) => compare(b, a, loose)
 module.exports = rcompare
 
 
-/***/ }),
+/***/ },
 
-/***/ 8758:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 8758
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1545,10 +1545,10 @@ const rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose))
 module.exports = rsort
 
 
-/***/ }),
+/***/ },
 
-/***/ 505:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 505
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1564,10 +1564,10 @@ const satisfies = (version, range, options) => {
 module.exports = satisfies
 
 
-/***/ }),
+/***/ },
 
-/***/ 9414:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9414
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1576,10 +1576,10 @@ const sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose))
 module.exports = sort
 
 
-/***/ }),
+/***/ },
 
-/***/ 5056:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 5056
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1631,10 +1631,10 @@ const isPrerelease = (type) => {
 module.exports = truncate
 
 
-/***/ }),
+/***/ },
 
-/***/ 1750:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1750
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1646,10 +1646,10 @@ const valid = (version, options) => {
 module.exports = valid
 
 
-/***/ }),
+/***/ },
 
-/***/ 2710:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 2710
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -1746,10 +1746,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 947:
-/***/ ((module) => {
+/***/ 947
+(module) {
 
 
 
@@ -1790,10 +1790,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8277:
-/***/ ((module) => {
+/***/ 8277
+(module) {
 
 
 
@@ -1808,10 +1808,10 @@ const debug = (
 module.exports = debug
 
 
-/***/ }),
+/***/ },
 
-/***/ 1362:
-/***/ ((module) => {
+/***/ 1362
+(module) {
 
 
 
@@ -1844,10 +1844,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6829:
-/***/ ((module) => {
+/***/ 6829
+(module) {
 
 
 
@@ -1893,10 +1893,10 @@ class LRUCache {
 module.exports = LRUCache
 
 
-/***/ }),
+/***/ },
 
-/***/ 5226:
-/***/ ((module) => {
+/***/ 5226
+(module) {
 
 
 
@@ -1917,10 +1917,10 @@ const parseOptions = options => {
 module.exports = parseOptions
 
 
-/***/ }),
+/***/ },
 
-/***/ 5357:
-/***/ ((module, exports, __webpack_require__) => {
+/***/ 5357
+(module, exports, __webpack_require__) {
 
 
 
@@ -2147,10 +2147,10 @@ createToken('GTE0', '^\\s*>=\\s*0\\.0\\.0\\s*$')
 createToken('GTE0PRE', '^\\s*>=\\s*0\\.0\\.0-0\\s*$')
 
 
-/***/ }),
+/***/ },
 
-/***/ 9294:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9294
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2160,10 +2160,10 @@ const gtr = (version, range, options) => outside(version, range, '>', options)
 module.exports = gtr
 
 
-/***/ }),
+/***/ },
 
-/***/ 7427:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 7427
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2176,10 +2176,10 @@ const intersects = (r1, r2, options) => {
 module.exports = intersects
 
 
-/***/ }),
+/***/ },
 
-/***/ 1107:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1107
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2189,10 +2189,10 @@ const ltr = (version, range, options) => outside(version, range, '<', options)
 module.exports = ltr
 
 
-/***/ }),
+/***/ },
 
-/***/ 6027:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 6027
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2223,10 +2223,10 @@ const maxSatisfying = (versions, range, options) => {
 module.exports = maxSatisfying
 
 
-/***/ }),
+/***/ },
 
-/***/ 1745:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1745
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2256,10 +2256,10 @@ const minSatisfying = (versions, range, options) => {
 module.exports = minSatisfying
 
 
-/***/ }),
+/***/ },
 
-/***/ 4156:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 4156
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2326,10 +2326,10 @@ const minVersion = (range, loose) => {
 module.exports = minVersion
 
 
-/***/ }),
+/***/ },
 
-/***/ 9442:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 9442
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2415,10 +2415,10 @@ const outside = (version, range, hilo, options) => {
 module.exports = outside
 
 
-/***/ }),
+/***/ },
 
-/***/ 7178:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 7178
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2471,10 +2471,10 @@ module.exports = (versions, range, options) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5499:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 5499
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2727,10 +2727,10 @@ const lowerLT = (a, b, options) => {
 module.exports = subset
 
 
-/***/ }),
+/***/ },
 
-/***/ 2675:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 2675
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2744,10 +2744,10 @@ const toComparators = (range, options) =>
 module.exports = toComparators
 
 
-/***/ }),
+/***/ },
 
-/***/ 3319:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 3319
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 
@@ -2764,10 +2764,10 @@ const validRange = (range, options) => {
 module.exports = validRange
 
 
-/***/ }),
+/***/ },
 
-/***/ 7889:
-/***/ (function(__unused_webpack_module, exports) {
+/***/ 7889
+(__unused_webpack_module, exports) {
 
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -2821,10 +2821,10 @@ class ClientStreamingCall {
 exports.ClientStreamingCall = ClientStreamingCall;
 
 
-/***/ }),
+/***/ },
 
-/***/ 1409:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 1409
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2914,10 +2914,10 @@ class Deferred {
 exports.Deferred = Deferred;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6826:
-/***/ (function(__unused_webpack_module, exports) {
+/***/ 6826
+(__unused_webpack_module, exports) {
 
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -2970,10 +2970,10 @@ class DuplexStreamingCall {
 exports.DuplexStreamingCall = DuplexStreamingCall;
 
 
-/***/ }),
+/***/ },
 
-/***/ 4420:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 4420
+(__unused_webpack_module, exports, __webpack_require__) {
 
 var __webpack_unused_export__;
 
@@ -3016,10 +3016,10 @@ var server_call_context_1 = __webpack_require__(3352);
 __webpack_unused_export__ = ({ enumerable: true, get: function () { return server_call_context_1.ServerCallContextController; } });
 
 
-/***/ }),
+/***/ },
 
-/***/ 2496:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 2496
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3080,10 +3080,10 @@ function readServiceOption(service, extensionName, extensionType) {
 exports.readServiceOption = readServiceOption;
 
 
-/***/ }),
+/***/ },
 
-/***/ 8636:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 8636
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3123,10 +3123,10 @@ class RpcError extends Error {
 exports.RpcError = RpcError;
 
 
-/***/ }),
+/***/ },
 
-/***/ 2849:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 2849
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3204,10 +3204,10 @@ function stackDuplexStreamingInterceptors(transport, method, options) {
 exports.stackDuplexStreamingInterceptors = stackDuplexStreamingInterceptors;
 
 
-/***/ }),
+/***/ },
 
-/***/ 8576:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 8576
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3277,10 +3277,10 @@ function copy(a, into) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2726:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 2726
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3454,10 +3454,10 @@ class RpcOutputStreamController {
 exports.RpcOutputStreamController = RpcOutputStreamController;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3352:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 3352
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3521,10 +3521,10 @@ class ServerCallContextController {
 exports.ServerCallContextController = ServerCallContextController;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6173:
-/***/ (function(__unused_webpack_module, exports) {
+/***/ 6173
+(__unused_webpack_module, exports) {
 
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -3578,10 +3578,10 @@ class ServerStreamingCall {
 exports.ServerStreamingCall = ServerStreamingCall;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6892:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 6892
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3597,10 +3597,10 @@ class ServiceType {
 exports.ServiceType = ServiceType;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9122:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 9122
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -3925,10 +3925,10 @@ class TestInputStream {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9288:
-/***/ (function(__unused_webpack_module, exports) {
+/***/ 9288
+(__unused_webpack_module, exports) {
 
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -3981,10 +3981,10 @@ class UnaryCall {
 exports.UnaryCall = UnaryCall;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6221:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 6221
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4031,10 +4031,10 @@ function assertFloat32(arg) {
 exports.assertFloat32 = assertFloat32;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6335:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 6335
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4156,10 +4156,10 @@ function base64encode(bytes) {
 exports.base64encode = base64encode;
 
 
-/***/ }),
+/***/ },
 
-/***/ 4816:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 4816
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4263,10 +4263,10 @@ var WireType;
 })(WireType = exports.WireType || (exports.WireType = {}));
 
 
-/***/ }),
+/***/ },
 
-/***/ 2889:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 2889
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4453,10 +4453,10 @@ class BinaryReader {
 exports.BinaryReader = BinaryReader;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3957:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3957
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4692,10 +4692,10 @@ class BinaryWriter {
 exports.BinaryWriter = BinaryWriter;
 
 
-/***/ }),
+/***/ },
 
-/***/ 257:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 257
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4786,10 +4786,10 @@ function listEnumNumbers(enumObject) {
 exports.listEnumNumbers = listEnumNumbers;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3223:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 3223
+(__unused_webpack_module, exports) {
 
 
 // Copyright 2008 Google Inc.  All rights reserved.
@@ -5067,10 +5067,10 @@ function varint32read() {
 exports.varint32read = varint32read;
 
 
-/***/ }),
+/***/ },
 
-/***/ 8886:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 8886
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 // Public API of the protobuf-ts runtime.
@@ -5171,10 +5171,10 @@ Object.defineProperty(exports, "assertUInt32", ({ enumerable: true, get: functio
 Object.defineProperty(exports, "assertFloat32", ({ enumerable: true, get: function () { return assert_1.assertFloat32; } }));
 
 
-/***/ }),
+/***/ },
 
-/***/ 9367:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 9367
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5213,10 +5213,10 @@ function mergeJsonOptions(a, b) {
 exports.mergeJsonOptions = mergeJsonOptions;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9999:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 9999
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5245,10 +5245,10 @@ function isJsonObject(value) {
 exports.isJsonObject = isJsonObject;
 
 
-/***/ }),
+/***/ },
 
-/***/ 4073:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 4073
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5287,10 +5287,10 @@ function lowerCamelCase(snakeCase) {
 exports.lowerCamelCase = lowerCamelCase;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3785:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 3785
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5304,10 +5304,10 @@ exports.MESSAGE_TYPE = void 0;
 exports.MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
 
 
-/***/ }),
+/***/ },
 
-/***/ 5106:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 5106
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5488,10 +5488,10 @@ class MessageType {
 exports.MessageType = MessageType;
 
 
-/***/ }),
+/***/ },
 
-/***/ 8063:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 8063
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5609,10 +5609,10 @@ function getSelectedOneofValue(oneof) {
 exports.getSelectedOneofValue = getSelectedOneofValue;
 
 
-/***/ }),
+/***/ },
 
-/***/ 1753:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 1753
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5854,10 +5854,10 @@ exports.PbLong = PbLong;
 PbLong.ZERO = new PbLong(0, 0);
 
 
-/***/ }),
+/***/ },
 
-/***/ 8950:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 8950
+(__unused_webpack_module, exports) {
 
 
 // Copyright (c) 2016, Daniel Wirtz  All rights reserved.
@@ -5936,10 +5936,10 @@ function utf8read(bytes) {
 exports.utf8read = utf8read;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9611:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 9611
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6126,10 +6126,10 @@ class ReflectionBinaryReader {
 exports.ReflectionBinaryReader = ReflectionBinaryReader;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6907:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 6907
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6366,10 +6366,10 @@ class ReflectionBinaryWriter {
 exports.ReflectionBinaryWriter = ReflectionBinaryWriter;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9946:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 9946
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6387,10 +6387,10 @@ function containsMessageType(msg) {
 exports.containsMessageType = containsMessageType;
 
 
-/***/ }),
+/***/ },
 
-/***/ 5726:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 5726
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6442,10 +6442,10 @@ function reflectionCreate(type) {
 exports.reflectionCreate = reflectionCreate;
 
 
-/***/ }),
+/***/ },
 
-/***/ 4827:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 4827
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6526,10 +6526,10 @@ function repeatedMsgEq(type, a, b) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7910:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 7910
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -6691,10 +6691,10 @@ function readMessageOption(messageType, extensionName, extensionType) {
 exports.readMessageOption = readMessageOption;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6790:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 6790
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7015,10 +7015,10 @@ class ReflectionJsonReader {
 exports.ReflectionJsonReader = ReflectionJsonReader;
 
 
-/***/ }),
+/***/ },
 
-/***/ 1094:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 1094
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7252,10 +7252,10 @@ class ReflectionJsonWriter {
 exports.ReflectionJsonWriter = ReflectionJsonWriter;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3402:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3402
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7283,10 +7283,10 @@ function reflectionLongConvert(long, type) {
 exports.reflectionLongConvert = reflectionLongConvert;
 
 
-/***/ }),
+/***/ },
 
-/***/ 8044:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 8044
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7380,10 +7380,10 @@ function reflectionMergePartial(info, target, source) {
 exports.reflectionMergePartial = reflectionMergePartial;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9526:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 9526
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7424,10 +7424,10 @@ function reflectionScalarDefault(type, longType = reflection_info_1.LongType.STR
 exports.reflectionScalarDefault = reflectionScalarDefault;
 
 
-/***/ }),
+/***/ },
 
-/***/ 5167:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 5167
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -7661,10 +7661,10 @@ class ReflectionTypeCheck {
 exports.ReflectionTypeCheck = ReflectionTypeCheck;
 
 
-/***/ }),
+/***/ },
 
-/***/ 5183:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 5183
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -7733,10 +7733,10 @@ function req(url, opts = {}) {
 exports.req = req;
 //# sourceMappingURL=helpers.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8894:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 8894
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -7917,10 +7917,10 @@ class Agent extends http.Agent {
 exports.Agent = Agent;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6110:
-/***/ ((module, exports, __webpack_require__) => {
+/***/ 6110
+(module, exports, __webpack_require__) {
 
 /* eslint-env browser */
 
@@ -8196,10 +8196,10 @@ formatters.j = function (v) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 897:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 897
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 /**
@@ -8495,10 +8495,10 @@ function setup(env) {
 module.exports = setup;
 
 
-/***/ }),
+/***/ },
 
-/***/ 2830:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 2830
+(module, __unused_webpack_exports, __webpack_require__) {
 
 /**
  * Detect Electron renderer / nwjs process, which is node, but we should
@@ -8512,10 +8512,10 @@ if (typeof process === 'undefined' || process.type === 'renderer' || process.bro
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5108:
-/***/ ((module, exports, __webpack_require__) => {
+/***/ 5108
+(module, exports, __webpack_require__) {
 
 /**
  * Module dependencies.
@@ -8782,10 +8782,10 @@ formatters.O = function (v) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 3813:
-/***/ ((module) => {
+/***/ 3813
+(module) {
 
 
 
@@ -8797,10 +8797,10 @@ module.exports = (flag, argv = process.argv) => {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 1970:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 1970
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -8951,10 +8951,10 @@ function omit(obj, ...keys) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3669:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 3669
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -9137,10 +9137,10 @@ function omit(obj, ...keys) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7943:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 7943
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __importDefault = (this && this.__importDefault) || function (mod) {
@@ -9244,10 +9244,10 @@ function parseProxyResponse(socket) {
 exports.parseProxyResponse = parseProxyResponse;
 //# sourceMappingURL=parse-proxy-response.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 744:
-/***/ ((module) => {
+/***/ 744
+(module) {
 
 /**
  * Helpers.
@@ -9413,10 +9413,10 @@ function plural(ms, msAbs, n, name) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1450:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 1450
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 const os = __webpack_require__(857);
@@ -9555,10 +9555,10 @@ module.exports = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 30:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 30
+(__unused_webpack_module, exports) {
 
 var __webpack_unused_export__;
 
@@ -9574,10 +9574,10 @@ exports.w = {
 };
 //# sourceMappingURL=state-cjs.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 9437:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 9437
+(__unused_webpack_module, exports) {
 
 var __webpack_unused_export__;
 
@@ -9595,10 +9595,10 @@ exports.w = {
 };
 //# sourceMappingURL=state-cjs.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8658:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 8658
+(module, __unused_webpack_exports, __webpack_require__) {
 
 // This file exists as a CommonJS module to read the version from package.json.
 // In an ESM package, using `require()` directly in .ts files requires disabling
@@ -9609,10 +9609,10 @@ const packageJson = __webpack_require__(4012)
 module.exports = { version: packageJson.version }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6080:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 9312
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -9811,22 +9811,22 @@ __webpack_require__.d(mappers_namespaceObject, {
 // EXTERNAL MODULE: ./node_modules/@actions/core/lib/core.js + 7 modules
 var core = __webpack_require__(3838);
 // EXTERNAL MODULE: external "path"
-var external_path_ = __webpack_require__(6928);
-// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 3 modules
-var exec = __webpack_require__(7187);
+var external_path_ = __webpack_require__(2521);
+// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js + 4 modules
+var exec = __webpack_require__(6191);
 // EXTERNAL MODULE: ./node_modules/@actions/glob/lib/glob.js + 17 modules
 var glob = __webpack_require__(2377);
 // EXTERNAL MODULE: ./node_modules/@actions/io/lib/io.js
 var io = __webpack_require__(8701);
 // EXTERNAL MODULE: external "crypto"
-var external_crypto_ = __webpack_require__(6982);
+var external_crypto_ = __webpack_require__(7823);
 // EXTERNAL MODULE: external "fs"
-var external_fs_ = __webpack_require__(9896);
+var external_fs_ = __webpack_require__(4421);
 // EXTERNAL MODULE: ./node_modules/@actions/cache/node_modules/semver/index.js
 var semver = __webpack_require__(2710);
 // EXTERNAL MODULE: external "util"
-var external_util_ = __webpack_require__(9023);
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/constants.js
+var external_util_ = __webpack_require__(5578);
+;// ./node_modules/@actions/cache/lib/internal/constants.js
 var CacheFilename;
 (function (CacheFilename) {
     CacheFilename["Gzip"] = "cache.tgz";
@@ -9865,7 +9865,7 @@ const CacheFileSizeLimit = 10 * Math.pow(1024, 3); // 10GiB per repository
 // Shared so cache.ts and cacheHttpClient.ts match the same contract value.
 const CacheReadDeniedMessagePrefix = 'cache read denied:';
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/cacheUtils.js
+;// ./node_modules/@actions/cache/lib/internal/cacheUtils.js
 var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -10045,13 +10045,13 @@ function getRuntimeToken() {
     return token;
 }
 //# sourceMappingURL=cacheUtils.js.map
-// EXTERNAL MODULE: ./node_modules/@actions/http-client/lib/index.js + 1 modules
-var lib = __webpack_require__(4942);
+// EXTERNAL MODULE: ./node_modules/@actions/http-client/lib/index.js + 3 modules
+var lib = __webpack_require__(6735);
 // EXTERNAL MODULE: ./node_modules/@actions/http-client/lib/auth.js
 var auth = __webpack_require__(2145);
 // EXTERNAL MODULE: external "url"
-var external_url_ = __webpack_require__(7016);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/abort-controller/AbortError.js
+var external_url_ = __webpack_require__(6887);
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/abort-controller/AbortError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -10091,22 +10091,23 @@ class AbortError extends Error {
 }
 //# sourceMappingURL=AbortError.js.map
 // EXTERNAL MODULE: external "node:os"
-var external_node_os_ = __webpack_require__(8161);
+var external_node_os_ = __webpack_require__(6674);
 // EXTERNAL MODULE: external "node:util"
-var external_node_util_ = __webpack_require__(7975);
+var external_node_util_ = __webpack_require__(4472);
 // EXTERNAL MODULE: external "node:process"
-var external_node_process_ = __webpack_require__(1708);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/log.js
+var external_node_process_ = __webpack_require__(7721);
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
 
 function log(message, ...args) {
-    external_node_process_.stderr.write(`${external_node_util_.format(message, ...args)}${external_node_os_.EOL}`);
+    external_node_process_["default"].stderr.write(`${external_node_util_["default"].format(message, ...args)}${external_node_os_.EOL}`);
 }
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/env.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/env.js
+/* unused harmony import specifier */ var env_process;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10116,15 +10117,15 @@ function log(message, ...args) {
  * @internal
  */
 function getEnvironmentVariable(name) {
-    return external_node_process_.env[name];
+    return external_node_process_["default"].env[name];
 }
 /**
  * Emits a Node.js process warning.
  *
  * @internal
  */
-function env_emitNodeWarning(warning) {
-    process.emitWarning(warning);
+function emitNodeWarning(warning) {
+    env_process.emitWarning(warning);
 }
 /**
  * A constant that indicates whether the environment the code is running is a Web Browser.
@@ -10137,15 +10138,15 @@ const isWebWorker = false;
 /**
  * A constant that indicates whether the environment the code is running is Deno.
  */
-const isDeno = typeof external_node_process_.versions.deno === "string" && external_node_process_.versions.deno.length > 0;
+const isDeno = typeof external_node_process_["default"].versions.deno === "string" && external_node_process_["default"].versions.deno.length > 0;
 /**
  * A constant that indicates whether the environment the code is running is Bun.sh.
  */
-const isBun = typeof external_node_process_.versions.bun === "string" && external_node_process_.versions.bun.length > 0;
+const isBun = typeof external_node_process_["default"].versions.bun === "string" && external_node_process_["default"].versions.bun.length > 0;
 /**
  * A constant that indicates whether the environment the code is running is a Node.js compatible environment.
  */
-const env_isNodeLike = true;
+const isNodeLike = true;
 /**
  * A constant that indicates whether the environment the code is running is Node.JS.
  */
@@ -10155,7 +10156,7 @@ const isNodeRuntime = !isBun && !isDeno;
  */
 const isReactNative = false;
 //# sourceMappingURL=env.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/debug.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/debug.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10342,7 +10343,7 @@ function extend(namespace) {
 }
 /* harmony default export */ const debug = (debugObj);
 //# sourceMappingURL=debug.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/logger.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/logger.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10468,7 +10469,7 @@ function createClientLogger(namespace) {
     return context.createClientLogger(namespace);
 }
 //# sourceMappingURL=logger.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/httpHeaders.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/httpHeaders.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function normalizeName(name) {
@@ -10564,11 +10565,11 @@ class HttpHeadersImpl {
  * Creates an object that satisfies the `HttpHeaders` interface.
  * @param rawHeaders - A simple object representing initial headers
  */
-function httpHeaders_createHttpHeaders(rawHeaders) {
+function createHttpHeaders(rawHeaders) {
     return new HttpHeadersImpl(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/uuidUtils.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/uuidUtils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -10580,7 +10581,7 @@ function randomUUID() {
     return globalThis.crypto.randomUUID();
 }
 //# sourceMappingURL=uuidUtils.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/pipelineRequest.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/pipelineRequest.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10608,7 +10609,7 @@ class PipelineRequestImpl {
     constructor(options) {
         this.url = options.url;
         this.body = options.body;
-        this.headers = options.headers ?? httpHeaders_createHttpHeaders();
+        this.headers = options.headers ?? createHttpHeaders();
         this.method = options.method ?? "GET";
         this.timeout = options.timeout ?? 0;
         this.multipartBody = options.multipartBody;
@@ -10632,11 +10633,11 @@ class PipelineRequestImpl {
  * This method is to allow for the easy setting of default values and not required.
  * @param options - The options to create the request with.
  */
-function pipelineRequest_createPipelineRequest(options) {
+function createPipelineRequest(options) {
     return new PipelineRequestImpl(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/pipeline.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const ValidPhaseNames = new Set(["Deserialize", "Serialize", "Retry", "Sign"]);
@@ -10895,11 +10896,11 @@ class HttpPipeline {
  * Creates a totally empty pipeline.
  * Useful for testing or creating a custom one.
  */
-function pipeline_createEmptyPipeline() {
+function createEmptyPipeline() {
     return HttpPipeline.create();
 }
 //# sourceMappingURL=pipeline.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/object.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/object.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -10914,7 +10915,7 @@ function isObject(input) {
         !(input instanceof Date));
 }
 //# sourceMappingURL=object.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/error.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/error.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10922,7 +10923,7 @@ function isObject(input) {
  * Typeguard for an error object shape (has name and message)
  * @param e - Something caught by a catch clause.
  */
-function error_isError(e) {
+function isError(e) {
     if (isObject(e)) {
         const hasName = typeof e.name === "string";
         const hasMessage = typeof e.message === "string";
@@ -10931,13 +10932,13 @@ function error_isError(e) {
     return false;
 }
 //# sourceMappingURL=error.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/inspect.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/inspect.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const custom = external_node_util_.inspect.custom;
 //# sourceMappingURL=inspect.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/sanitizer.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/sanitizer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -10988,7 +10989,7 @@ const defaultAllowedQueryParameters = ["api-version"];
 /**
  * A utility class to sanitize objects for logging.
  */
-class sanitizer_Sanitizer {
+class Sanitizer {
     allowedHeaderNames;
     allowedQueryParameters;
     constructor({ additionalAllowedHeaderNames: allowedHeaderNames = [], additionalAllowedQueryParameters: allowedQueryParameters = [], } = {}) {
@@ -11093,17 +11094,17 @@ class sanitizer_Sanitizer {
     }
 }
 //# sourceMappingURL=sanitizer.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/restError.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
 
-const errorSanitizer = new sanitizer_Sanitizer();
+const errorSanitizer = new Sanitizer();
 /**
  * A custom error type for failed pipeline requests.
  */
-class restError_RestError extends Error {
+class RestError extends Error {
     /**
      * Something went wrong when making the request.
      * This means the actual request failed for some reason,
@@ -11169,35 +11170,35 @@ class restError_RestError extends Error {
             },
             enumerable: false,
         });
-        Object.setPrototypeOf(this, restError_RestError.prototype);
+        Object.setPrototypeOf(this, RestError.prototype);
     }
 }
 /**
  * Typeguard for RestError
  * @param e - Something caught by a catch clause.
  */
-function restError_isRestError(e) {
-    if (e instanceof restError_RestError) {
+function isRestError(e) {
+    if (e instanceof RestError) {
         return true;
     }
-    return error_isError(e) && e.name === "RestError";
+    return isError(e) && e.name === "RestError";
 }
 //# sourceMappingURL=restError.js.map
 // EXTERNAL MODULE: external "node:http"
-var external_node_http_ = __webpack_require__(7067);
+var external_node_http_ = __webpack_require__(9316);
 // EXTERNAL MODULE: external "node:https"
-var external_node_https_ = __webpack_require__(4708);
+var external_node_https_ = __webpack_require__(965);
 // EXTERNAL MODULE: external "node:zlib"
-var external_node_zlib_ = __webpack_require__(8522);
+var external_node_zlib_ = __webpack_require__(5713);
 // EXTERNAL MODULE: external "node:stream"
-var external_node_stream_ = __webpack_require__(7075);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/log.js
+var external_node_stream_ = __webpack_require__(9068);
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const log_logger = createClientLogger("ts-http-runtime");
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/nodeHttpClient.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/nodeHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11210,7 +11211,7 @@ const log_logger = createClientLogger("ts-http-runtime");
 
 
 const DEFAULT_TLS_SETTINGS = {};
-function nodeHttpClient_isReadableStream(body) {
+function isReadableStream(body) {
     return body && typeof body.pipe === "function";
 }
 function isStreamComplete(stream) {
@@ -11280,7 +11281,7 @@ class NodeHttpClient {
         let timeoutId;
         if (request.timeout > 0) {
             timeoutId = setTimeout(() => {
-                const sanitizer = new sanitizer_Sanitizer();
+                const sanitizer = new Sanitizer();
                 log_logger.info(`request to '${sanitizer.sanitizeUrl(request.url)}' timed out. canceling...`);
                 abortController.abort();
             }, request.timeout);
@@ -11302,7 +11303,7 @@ class NodeHttpClient {
                 uploadReportStream.on("error", (e) => {
                     log_logger.error("Error in upload progress", e);
                 });
-                if (nodeHttpClient_isReadableStream(body)) {
+                if (isReadableStream(body)) {
                     body.pipe(uploadReportStream);
                 }
                 else {
@@ -11354,11 +11355,11 @@ class NodeHttpClient {
             // clean up event listener
             if (request.abortSignal && abortListener) {
                 let uploadStreamDone = Promise.resolve();
-                if (nodeHttpClient_isReadableStream(body)) {
+                if (isReadableStream(body)) {
                     uploadStreamDone = isStreamComplete(body);
                 }
                 let downloadStreamDone = Promise.resolve();
-                if (nodeHttpClient_isReadableStream(responseStream)) {
+                if (isReadableStream(responseStream)) {
                     downloadStreamDone = isStreamComplete(responseStream);
                 }
                 Promise.all([uploadStreamDone, downloadStreamDone])
@@ -11391,16 +11392,16 @@ class NodeHttpClient {
             ...request.requestOverrides,
         };
         return new Promise((resolve, reject) => {
-            const req = isInsecure ? external_node_http_.request(options, resolve) : external_node_https_.request(options, resolve);
+            const req = isInsecure ? external_node_http_["default"].request(options, resolve) : external_node_https_["default"].request(options, resolve);
             req.once("error", (err) => {
-                reject(new restError_RestError(err.message, { code: err.code ?? restError_RestError.REQUEST_SEND_ERROR, request }));
+                reject(new RestError(err.message, { code: err.code ?? RestError.REQUEST_SEND_ERROR, request }));
             });
             abortController.signal.addEventListener("abort", () => {
                 const abortError = new AbortError("The operation was aborted. Rejecting from abort signal callback while making request.");
                 req.destroy(abortError);
                 reject(abortError);
             });
-            if (body && nodeHttpClient_isReadableStream(body)) {
+            if (body && isReadableStream(body)) {
                 body.pipe(req);
             }
             else if (body) {
@@ -11414,7 +11415,7 @@ class NodeHttpClient {
                 }
                 else {
                     log_logger.error("Unrecognized body type", body);
-                    reject(new restError_RestError("Unrecognized body type"));
+                    reject(new RestError("Unrecognized body type"));
                 }
             }
             else {
@@ -11429,11 +11430,11 @@ class NodeHttpClient {
         if (isInsecure) {
             if (disableKeepAlive) {
                 // keepAlive:false is the default so we don't need a custom Agent
-                return external_node_http_.globalAgent;
+                return external_node_http_["default"].globalAgent;
             }
             if (!this.cachedHttpAgent) {
                 // If there is no cached agent create a new one and cache it.
-                this.cachedHttpAgent = new external_node_http_.Agent({ keepAlive: true });
+                this.cachedHttpAgent = new external_node_http_["default"].Agent({ keepAlive: true });
             }
             return this.cachedHttpAgent;
         }
@@ -11441,7 +11442,7 @@ class NodeHttpClient {
             if (disableKeepAlive && !request.tlsSettings) {
                 // When there are no tlsSettings and keepAlive is false
                 // we don't need a custom agent
-                return external_node_https_.globalAgent;
+                return external_node_https_["default"].globalAgent;
             }
             // We use the tlsSettings to index cached clients
             const tlsSettings = request.tlsSettings ?? DEFAULT_TLS_SETTINGS;
@@ -11452,7 +11453,7 @@ class NodeHttpClient {
                 return agent;
             }
             log_logger.info("No cached TLS Agent exist, creating a new Agent");
-            agent = new external_node_https_.Agent({
+            agent = new external_node_https_["default"].Agent({
                 // keepAlive is true if disableKeepAlive is false.
                 keepAlive: !disableKeepAlive,
                 // Since we are spreading, if no tslSettings were provided, nothing is added to the agent options.
@@ -11464,7 +11465,7 @@ class NodeHttpClient {
     }
 }
 function getResponseHeaders(res) {
-    const headers = httpHeaders_createHttpHeaders();
+    const headers = createHttpHeaders();
     for (const header of Object.keys(res.headers)) {
         const value = res.headers[header];
         if (Array.isArray(value)) {
@@ -11481,12 +11482,12 @@ function getResponseHeaders(res) {
 function getDecodedResponseStream(stream, headers) {
     const contentEncoding = headers.get("Content-Encoding");
     if (contentEncoding === "gzip") {
-        const unzip = external_node_zlib_.createGunzip();
+        const unzip = external_node_zlib_["default"].createGunzip();
         stream.pipe(unzip);
         return unzip;
     }
     else if (contentEncoding === "deflate") {
-        const inflate = external_node_zlib_.createInflate();
+        const inflate = external_node_zlib_["default"].createInflate();
         stream.pipe(inflate);
         return inflate;
     }
@@ -11511,8 +11512,8 @@ function streamToText(stream) {
                 reject(e);
             }
             else {
-                reject(new restError_RestError(`Error reading response as text: ${e.message}`, {
-                    code: restError_RestError.PARSE_ERROR,
+                reject(new RestError(`Error reading response as text: ${e.message}`, {
+                    code: RestError.PARSE_ERROR,
                 }));
             }
         });
@@ -11526,7 +11527,7 @@ function getBodyLength(body) {
     else if (Buffer.isBuffer(body)) {
         return body.length;
     }
-    else if (nodeHttpClient_isReadableStream(body)) {
+    else if (isReadableStream(body)) {
         return null;
     }
     else if (isArrayBuffer(body)) {
@@ -11547,18 +11548,18 @@ function createNodeHttpClient() {
     return new NodeHttpClient();
 }
 //# sourceMappingURL=nodeHttpClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/defaultHttpClient.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Create the correct HttpClient for the current environment.
  */
-function defaultHttpClient_createDefaultHttpClient() {
+function createDefaultHttpClient() {
     return createNodeHttpClient();
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/logPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/logPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11571,9 +11572,9 @@ const logPolicyName = "logPolicy";
  * A policy that logs all requests and responses.
  * @param options - Options to configure logPolicy.
  */
-function logPolicy_logPolicy(options = {}) {
+function logPolicy(options = {}) {
     const logger = options.logger ?? log_logger.info;
-    const sanitizer = new sanitizer_Sanitizer({
+    const sanitizer = new Sanitizer({
         additionalAllowedHeaderNames: options.additionalAllowedHeaderNames,
         additionalAllowedQueryParameters: options.additionalAllowedQueryParameters,
     });
@@ -11592,7 +11593,9 @@ function logPolicy_logPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=logPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgentPlatform.js
+/* unused harmony import specifier */ var os;
+/* unused harmony import specifier */ var userAgentPlatform_process;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11606,22 +11609,24 @@ function getHeaderName() {
 /**
  * @internal
  */
-async function userAgentPlatform_setPlatformSpecificData(map) {
-    if (process && process.versions) {
+async function setPlatformSpecificData(map) {
+    if (userAgentPlatform_process && userAgentPlatform_process.versions) {
         const osInfo = `${os.type()} ${os.release()}; ${os.arch()}`;
-        if (process.versions.bun) {
-            map.set("Bun", `${process.versions.bun} (${osInfo})`);
+        if (userAgentPlatform_process.versions.bun) {
+            map.set("Bun", `${userAgentPlatform_process.versions.bun} (${osInfo})`);
         }
-        else if (process.versions.deno) {
-            map.set("Deno", `${process.versions.deno} (${osInfo})`);
+        else if (userAgentPlatform_process.versions.deno) {
+            map.set("Deno", `${userAgentPlatform_process.versions.deno} (${osInfo})`);
         }
-        else if (process.versions.node) {
-            map.set("Node", `${process.versions.node} (${osInfo})`);
+        else if (userAgentPlatform_process.versions.node) {
+            map.set("Node", `${userAgentPlatform_process.versions.node} (${osInfo})`);
         }
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgent.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgent.js
+/* unused harmony import specifier */ var userAgent_setPlatformSpecificData;
+/* unused harmony import specifier */ var SDK_VERSION;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11644,16 +11649,17 @@ function getUserAgentHeaderName() {
 /**
  * @internal
  */
-async function userAgent_getUserAgentValue(prefix) {
+async function getUserAgentValue(prefix) {
     const runtimeInfo = new Map();
     runtimeInfo.set("ts-http-runtime", SDK_VERSION);
-    await setPlatformSpecificData(runtimeInfo);
+    await userAgent_setPlatformSpecificData(runtimeInfo);
     const defaultAgent = getUserAgentString(runtimeInfo);
     const userAgentValue = prefix ? `${prefix} ${defaultAgent}` : defaultAgent;
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/userAgentPolicy.js
+/* unused harmony import specifier */ var userAgentPolicy_getUserAgentValue;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11667,8 +11673,8 @@ const userAgentPolicyName = "userAgentPolicy";
  * the library version.
  * @param options - Options to customize the user agent value.
  */
-function userAgentPolicy_userAgentPolicy(options = {}) {
-    const userAgentValue = getUserAgentValue(options.userAgentPrefix);
+function userAgentPolicy(options = {}) {
+    const userAgentValue = userAgentPolicy_getUserAgentValue(options.userAgentPrefix);
     return {
         name: userAgentPolicyName,
         async sendRequest(request, next) {
@@ -11680,7 +11686,7 @@ function userAgentPolicy_userAgentPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=userAgentPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/random.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/random.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -11702,7 +11708,7 @@ function getRandomIntegerInclusive(min, max) {
     return offset + min;
 }
 //# sourceMappingURL=random.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/delay.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/delay.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11723,7 +11729,7 @@ function calculateRetryDelay(retryAttempt, config) {
     return { retryAfterInMs };
 }
 //# sourceMappingURL=delay.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/helpers.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/helpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11737,7 +11743,7 @@ const StandardAbortMessage = "The operation was aborted.";
  *                  - abortErrorMsg - The abort error message associated with containing operation.
  * @returns Resolved promise
  */
-function helpers_delay(delayInMs, value, options) {
+function delay(delayInMs, value, options) {
     return new Promise((resolve, reject) => {
         let timer = undefined;
         let onAborted = undefined;
@@ -11782,7 +11788,7 @@ function parseHeaderValueAsNumber(response, headerName) {
     return valueAsNum;
 }
 //# sourceMappingURL=helpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/throttlingRetryStrategy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/throttlingRetryStrategy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11842,7 +11848,7 @@ function getRetryAfterInMs(response) {
 function isThrottlingRetryResponse(response) {
     return Number.isFinite(getRetryAfterInMs(response));
 }
-function throttlingRetryStrategy_throttlingRetryStrategy() {
+function throttlingRetryStrategy() {
     return {
         name: "throttlingRetryStrategy",
         retry({ response }) {
@@ -11857,7 +11863,7 @@ function throttlingRetryStrategy_throttlingRetryStrategy() {
     };
 }
 //# sourceMappingURL=throttlingRetryStrategy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/exponentialRetryStrategy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/exponentialRetryStrategy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11870,7 +11876,7 @@ const DEFAULT_CLIENT_MAX_RETRY_INTERVAL = 1000 * 64;
  * - When there are errors in the underlying transport layer (e.g. DNS lookup failures).
  * - Or otherwise if the outgoing request fails (408, greater or equal than 500, except for 501 and 505).
  */
-function exponentialRetryStrategy_exponentialRetryStrategy(options = {}) {
+function exponentialRetryStrategy(options = {}) {
     const retryInterval = options.retryDelayInMs ?? DEFAULT_CLIENT_RETRY_INTERVAL;
     const maxRetryInterval = options.maxRetryDelayInMs ?? DEFAULT_CLIENT_MAX_RETRY_INTERVAL;
     return {
@@ -11921,13 +11927,13 @@ function isSystemError(err) {
         err.code === "ENOTFOUND");
 }
 //# sourceMappingURL=exponentialRetryStrategy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/constants.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const constants_SDK_VERSION = "0.3.9";
-const constants_DEFAULT_RETRY_POLICY_COUNT = 3;
+const DEFAULT_RETRY_POLICY_COUNT = 3;
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/retryPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/retryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -11943,7 +11949,7 @@ const retryPolicyName = "retryPolicy";
 /**
  * retryPolicy is a generic policy to enable retrying requests when certain conditions are met
  */
-function retryPolicy_retryPolicy(strategies, options = { maxRetries: constants_DEFAULT_RETRY_POLICY_COUNT }) {
+function retryPolicy(strategies, options = { maxRetries: DEFAULT_RETRY_POLICY_COUNT }) {
     const logger = options.logger || retryPolicyLogger;
     return {
         name: retryPolicyName,
@@ -11964,7 +11970,7 @@ function retryPolicy_retryPolicy(strategies, options = { maxRetries: constants_D
                     // RestErrors are valid targets for the retry strategies.
                     // If none of the retry strategies can work with them, they will be thrown later in this policy.
                     // If the received error is not a RestError, it is immediately thrown.
-                    if (!restError_isRestError(e)) {
+                    if (!isRestError(e)) {
                         throw e;
                     }
                     responseError = e;
@@ -11975,7 +11981,7 @@ function retryPolicy_retryPolicy(strategies, options = { maxRetries: constants_D
                     const abortError = new AbortError();
                     throw abortError;
                 }
-                if (retryCount >= (options.maxRetries ?? constants_DEFAULT_RETRY_POLICY_COUNT)) {
+                if (retryCount >= (options.maxRetries ?? DEFAULT_RETRY_POLICY_COUNT)) {
                     logger.info(`Retry ${retryCount}: Maximum retries reached. Returning the last received response, or throwing the last received error.`);
                     if (responseError) {
                         throw responseError;
@@ -12007,7 +12013,7 @@ function retryPolicy_retryPolicy(strategies, options = { maxRetries: constants_D
                     }
                     if (retryAfterInMs || retryAfterInMs === 0) {
                         strategyLogger.info(`Retry ${retryCount}: Retry strategy ${strategy.name} retries after ${retryAfterInMs}`);
-                        await helpers_delay(retryAfterInMs, undefined, { abortSignal: request.abortSignal });
+                        await delay(retryAfterInMs, undefined, { abortSignal: request.abortSignal });
                         continue retryRequest;
                     }
                     if (redirectTo) {
@@ -12032,7 +12038,7 @@ function retryPolicy_retryPolicy(strategies, options = { maxRetries: constants_D
     };
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/defaultRetryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12049,16 +12055,16 @@ const defaultRetryPolicyName = "defaultRetryPolicy";
  * - When there are errors in the underlying transport layer (e.g. DNS lookup failures).
  * - Or otherwise if the outgoing request fails, it will retry with an exponentially increasing delay.
  */
-function defaultRetryPolicy_defaultRetryPolicy(options = {}) {
+function defaultRetryPolicy(options = {}) {
     return {
         name: defaultRetryPolicyName,
-        sendRequest: retryPolicy_retryPolicy([throttlingRetryStrategy_throttlingRetryStrategy(), exponentialRetryStrategy_exponentialRetryStrategy(options)], {
-            maxRetries: options.maxRetries ?? constants_DEFAULT_RETRY_POLICY_COUNT,
+        sendRequest: retryPolicy([throttlingRetryStrategy(), exponentialRetryStrategy(options)], {
+            maxRetries: options.maxRetries ?? DEFAULT_RETRY_POLICY_COUNT,
         }).sendRequest,
     };
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -12067,7 +12073,7 @@ function defaultRetryPolicy_defaultRetryPolicy(options = {}) {
  * @param format - the format we use to encode the byte
  * @returns a string of the encoded string
  */
-function bytesEncoding_uint8ArrayToString(bytes, format) {
+function uint8ArrayToString(bytes, format) {
     return Buffer.from(bytes).toString(format);
 }
 /**
@@ -12076,11 +12082,11 @@ function bytesEncoding_uint8ArrayToString(bytes, format) {
  * @param format - the format we use to decode the value
  * @returns a uint8array
  */
-function bytesEncoding_stringToUint8Array(value, format) {
+function stringToUint8Array(value, format) {
     return Buffer.from(value, format);
 }
 //# sourceMappingURL=bytesEncoding.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/formData.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/formData.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -12107,7 +12113,7 @@ function convertBodyToFormDataMap(body) {
     return undefined;
 }
 //# sourceMappingURL=formData.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/formDataPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12120,7 +12126,7 @@ const formDataPolicyName = "formDataPolicy";
 /**
  * A policy that encodes FormData on the request into the body.
  */
-function formDataPolicy_formDataPolicy() {
+function formDataPolicy() {
     return {
         name: formDataPolicyName,
         async sendRequest(request, next) {
@@ -12171,10 +12177,10 @@ async function prepareFormData(formData, request) {
         for (const value of Array.isArray(values) ? values : [values]) {
             if (typeof value === "string") {
                 parts.push({
-                    headers: httpHeaders_createHttpHeaders({
+                    headers: createHttpHeaders({
                         "Content-Disposition": `form-data; name="${fieldName}"`,
                     }),
-                    body: bytesEncoding_stringToUint8Array(value, "utf-8"),
+                    body: stringToUint8Array(value, "utf-8"),
                 });
             }
             else if (value === undefined || value === null || typeof value !== "object") {
@@ -12183,7 +12189,7 @@ async function prepareFormData(formData, request) {
             else {
                 // using || instead of ?? here since if value.name is empty we should create a file name
                 const fileName = value.name || "blob";
-                const headers = httpHeaders_createHttpHeaders();
+                const headers = createHttpHeaders();
                 headers.set("Content-Disposition", `form-data; name="${fieldName}"; filename="${fileName}"`);
                 // again, || is used since an empty value.type means the content type is unset
                 headers.set("Content-Type", value.type || "application/octet-stream");
@@ -12201,7 +12207,7 @@ async function prepareFormData(formData, request) {
 var dist = __webpack_require__(3669);
 // EXTERNAL MODULE: ./node_modules/http-proxy-agent/dist/index.js
 var http_proxy_agent_dist = __webpack_require__(1970);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/proxyPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/proxyPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12367,7 +12373,7 @@ function setProxyAgentOnRequest(request, cachedAgents, proxyUrl) {
  * @param proxySettings - ProxySettings to use on each request.
  * @param options - additional settings, for example, custom NO_PROXY patterns
  */
-function proxyPolicy_proxyPolicy(proxySettings, options) {
+function proxyPolicy(proxySettings, options) {
     if (!noProxyListLoaded) {
         globalNoProxyList.push(...loadNoProxy());
     }
@@ -12391,7 +12397,7 @@ function proxyPolicy_proxyPolicy(proxySettings, options) {
     };
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/redirectPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12409,7 +12415,7 @@ const allowedRedirect = ["GET", "HEAD"];
  * In the browser, this policy is not used.
  * @param options - Options to control policy behavior.
  */
-function redirectPolicy_redirectPolicy(options = {}) {
+function redirectPolicy(options = {}) {
     const { maxRetries = 20, allowCrossOriginRedirects = false } = options;
     return {
         name: redirectPolicyName,
@@ -12453,7 +12459,12 @@ async function handleRedirect(next, response, maxRetries, allowCrossOriginRedire
     return response;
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/platformPolicies.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/platformPolicies.js
+/* unused harmony import specifier */ var agentPolicy;
+/* unused harmony import specifier */ var tlsPolicy;
+/* unused harmony import specifier */ var platformPolicies_proxyPolicy;
+/* unused harmony import specifier */ var decompressResponsePolicy;
+/* unused harmony import specifier */ var platformPolicies_redirectPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12470,23 +12481,24 @@ async function handleRedirect(next, response, maxRetries, allowCrossOriginRedire
  *
  * @internal
  */
-function platformPolicies_addPlatformPolicies(pipeline, options) {
+function addPlatformPolicies(pipeline, options) {
     if (options.agent) {
         pipeline.addPolicy(agentPolicy(options.agent));
     }
     if (options.tlsOptions) {
         pipeline.addPolicy(tlsPolicy(options.tlsOptions));
     }
-    pipeline.addPolicy(proxyPolicy(options.proxyOptions));
+    pipeline.addPolicy(platformPolicies_proxyPolicy(options.proxyOptions));
     pipeline.addPolicy(decompressResponsePolicy());
     // Both XHR and Fetch expect to handle redirects automatically,
     // so this only takes effect on Node.
-    pipeline.addPolicy(redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
+    pipeline.addPolicy(platformPolicies_redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
 }
 //# sourceMappingURL=platformPolicies.js.map
 // EXTERNAL MODULE: external "stream"
-var external_stream_ = __webpack_require__(2203);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards-node.js
+var external_stream_ = __webpack_require__(702);
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards-node.js
+/* unused harmony import specifier */ var Readable;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12495,7 +12507,7 @@ var external_stream_ = __webpack_require__(2203);
  *
  * @internal
  */
-function typeGuards_node_isNodeReadableStream(x) {
+function isNodeReadableStream(x) {
     return x instanceof Readable;
 }
 /**
@@ -12503,16 +12515,18 @@ function typeGuards_node_isNodeReadableStream(x) {
  *
  * @internal
  */
-function typeGuards_node_isWebReadableStream(x) {
+function isWebReadableStream(x) {
     return x instanceof ReadableStream;
 }
 //# sourceMappingURL=typeGuards-node.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards.js
+/* unused harmony import specifier */ var typeGuards_isNodeReadableStream;
+/* unused harmony import specifier */ var typeGuards_isWebReadableStream;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
-function typeGuards_isBinaryBody(body) {
+function isBinaryBody(body) {
     return (body !== undefined &&
         (body instanceof Uint8Array ||
             typeGuards_isReadableStream(body) ||
@@ -12520,13 +12534,13 @@ function typeGuards_isBinaryBody(body) {
             body instanceof Blob));
 }
 function typeGuards_isReadableStream(x) {
-    return isNodeReadableStream(x) || isWebReadableStream(x);
+    return typeGuards_isNodeReadableStream(x) || typeGuards_isWebReadableStream(x);
 }
-function typeGuards_isBlob(x) {
+function isBlob(x) {
     return x instanceof Blob;
 }
 //# sourceMappingURL=typeGuards.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/concat.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/concat.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12567,7 +12581,7 @@ function toStream(source) {
     if (source instanceof Uint8Array) {
         return external_stream_.Readable.from(Buffer.from(source));
     }
-    else if (typeGuards_isBlob(source)) {
+    else if (isBlob(source)) {
         return ensureNodeStream(source.stream());
     }
     else {
@@ -12596,7 +12610,7 @@ async function concat(sources) {
     };
 }
 //# sourceMappingURL=concat.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/multipartPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12617,7 +12631,7 @@ function getLength(source) {
     if (source instanceof Uint8Array) {
         return source.byteLength;
     }
-    else if (typeGuards_isBlob(source)) {
+    else if (isBlob(source)) {
         // if was created using createFile then -1 means we have an unknown size
         return source.size === -1 ? undefined : source.size;
     }
@@ -12640,15 +12654,15 @@ function getTotalLength(sources) {
 }
 async function buildRequestBody(request, parts, boundary) {
     const sources = [
-        bytesEncoding_stringToUint8Array(`--${boundary}`, "utf-8"),
+        stringToUint8Array(`--${boundary}`, "utf-8"),
         ...parts.flatMap((part) => [
-            bytesEncoding_stringToUint8Array("\r\n", "utf-8"),
-            bytesEncoding_stringToUint8Array(encodeHeaders(part.headers), "utf-8"),
-            bytesEncoding_stringToUint8Array("\r\n", "utf-8"),
+            stringToUint8Array("\r\n", "utf-8"),
+            stringToUint8Array(encodeHeaders(part.headers), "utf-8"),
+            stringToUint8Array("\r\n", "utf-8"),
             part.body,
-            bytesEncoding_stringToUint8Array(`\r\n--${boundary}`, "utf-8"),
+            stringToUint8Array(`\r\n--${boundary}`, "utf-8"),
         ]),
-        bytesEncoding_stringToUint8Array("--\r\n\r\n", "utf-8"),
+        stringToUint8Array("--\r\n\r\n", "utf-8"),
     ];
     const contentLength = getTotalLength(sources);
     if (contentLength) {
@@ -12663,7 +12677,7 @@ async function buildRequestBody(request, parts, boundary) {
 /**
  * Name of multipart policy
  */
-const multipartPolicy_multipartPolicyName = "multipartPolicy";
+const multipartPolicyName = "multipartPolicy";
 const maxBoundaryLength = 70;
 const validBoundaryCharacters = new Set(`abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'()+,-./:=?`);
 function assertValidBoundary(boundary) {
@@ -12677,9 +12691,9 @@ function assertValidBoundary(boundary) {
 /**
  * Pipeline policy for multipart requests
  */
-function multipartPolicy_multipartPolicy() {
+function multipartPolicy() {
     return {
-        name: multipartPolicy_multipartPolicyName,
+        name: multipartPolicyName,
         async sendRequest(request, next) {
             if (!request.multipartBody) {
                 return next(request);
@@ -12712,7 +12726,15 @@ function multipartPolicy_multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/createPipelineFromOptions.js
+/* unused harmony import specifier */ var createPipelineFromOptions_logPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_createEmptyPipeline;
+/* unused harmony import specifier */ var createPipelineFromOptions_userAgentPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_defaultRetryPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_formDataPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_addPlatformPolicies;
+/* unused harmony import specifier */ var createPipelineFromOptions_multipartPolicyName;
+/* unused harmony import specifier */ var createPipelineFromOptions_multipartPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12726,21 +12748,23 @@ function multipartPolicy_multipartPolicy() {
  * Create a new pipeline with a default set of customizable policies.
  * @param options - Options to configure a custom pipeline.
  */
-function createPipelineFromOptions_createPipelineFromOptions(options) {
-    const pipeline = createEmptyPipeline();
-    addPlatformPolicies(pipeline, options);
-    pipeline.addPolicy(formDataPolicy(), { beforePolicies: [multipartPolicyName] });
-    pipeline.addPolicy(userAgentPolicy(options.userAgentOptions));
+function createPipelineFromOptions(options) {
+    const pipeline = createPipelineFromOptions_createEmptyPipeline();
+    createPipelineFromOptions_addPlatformPolicies(pipeline, options);
+    pipeline.addPolicy(createPipelineFromOptions_formDataPolicy(), { beforePolicies: [createPipelineFromOptions_multipartPolicyName] });
+    pipeline.addPolicy(createPipelineFromOptions_userAgentPolicy(options.userAgentOptions));
     // The multipart policy is added after policies with no phase, so that
     // policies can be added between it and formDataPolicy to modify
     // properties (e.g., making the boundary constant in recorded tests).
-    pipeline.addPolicy(multipartPolicy(), { afterPhase: "Deserialize" });
-    pipeline.addPolicy(defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
-    pipeline.addPolicy(logPolicy(options.loggingOptions), { afterPhase: "Sign" });
+    pipeline.addPolicy(createPipelineFromOptions_multipartPolicy(), { afterPhase: "Deserialize" });
+    pipeline.addPolicy(createPipelineFromOptions_defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
+    pipeline.addPolicy(createPipelineFromOptions_logPolicy(options.loggingOptions), { afterPhase: "Sign" });
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/checkInsecureConnection.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/checkInsecureConnection.js
+/* unused harmony import specifier */ var logger;
+/* unused harmony import specifier */ var checkInsecureConnection_emitNodeWarning;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12774,14 +12798,14 @@ function emitInsecureConnectionWarning() {
     logger.warning(warning);
     if (!insecureConnectionWarningEmmitted) {
         insecureConnectionWarningEmmitted = true;
-        emitNodeWarning(warning);
+        checkInsecureConnection_emitNodeWarning(warning);
     }
 }
 /**
  * Ensures that authentication is only allowed over HTTPS unless explicitly allowed.
  * Throws an error if the connection is not secure and not explicitly allowed.
  */
-function checkInsecureConnection_ensureSecureConnection(request, options) {
+function ensureSecureConnection(request, options) {
     if (!request.url.toLowerCase().startsWith("https://")) {
         if (allowInsecureConnection(request, options)) {
             emitInsecureConnectionWarning();
@@ -12792,7 +12816,8 @@ function checkInsecureConnection_ensureSecureConnection(request, options) {
     }
 }
 //# sourceMappingURL=checkInsecureConnection.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/apiKeyAuthenticationPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/apiKeyAuthenticationPolicy.js
+/* unused harmony import specifier */ var apiKeyAuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12803,12 +12828,12 @@ const apiKeyAuthenticationPolicyName = "apiKeyAuthenticationPolicy";
 /**
  * Gets a pipeline policy that adds API key authentication to requests
  */
-function apiKeyAuthenticationPolicy_apiKeyAuthenticationPolicy(options) {
+function apiKeyAuthenticationPolicy(options) {
     return {
         name: apiKeyAuthenticationPolicyName,
         async sendRequest(request, next) {
             // Ensure allowInsecureConnection is explicitly set when sending request to non-https URLs
-            ensureSecureConnection(request, options);
+            apiKeyAuthenticationPolicy_ensureSecureConnection(request, options);
             const scheme = (request.authSchemes ?? options.authSchemes)?.find((x) => x.kind === "apiKey");
             // Skip adding authentication header if no API key authentication scheme is found
             if (!scheme) {
@@ -12823,7 +12848,10 @@ function apiKeyAuthenticationPolicy_apiKeyAuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=apiKeyAuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/basicAuthenticationPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/basicAuthenticationPolicy.js
+/* unused harmony import specifier */ var basicAuthenticationPolicy_uint8ArrayToString;
+/* unused harmony import specifier */ var basicAuthenticationPolicy_stringToUint8Array;
+/* unused harmony import specifier */ var basicAuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12835,26 +12863,27 @@ const basicAuthenticationPolicyName = "bearerAuthenticationPolicy";
 /**
  * Gets a pipeline policy that adds basic authentication to requests
  */
-function basicAuthenticationPolicy_basicAuthenticationPolicy(options) {
+function basicAuthenticationPolicy(options) {
     return {
         name: basicAuthenticationPolicyName,
         async sendRequest(request, next) {
             // Ensure allowInsecureConnection is explicitly set when sending request to non-https URLs
-            ensureSecureConnection(request, options);
+            basicAuthenticationPolicy_ensureSecureConnection(request, options);
             const scheme = (request.authSchemes ?? options.authSchemes)?.find((x) => x.kind === "http" && x.scheme === "basic");
             // Skip adding authentication header if no basic authentication scheme is found
             if (!scheme) {
                 return next(request);
             }
             const { username, password } = options.credential;
-            const headerValue = uint8ArrayToString(stringToUint8Array(`${username}:${password}`, "utf-8"), "base64");
+            const headerValue = basicAuthenticationPolicy_uint8ArrayToString(basicAuthenticationPolicy_stringToUint8Array(`${username}:${password}`, "utf-8"), "base64");
             request.headers.set("Authorization", `Basic ${headerValue}`);
             return next(request);
         },
     };
 }
 //# sourceMappingURL=basicAuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/bearerAuthenticationPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/bearerAuthenticationPolicy.js
+/* unused harmony import specifier */ var bearerAuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12865,12 +12894,12 @@ const bearerAuthenticationPolicyName = "bearerAuthenticationPolicy";
 /**
  * Gets a pipeline policy that adds bearer token authentication to requests
  */
-function bearerAuthenticationPolicy_bearerAuthenticationPolicy(options) {
+function bearerAuthenticationPolicy(options) {
     return {
         name: bearerAuthenticationPolicyName,
         async sendRequest(request, next) {
             // Ensure allowInsecureConnection is explicitly set when sending request to non-https URLs
-            ensureSecureConnection(request, options);
+            bearerAuthenticationPolicy_ensureSecureConnection(request, options);
             const scheme = (request.authSchemes ?? options.authSchemes)?.find((x) => x.kind === "http" && x.scheme === "bearer");
             // Skip adding authentication header if no bearer authentication scheme is found
             if (!scheme) {
@@ -12885,7 +12914,8 @@ function bearerAuthenticationPolicy_bearerAuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=bearerAuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/oauth2AuthenticationPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/oauth2AuthenticationPolicy.js
+/* unused harmony import specifier */ var oauth2AuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12896,12 +12926,12 @@ const oauth2AuthenticationPolicyName = "oauth2AuthenticationPolicy";
 /**
  * Gets a pipeline policy that adds authorization header from OAuth2 schemes
  */
-function oauth2AuthenticationPolicy_oauth2AuthenticationPolicy(options) {
+function oauth2AuthenticationPolicy(options) {
     return {
         name: oauth2AuthenticationPolicyName,
         async sendRequest(request, next) {
             // Ensure allowInsecureConnection is explicitly set when sending request to non-https URLs
-            ensureSecureConnection(request, options);
+            oauth2AuthenticationPolicy_ensureSecureConnection(request, options);
             const scheme = (request.authSchemes ?? options.authSchemes)?.find((x) => x.kind === "oauth2");
             // Skip adding authentication header if no OAuth2 authentication scheme is found
             if (!scheme) {
@@ -12916,7 +12946,18 @@ function oauth2AuthenticationPolicy_oauth2AuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=oauth2AuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/client/clientHelpers.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/client/clientHelpers.js
+/* unused harmony import specifier */ var clientHelpers_createDefaultHttpClient;
+/* unused harmony import specifier */ var clientHelpers_createPipelineFromOptions;
+/* unused harmony import specifier */ var apiVersionPolicy;
+/* unused harmony import specifier */ var isApiKeyCredential;
+/* unused harmony import specifier */ var isBasicCredential;
+/* unused harmony import specifier */ var isBearerTokenCredential;
+/* unused harmony import specifier */ var isOAuth2TokenCredential;
+/* unused harmony import specifier */ var clientHelpers_apiKeyAuthenticationPolicy;
+/* unused harmony import specifier */ var clientHelpers_basicAuthenticationPolicy;
+/* unused harmony import specifier */ var clientHelpers_bearerAuthenticationPolicy;
+/* unused harmony import specifier */ var clientHelpers_oauth2AuthenticationPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12931,34 +12972,38 @@ let cachedHttpClient;
 /**
  * Creates a default rest pipeline to re-use accross Rest Level Clients
  */
-function clientHelpers_createDefaultPipeline(options = {}) {
-    const pipeline = createPipelineFromOptions(options);
+function createDefaultPipeline(options = {}) {
+    const pipeline = clientHelpers_createPipelineFromOptions(options);
     pipeline.addPolicy(apiVersionPolicy(options));
     const { credential, authSchemes, allowInsecureConnection } = options;
     if (credential) {
         if (isApiKeyCredential(credential)) {
-            pipeline.addPolicy(apiKeyAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
+            pipeline.addPolicy(clientHelpers_apiKeyAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
         }
         else if (isBasicCredential(credential)) {
-            pipeline.addPolicy(basicAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
+            pipeline.addPolicy(clientHelpers_basicAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
         }
         else if (isBearerTokenCredential(credential)) {
-            pipeline.addPolicy(bearerAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
+            pipeline.addPolicy(clientHelpers_bearerAuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
         }
         else if (isOAuth2TokenCredential(credential)) {
-            pipeline.addPolicy(oauth2AuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
+            pipeline.addPolicy(clientHelpers_oauth2AuthenticationPolicy({ authSchemes, credential, allowInsecureConnection }));
         }
     }
     return pipeline;
 }
-function clientHelpers_getCachedDefaultHttpsClient() {
+function getCachedDefaultHttpsClient() {
     if (!cachedHttpClient) {
-        cachedHttpClient = createDefaultHttpClient();
+        cachedHttpClient = clientHelpers_createDefaultHttpClient();
     }
     return cachedHttpClient;
 }
 //# sourceMappingURL=clientHelpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/client/multipart.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/client/multipart.js
+/* unused harmony import specifier */ var multipart_RestError;
+/* unused harmony import specifier */ var multipart_createHttpHeaders;
+/* unused harmony import specifier */ var multipart_stringToUint8Array;
+/* unused harmony import specifier */ var multipart_isBinaryBody;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -12999,7 +13044,7 @@ function getPartContentType(descriptor) {
     if (body instanceof Blob) {
         return body.type || "application/octet-stream";
     }
-    if (isBinaryBody(body)) {
+    if (multipart_isBinaryBody(body)) {
         return "application/octet-stream";
     }
     // arbitrary non-text object -> generic JSON content type by default. We will try to JSON.stringify the body.
@@ -13047,22 +13092,22 @@ function normalizeBody(body, contentType) {
         return new Uint8Array([]);
     }
     // binary and primitives should go straight on the wire regardless of content type
-    if (isBinaryBody(body)) {
+    if (multipart_isBinaryBody(body)) {
         return body;
     }
     if (typeof body === "string" || typeof body === "number" || typeof body === "boolean") {
-        return stringToUint8Array(String(body), "utf-8");
+        return multipart_stringToUint8Array(String(body), "utf-8");
     }
     // stringify objects for JSON-ish content types e.g. application/json, application/merge-patch+json, application/vnd.oci.manifest.v1+json, application.json; charset=UTF-8
     if (contentType && /application\/(.+\+)?json(;.+)?/i.test(String(contentType))) {
-        return stringToUint8Array(JSON.stringify(body), "utf-8");
+        return multipart_stringToUint8Array(JSON.stringify(body), "utf-8");
     }
-    throw new RestError(`Unsupported body/content-type combination: ${body}, ${contentType}`);
+    throw new multipart_RestError(`Unsupported body/content-type combination: ${body}, ${contentType}`);
 }
 function buildBodyPart(descriptor) {
     const contentType = getPartContentType(descriptor);
     const contentDisposition = getContentDisposition(descriptor);
-    const headers = createHttpHeaders(descriptor.headers ?? {});
+    const headers = multipart_createHttpHeaders(descriptor.headers ?? {});
     if (contentType) {
         headers.set("content-type", contentType);
     }
@@ -13075,11 +13120,19 @@ function buildBodyPart(descriptor) {
         body,
     };
 }
-function multipart_buildMultipartBody(parts) {
+function buildMultipartBody(parts) {
     return { parts: parts.map(buildBodyPart) };
 }
 //# sourceMappingURL=multipart.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/client/sendRequest.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/client/sendRequest.js
+/* unused harmony import specifier */ var sendRequest_isRestError;
+/* unused harmony import specifier */ var sendRequest_RestError;
+/* unused harmony import specifier */ var sendRequest_createHttpHeaders;
+/* unused harmony import specifier */ var sendRequest_createPipelineRequest;
+/* unused harmony import specifier */ var sendRequest_getCachedDefaultHttpsClient;
+/* unused harmony import specifier */ var sendRequest_isBlob;
+/* unused harmony import specifier */ var sendRequest_isReadableStream;
+/* unused harmony import specifier */ var sendRequest_buildMultipartBody;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13097,8 +13150,8 @@ function multipart_buildMultipartBody(parts) {
  * @param customHttpClient - a custom HttpClient to use when making the request
  * @returns returns and HttpResponse
  */
-async function sendRequest_sendRequest(method, url, pipeline, options = {}, customHttpClient) {
-    const httpClient = customHttpClient ?? getCachedDefaultHttpsClient();
+async function sendRequest(method, url, pipeline, options = {}, customHttpClient) {
+    const httpClient = customHttpClient ?? sendRequest_getCachedDefaultHttpsClient();
     const request = buildPipelineRequest(method, url, options);
     try {
         const response = await pipeline.sendRequest(httpClient, request);
@@ -13117,7 +13170,7 @@ async function sendRequest_sendRequest(method, url, pipeline, options = {}, cust
         };
     }
     catch (e) {
-        if (isRestError(e) && e.response && options.onResponse) {
+        if (sendRequest_isRestError(e) && e.response && options.onResponse) {
             const { response } = e;
             const rawHeaders = response.headers.toJSON();
             // UNBRANDED DIFFERENCE: onResponse callback does not have a second __legacyError property
@@ -13154,7 +13207,7 @@ function getContentType(body) {
     if (ArrayBuffer.isView(body)) {
         return "application/octet-stream";
     }
-    if (isBlob(body) && body.type) {
+    if (sendRequest_isBlob(body) && body.type) {
         return body.type;
     }
     if (typeof body === "string") {
@@ -13176,7 +13229,7 @@ function buildPipelineRequest(method, url, options = {}) {
     const accept = options.accept ??
         options.headers?.accept ??
         (options.noDefaultAcceptHeader ? undefined : "application/json");
-    const headers = createHttpHeaders({
+    const headers = sendRequest_createHttpHeaders({
         ...(options.headers ? options.headers : {}),
         ...(accept !== undefined && { accept }),
         ...(requestContentType && {
@@ -13184,7 +13237,7 @@ function buildPipelineRequest(method, url, options = {}) {
         }),
     });
     const { allowInsecureConnection, abortSignal, onUploadProgress, onDownloadProgress, timeout, responseAsStream, noDefaultAcceptHeader: _noDefaultAcceptHeader, url: _url, method: _method, body: _body, multipartBody: _multiBody, headers: _headers, ...rest } = options;
-    const request = createPipelineRequest({
+    const request = sendRequest_createPipelineRequest({
         url,
         method,
         body,
@@ -13211,10 +13264,10 @@ function getRequestBody(body, contentType = "") {
     if (typeof FormData !== "undefined" && body instanceof FormData) {
         return { body };
     }
-    if (isBlob(body)) {
+    if (sendRequest_isBlob(body)) {
         return { body };
     }
-    if (isReadableStream(body)) {
+    if (sendRequest_isReadableStream(body)) {
         return { body };
     }
     if (typeof body === "function") {
@@ -13231,7 +13284,7 @@ function getRequestBody(body, contentType = "") {
             return { body: JSON.stringify(body) };
         case "multipart/form-data":
             if (Array.isArray(body)) {
-                return { multipartBody: buildMultipartBody(body) };
+                return { multipartBody: sendRequest_buildMultipartBody(body) };
             }
             return { body: JSON.stringify(body) };
         case "text/plain":
@@ -13271,8 +13324,8 @@ function getResponseBody(response) {
 }
 function createParseError(response, err) {
     const msg = `Error "${err}" occurred while parsing the response body - ${response.bodyAsText}.`;
-    const errCode = err.code ?? RestError.PARSE_ERROR;
-    return new RestError(msg, {
+    const errCode = err.code ?? sendRequest_RestError.PARSE_ERROR;
+    return new sendRequest_RestError(msg, {
         code: errCode,
         statusCode: response.status,
         request: response.request,
@@ -13280,7 +13333,11 @@ function createParseError(response, err) {
     });
 }
 //# sourceMappingURL=sendRequest.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/client/getClient.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/client/getClient.js
+/* unused harmony import specifier */ var getClient_createDefaultPipeline;
+/* unused harmony import specifier */ var getClient_sendRequest;
+/* unused harmony import specifier */ var buildRequestUrl;
+/* unused harmony import specifier */ var getClient_isNodeLike;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13293,7 +13350,7 @@ function createParseError(response, err) {
  * @param clientOptions - Client options
  */
 function getClient(endpoint, clientOptions = {}) {
-    const pipeline = clientOptions.pipeline ?? createDefaultPipeline(clientOptions);
+    const pipeline = clientOptions.pipeline ?? getClient_createDefaultPipeline(clientOptions);
     if (clientOptions.additionalPolicies?.length) {
         for (const { policy, position } of clientOptions.additionalPolicies) {
             // Sign happens after Retry and is commonly needed to occur
@@ -13346,19 +13403,19 @@ function buildOperation(method, url, pipeline, options, allowInsecureConnection,
     allowInsecureConnection = options.allowInsecureConnection ?? allowInsecureConnection;
     return {
         then: function (onFulfilled, onrejected) {
-            return sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader }, httpClient).then(onFulfilled, onrejected);
+            return getClient_sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader }, httpClient).then(onFulfilled, onrejected);
         },
         async asBrowserStream() {
-            if (isNodeLike) {
+            if (getClient_isNodeLike) {
                 throw new Error("`asBrowserStream` is supported only in the browser environment. Use `asNodeStream` instead to obtain the response body stream. If you require a Web stream of the response in Node, consider using `Readable.toWeb` on the result of `asNodeStream`.");
             }
             else {
-                return sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader, responseAsStream: true }, httpClient);
+                return getClient_sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader, responseAsStream: true }, httpClient);
             }
         },
         async asNodeStream() {
-            if (isNodeLike) {
-                return sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader, responseAsStream: true }, httpClient);
+            if (getClient_isNodeLike) {
+                return getClient_sendRequest(method, url, pipeline, { ...options, allowInsecureConnection, noDefaultAcceptHeader, responseAsStream: true }, httpClient);
             }
             else {
                 throw new Error("`isNodeStream` is not supported in the browser environment. Use `asBrowserStream` to obtain the response body stream.");
@@ -13367,7 +13424,9 @@ function buildOperation(method, url, pipeline, options, allowInsecureConnection,
     };
 }
 //# sourceMappingURL=getClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/client/restError.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/client/restError.js
+/* unused harmony import specifier */ var restError_RestError;
+/* unused harmony import specifier */ var restError_createHttpHeaders;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13378,7 +13437,7 @@ function createRestError(messageOrResponse, response) {
     const message = typeof messageOrResponse === "string"
         ? messageOrResponse
         : (internalError?.message ?? `Unexpected status code: ${resp.status}`);
-    return new RestError(message, {
+    return new restError_RestError(message, {
         statusCode: statusCodeToNumber(resp.status),
         code: internalError?.code,
         request: resp.request,
@@ -13387,7 +13446,7 @@ function createRestError(messageOrResponse, response) {
 }
 function toPipelineResponse(errorResponse) {
     return {
-        headers: createHttpHeaders(errorResponse.headers),
+        headers: restError_createHttpHeaders(errorResponse.headers),
         request: errorResponse.request,
         status: statusCodeToNumber(errorResponse.status) ?? -1,
         ...(typeof errorResponse.body === "string" ? { bodyAsText: errorResponse.body } : {}),
@@ -13398,7 +13457,7 @@ function statusCodeToNumber(statusCode) {
     return Number.isNaN(status) ? undefined : status;
 }
 //# sourceMappingURL=restError.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/index.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13413,7 +13472,7 @@ function statusCodeToNumber(statusCode) {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13421,16 +13480,16 @@ function statusCodeToNumber(statusCode) {
  * Creates a totally empty pipeline.
  * Useful for testing or creating a custom one.
  */
-function esm_pipeline_createEmptyPipeline() {
-    return pipeline_createEmptyPipeline();
+function pipeline_createEmptyPipeline() {
+    return createEmptyPipeline();
 }
 //# sourceMappingURL=pipeline.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/internal.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/logger/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 //# sourceMappingURL=internal.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/logger/dist/esm/index.js
+;// ./node_modules/@azure/logger/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13471,13 +13530,13 @@ function esm_createClientLogger(namespace) {
     return esm_context.createClientLogger(namespace);
 }
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/log.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const esm_log_logger = esm_createClientLogger("core-rest-pipeline");
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/agentPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/agentPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -13500,7 +13559,7 @@ function agentPolicy_agentPolicy(agent) {
     };
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/decompressResponsePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -13524,7 +13583,10 @@ function decompressResponsePolicy_decompressResponsePolicy() {
     };
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/exponentialRetryPolicy.js
+/* unused harmony import specifier */ var exponentialRetryPolicy_exponentialRetryStrategy;
+/* unused harmony import specifier */ var exponentialRetryPolicy_retryPolicy;
+/* unused harmony import specifier */ var exponentialRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13539,17 +13601,20 @@ const exponentialRetryPolicyName = "exponentialRetryPolicy";
  * @param options - Options that configure retry logic.
  */
 function exponentialRetryPolicy(options = {}) {
-    return retryPolicy([
-        exponentialRetryStrategy({
+    return exponentialRetryPolicy_retryPolicy([
+        exponentialRetryPolicy_exponentialRetryStrategy({
             ...options,
             ignoreSystemErrors: true,
         }),
     ], {
-        maxRetries: options.maxRetries ?? DEFAULT_RETRY_POLICY_COUNT,
+        maxRetries: options.maxRetries ?? exponentialRetryPolicy_DEFAULT_RETRY_POLICY_COUNT,
     });
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/systemErrorRetryPolicy.js
+/* unused harmony import specifier */ var systemErrorRetryPolicy_exponentialRetryStrategy;
+/* unused harmony import specifier */ var systemErrorRetryPolicy_retryPolicy;
+/* unused harmony import specifier */ var systemErrorRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13568,18 +13633,21 @@ const systemErrorRetryPolicyName = "systemErrorRetryPolicy";
 function systemErrorRetryPolicy(options = {}) {
     return {
         name: systemErrorRetryPolicyName,
-        sendRequest: retryPolicy([
-            exponentialRetryStrategy({
+        sendRequest: systemErrorRetryPolicy_retryPolicy([
+            systemErrorRetryPolicy_exponentialRetryStrategy({
                 ...options,
                 ignoreHttpStatusCodes: true,
             }),
         ], {
-            maxRetries: options.maxRetries ?? DEFAULT_RETRY_POLICY_COUNT,
+            maxRetries: options.maxRetries ?? systemErrorRetryPolicy_DEFAULT_RETRY_POLICY_COUNT,
         }).sendRequest,
     };
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/throttlingRetryPolicy.js
+/* unused harmony import specifier */ var throttlingRetryPolicy_throttlingRetryStrategy;
+/* unused harmony import specifier */ var throttlingRetryPolicy_retryPolicy;
+/* unused harmony import specifier */ var throttlingRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13602,13 +13670,13 @@ const throttlingRetryPolicyName = "throttlingRetryPolicy";
 function throttlingRetryPolicy(options = {}) {
     return {
         name: throttlingRetryPolicyName,
-        sendRequest: retryPolicy([throttlingRetryStrategy()], {
-            maxRetries: options.maxRetries ?? DEFAULT_RETRY_POLICY_COUNT,
+        sendRequest: throttlingRetryPolicy_retryPolicy([throttlingRetryPolicy_throttlingRetryStrategy()], {
+            maxRetries: options.maxRetries ?? throttlingRetryPolicy_DEFAULT_RETRY_POLICY_COUNT,
         }).sendRequest,
     };
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/tlsPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -13631,7 +13699,7 @@ function tlsPolicy_tlsPolicy(tlsSettings) {
     };
 }
 //# sourceMappingURL=tlsPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/internal.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/policies/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13649,7 +13717,8 @@ function tlsPolicy_tlsPolicy(tlsSettings) {
 
 
 //# sourceMappingURL=internal.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+/* unused harmony import specifier */ var tspLogPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13662,14 +13731,14 @@ const logPolicy_logPolicyName = (/* unused pure expression or super */ null && (
  * A policy that logs all requests and responses.
  * @param options - Options to configure logPolicy.
  */
-function policies_logPolicy_logPolicy(options = {}) {
-    return logPolicy_logPolicy({
+function logPolicy_logPolicy(options = {}) {
+    return logPolicy({
         logger: esm_log_logger.info,
         ...options,
     });
 }
 //# sourceMappingURL=logPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13683,11 +13752,11 @@ const redirectPolicy_redirectPolicyName = redirectPolicyName;
  * In the browser, this policy is not used.
  * @param options - Options to control policy behavior.
  */
-function policies_redirectPolicy_redirectPolicy(options = {}) {
-    return redirectPolicy_redirectPolicy(options);
+function redirectPolicy_redirectPolicy(options = {}) {
+    return redirectPolicy(options);
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13701,10 +13770,10 @@ function userAgentPlatform_getHeaderName() {
 /**
  * @internal
  */
-async function util_userAgentPlatform_setPlatformSpecificData(map) {
-    if (external_node_process_ && external_node_process_.versions) {
-        const osInfo = `${external_node_os_.type()} ${external_node_os_.release()}; ${external_node_os_.arch()}`;
-        const versions = external_node_process_.versions;
+async function userAgentPlatform_setPlatformSpecificData(map) {
+    if (external_node_process_["default"] && external_node_process_["default"].versions) {
+        const osInfo = `${external_node_os_["default"].type()} ${external_node_os_["default"].release()}; ${external_node_os_["default"].arch()}`;
+        const versions = external_node_process_["default"].versions;
         if (versions.bun) {
             map.set("Bun", `${versions.bun} (${osInfo})`);
         }
@@ -13717,13 +13786,13 @@ async function util_userAgentPlatform_setPlatformSpecificData(map) {
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/constants.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const esm_constants_SDK_VERSION = "1.22.3";
-const esm_constants_DEFAULT_RETRY_POLICY_COUNT = 3;
+const constants_DEFAULT_RETRY_POLICY_COUNT = 3;
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13745,16 +13814,16 @@ function userAgent_getUserAgentHeaderName() {
 /**
  * @internal
  */
-async function util_userAgent_getUserAgentValue(prefix) {
+async function userAgent_getUserAgentValue(prefix) {
     const runtimeInfo = new Map();
     runtimeInfo.set("core-rest-pipeline", esm_constants_SDK_VERSION);
-    await util_userAgentPlatform_setPlatformSpecificData(runtimeInfo);
+    await userAgentPlatform_setPlatformSpecificData(runtimeInfo);
     const defaultAgent = userAgent_getUserAgentString(runtimeInfo);
     const userAgentValue = prefix ? `${prefix} ${defaultAgent}` : defaultAgent;
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13768,8 +13837,8 @@ const userAgentPolicy_userAgentPolicyName = "userAgentPolicy";
  * the library version.
  * @param options - Options to customize the user agent value.
  */
-function policies_userAgentPolicy_userAgentPolicy(options = {}) {
-    const userAgentValue = util_userAgent_getUserAgentValue(options.userAgentPrefix);
+function userAgentPolicy_userAgentPolicy(options = {}) {
+    const userAgentValue = userAgent_getUserAgentValue(options.userAgentPrefix);
     return {
         name: userAgentPolicy_userAgentPolicyName,
         async sendRequest(request, next) {
@@ -13782,8 +13851,10 @@ function policies_userAgentPolicy_userAgentPolicy(options = {}) {
 }
 //# sourceMappingURL=userAgentPolicy.js.map
 // EXTERNAL MODULE: external "node:crypto"
-var external_node_crypto_ = __webpack_require__(7598);
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/sha256.js
+var external_node_crypto_ = __webpack_require__(2561);
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/sha256.js
+/* unused harmony import specifier */ var createHmac;
+/* unused harmony import specifier */ var createHash;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13806,7 +13877,7 @@ async function computeSha256Hash(content, encoding) {
     return createHash("sha256").update(content).digest(encoding);
 }
 //# sourceMappingURL=sha256.js.map
-;// CONCATENATED MODULE: ./node_modules/@typespec/ts-http-runtime/dist/esm/util/internal.js
+;// ./node_modules/@typespec/ts-http-runtime/dist/esm/util/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13819,7 +13890,7 @@ async function computeSha256Hash(content, encoding) {
 
 
 //# sourceMappingURL=internal.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/abort-controller/dist/esm/AbortError.js
+;// ./node_modules/@azure/abort-controller/dist/esm/AbortError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -13857,12 +13928,12 @@ class AbortError_AbortError extends Error {
     }
 }
 //# sourceMappingURL=AbortError.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/abort-controller/dist/esm/index.js
+;// ./node_modules/@azure/abort-controller/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-util/dist/esm/createAbortablePromise.js
+;// ./node_modules/@azure/core-util/dist/esm/createAbortablePromise.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13905,7 +13976,7 @@ function createAbortablePromise(buildPromise, options) {
     });
 }
 //# sourceMappingURL=createAbortablePromise.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-util/dist/esm/delay.js
+;// ./node_modules/@azure/core-util/dist/esm/delay.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13928,7 +13999,7 @@ function delay_delay(timeInMs, options) {
     });
 }
 //# sourceMappingURL=delay.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-util/dist/esm/error.js
+;// ./node_modules/@azure/core-util/dist/esm/error.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -13938,8 +14009,8 @@ function delay_delay(timeInMs, options) {
  * @param e - Something thrown from a try block
  * @returns The error message or a string of the input
  */
-function error_getErrorMessage(e) {
-    if (error_isError(e)) {
+function getErrorMessage(e) {
+    if (isError(e)) {
         return e.message;
     }
     else {
@@ -13959,7 +14030,8 @@ function error_getErrorMessage(e) {
     }
 }
 //# sourceMappingURL=error.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-util/dist/esm/index.js
+;// ./node_modules/@azure/core-util/dist/esm/index.js
+/* unused harmony import specifier */ var tspRuntime;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14018,7 +14090,7 @@ function esm_getRandomIntegerInclusive(min, max) {
  * @param e - Something caught by a catch clause.
  */
 function esm_isError(e) {
-    return error_isError(e);
+    return isError(e);
 }
 /**
  * Helper to determine when an input is a generic JS object.
@@ -14055,11 +14127,11 @@ const esm_isDeno = isDeno;
  *
  * Use `isNodeLike` instead.
  */
-const isNode = env_isNodeLike;
+const isNode = isNodeLike;
 /**
  * A constant that indicates whether the environment the code is running is a Node.js compatible environment.
  */
-const esm_isNodeLike = env_isNodeLike;
+const esm_isNodeLike = isNodeLike;
 /**
  * A constant that indicates whether the environment the code is running is Node.JS.
  */
@@ -14079,7 +14151,7 @@ const esm_isWebWorker = isWebWorker;
  * @returns a string of the encoded string
  */
 function esm_uint8ArrayToString(bytes, format) {
-    return bytesEncoding_uint8ArrayToString(bytes, format);
+    return uint8ArrayToString(bytes, format);
 }
 /**
  * The helper that transforms string to specific character encoded bytes array.
@@ -14088,17 +14160,18 @@ function esm_uint8ArrayToString(bytes, format) {
  * @returns a uint8array
  */
 function esm_stringToUint8Array(value, format) {
-    return bytesEncoding_stringToUint8Array(value, format);
+    return stringToUint8Array(value, format);
 }
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
+/* unused harmony import specifier */ var file_isNodeLike;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 function file_isNodeReadableStream(x) {
     return Boolean(x && typeof x["pipe"] === "function");
 }
-const unimplementedMethods = {
+const unimplementedMethods = (/* unused pure expression or super */ null && ({
     arrayBuffer: () => {
         throw new Error("Not implemented");
     },
@@ -14111,7 +14184,7 @@ const unimplementedMethods = {
     text: () => {
         throw new Error("Not implemented");
     },
-};
+}));
 /**
  * Private symbol used as key on objects created using createFile containing the
  * original source of the file object.
@@ -14130,7 +14203,7 @@ const rawContent = Symbol("rawContent");
 /**
  * Type guard to check if a given object is a blob-like object with a raw content property.
  */
-function file_hasRawContent(x) {
+function hasRawContent(x) {
     return typeof x[rawContent] === "function";
 }
 /**
@@ -14140,8 +14213,8 @@ function file_hasRawContent(x) {
  *
  * @internal
  */
-function file_getRawContent(blob) {
-    if (file_hasRawContent(blob)) {
+function getRawContent(blob) {
+    if (hasRawContent(blob)) {
         return blob[rawContent]();
     }
     else {
@@ -14195,7 +14268,7 @@ function createFileFromStream(stream, name, options = {}) {
  * @param options - optional metadata about the file, e.g. file name, file size, MIME type.
  */
 function createFile(content, name, options = {}) {
-    if (isNodeLike) {
+    if (file_isNodeLike) {
         return {
             ...unimplementedMethods,
             type: options.type ?? "",
@@ -14221,7 +14294,7 @@ function toArrayBuffer(source) {
     return source.map((x) => x);
 }
 //# sourceMappingURL=file.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14229,19 +14302,19 @@ function toArrayBuffer(source) {
 /**
  * Name of multipart policy
  */
-const policies_multipartPolicy_multipartPolicyName = multipartPolicy_multipartPolicyName;
+const multipartPolicy_multipartPolicyName = multipartPolicyName;
 /**
  * Pipeline policy for multipart requests
  */
-function policies_multipartPolicy_multipartPolicy() {
-    const tspPolicy = multipartPolicy_multipartPolicy();
+function multipartPolicy_multipartPolicy() {
+    const tspPolicy = multipartPolicy();
     return {
-        name: policies_multipartPolicy_multipartPolicyName,
+        name: multipartPolicy_multipartPolicyName,
         sendRequest: async (request, next) => {
             if (request.multipartBody) {
                 for (const part of request.multipartBody.parts) {
-                    if (file_hasRawContent(part.body)) {
-                        part.body = file_getRawContent(part.body);
+                    if (hasRawContent(part.body)) {
+                        part.body = getRawContent(part.body);
                     }
                 }
             }
@@ -14250,7 +14323,7 @@ function policies_multipartPolicy_multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14266,7 +14339,8 @@ function policies_decompressResponsePolicy_decompressResponsePolicy() {
     return decompressResponsePolicy_decompressResponsePolicy();
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+/* unused harmony import specifier */ var tspDefaultRetryPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14280,11 +14354,12 @@ const defaultRetryPolicy_defaultRetryPolicyName = (/* unused pure expression or 
  * - When there are errors in the underlying transport layer (e.g. DNS lookup failures).
  * - Or otherwise if the outgoing request fails, it will retry with an exponentially increasing delay.
  */
-function policies_defaultRetryPolicy_defaultRetryPolicy(options = {}) {
-    return defaultRetryPolicy_defaultRetryPolicy(options);
+function defaultRetryPolicy_defaultRetryPolicy(options = {}) {
+    return defaultRetryPolicy(options);
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+/* unused harmony import specifier */ var tspFormDataPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14295,11 +14370,12 @@ const formDataPolicy_formDataPolicyName = (/* unused pure expression or super */
 /**
  * A policy that encodes FormData on the request into the body.
  */
-function policies_formDataPolicy_formDataPolicy() {
-    return formDataPolicy_formDataPolicy();
+function formDataPolicy_formDataPolicy() {
+    return formDataPolicy();
 }
 //# sourceMappingURL=formDataPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+/* unused harmony import specifier */ var tspProxyPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14324,11 +14400,11 @@ function proxyPolicy_getDefaultProxySettings(proxyUrl) {
  * @param proxySettings - ProxySettings to use on each request.
  * @param options - additional settings, for example, custom NO_PROXY patterns
  */
-function policies_proxyPolicy_proxyPolicy(proxySettings, options) {
-    return proxyPolicy_proxyPolicy(proxySettings, options);
+function proxyPolicy_proxyPolicy(proxySettings, options) {
+    return proxyPolicy(proxySettings, options);
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/setClientRequestIdPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/setClientRequestIdPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -14341,7 +14417,7 @@ const setClientRequestIdPolicyName = "setClientRequestIdPolicy";
  * telemetry and tracing.
  * @param requestIdHeaderName - The name of the header to pass the request ID to.
  */
-function setClientRequestIdPolicy_setClientRequestIdPolicy(requestIdHeaderName = "x-ms-client-request-id") {
+function setClientRequestIdPolicy(requestIdHeaderName = "x-ms-client-request-id") {
     return {
         name: setClientRequestIdPolicyName,
         async sendRequest(request, next) {
@@ -14353,7 +14429,8 @@ function setClientRequestIdPolicy_setClientRequestIdPolicy(requestIdHeaderName =
     };
 }
 //# sourceMappingURL=setClientRequestIdPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+/* unused harmony import specifier */ var tspAgentPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14368,7 +14445,8 @@ function policies_agentPolicy_agentPolicy(agent) {
     return agentPolicy_agentPolicy(agent);
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+/* unused harmony import specifier */ var tspTlsPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14383,7 +14461,7 @@ function policies_tlsPolicy_tlsPolicy(tlsSettings) {
     return tlsPolicy_tlsPolicy(tlsSettings);
 }
 //# sourceMappingURL=tlsPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-tracing/dist/esm/tracingContext.js
+;// ./node_modules/@azure/core-tracing/dist/esm/tracingContext.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /** @internal */
@@ -14434,7 +14512,7 @@ class TracingContextImpl {
 //# sourceMappingURL=tracingContext.js.map
 // EXTERNAL MODULE: ./node_modules/@azure/core-tracing/dist/commonjs/state-cjs.js
 var state_cjs = __webpack_require__(9437);
-;// CONCATENATED MODULE: ./node_modules/@azure/core-tracing/dist/esm/state.js
+;// ./node_modules/@azure/core-tracing/dist/esm/state.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // @ts-expect-error The recommended approach to sharing module state between ESM and CJS.
@@ -14443,9 +14521,10 @@ var state_cjs = __webpack_require__(9437);
 /**
  * Defines the shared state between CJS and ESM by re-exporting the CJS state.
  */
-const state_state = state_cjs/* state */.w;
+const state = state_cjs/* state */.w;
 //# sourceMappingURL=state.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-tracing/dist/esm/instrumenter.js
+;// ./node_modules/@azure/core-tracing/dist/esm/instrumenter.js
+/* unused harmony import specifier */ var instrumenter_state;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14495,7 +14574,7 @@ function createDefaultInstrumenter() {
  * @param instrumenter - The instrumenter implementation to use.
  */
 function useInstrumenter(instrumenter) {
-    state.instrumenterImplementation = instrumenter;
+    instrumenter_state.instrumenterImplementation = instrumenter;
 }
 /**
  * Gets the currently set instrumenter, a No-Op instrumenter by default.
@@ -14503,13 +14582,13 @@ function useInstrumenter(instrumenter) {
  * @returns The currently set instrumenter
  */
 function getInstrumenter() {
-    if (!state_state.instrumenterImplementation) {
-        state_state.instrumenterImplementation = createDefaultInstrumenter();
+    if (!state.instrumenterImplementation) {
+        state.instrumenterImplementation = createDefaultInstrumenter();
     }
-    return state_state.instrumenterImplementation;
+    return state.instrumenterImplementation;
 }
 //# sourceMappingURL=instrumenter.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-tracing/dist/esm/tracingClient.js
+;// ./node_modules/@azure/core-tracing/dist/esm/tracingClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14520,7 +14599,7 @@ function getInstrumenter() {
  * @param options - Options used to configure the tracing client.
  * @returns - An instance of {@link TracingClient}.
  */
-function tracingClient_createTracingClient(options) {
+function createTracingClient(options) {
     const { namespace, packageName, packageVersion } = options;
     function startSpan(name, operationOptions, spanOptions) {
         const startSpanResult = getInstrumenter().startSpan(name, {
@@ -14588,13 +14667,13 @@ function tracingClient_createTracingClient(options) {
     };
 }
 //# sourceMappingURL=tracingClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-tracing/dist/esm/index.js
+;// ./node_modules/@azure/core-tracing/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14602,16 +14681,16 @@ function tracingClient_createTracingClient(options) {
  * A custom error type for failed pipeline requests.
  */
 // eslint-disable-next-line @typescript-eslint/no-redeclare
-const esm_restError_RestError = restError_RestError;
+const esm_restError_RestError = RestError;
 /**
  * Typeguard for RestError
  * @param e - Something caught by a catch clause.
  */
-function esm_restError_isRestError(e) {
-    return restError_isRestError(e);
+function restError_isRestError(e) {
+    return isRestError(e);
 }
 //# sourceMappingURL=restError.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14631,9 +14710,9 @@ const tracingPolicyName = "tracingPolicy";
  * Requests made without a parent Span will not be recorded.
  * @param options - Options to configure the telemetry logged by the tracing policy.
  */
-function tracingPolicy_tracingPolicy(options = {}) {
-    const userAgentPromise = util_userAgent_getUserAgentValue(options.userAgentPrefix);
-    const sanitizer = new sanitizer_Sanitizer({
+function tracingPolicy(options = {}) {
+    const userAgentPromise = userAgent_getUserAgentValue(options.userAgentPrefix);
+    const sanitizer = new Sanitizer({
         additionalAllowedQueryParameters: options.additionalAllowedQueryParameters,
     });
     const tracingClient = tryCreateTracingClient();
@@ -14671,14 +14750,14 @@ function tracingPolicy_tracingPolicy(options = {}) {
 }
 function tryCreateTracingClient() {
     try {
-        return tracingClient_createTracingClient({
+        return createTracingClient({
             namespace: "",
             packageName: "@azure/core-rest-pipeline",
             packageVersion: esm_constants_SDK_VERSION,
         });
     }
     catch (e) {
-        esm_log_logger.warning(`Error when creating the TracingClient: ${error_getErrorMessage(e)}`);
+        esm_log_logger.warning(`Error when creating the TracingClient: ${getErrorMessage(e)}`);
         return undefined;
     }
 }
@@ -14702,7 +14781,7 @@ function tryCreateSpan(tracingClient, request, spanAttributes) {
         return { span, tracingContext: updatedOptions.tracingOptions.tracingContext };
     }
     catch (e) {
-        esm_log_logger.warning(`Skipping creating a tracing span due to an error: ${error_getErrorMessage(e)}`);
+        esm_log_logger.warning(`Skipping creating a tracing span due to an error: ${getErrorMessage(e)}`);
         return undefined;
     }
 }
@@ -14712,13 +14791,13 @@ function tryProcessError(span, error) {
             status: "error",
             error: esm_isError(error) ? error : undefined,
         });
-        if (esm_restError_isRestError(error) && error.statusCode) {
+        if (restError_isRestError(error) && error.statusCode) {
             span.setAttribute("http.status_code", error.statusCode);
         }
         span.end();
     }
     catch (e) {
-        esm_log_logger.warning(`Skipping tracing span processing due to an error: ${error_getErrorMessage(e)}`);
+        esm_log_logger.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
     }
 }
 function tryProcessResponse(span, response) {
@@ -14739,11 +14818,11 @@ function tryProcessResponse(span, response) {
         span.end();
     }
     catch (e) {
-        esm_log_logger.warning(`Skipping tracing span processing due to an error: ${error_getErrorMessage(e)}`);
+        esm_log_logger.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
     }
 }
 //# sourceMappingURL=tracingPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -14775,7 +14854,7 @@ function wrapAbortSignalLike(abortSignalLike) {
     return { abortSignal: controller.signal, cleanup };
 }
 //# sourceMappingURL=wrapAbortSignal.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14786,7 +14865,7 @@ const wrapAbortSignalLikePolicyName = "wrapAbortSignalLikePolicy";
  *
  * @returns - created policy
  */
-function wrapAbortSignalLikePolicy_wrapAbortSignalLikePolicy() {
+function wrapAbortSignalLikePolicy() {
     return {
         name: wrapAbortSignalLikePolicyName,
         sendRequest: async (request, next) => {
@@ -14805,7 +14884,7 @@ function wrapAbortSignalLikePolicy_wrapAbortSignalLikePolicy() {
     };
 }
 //# sourceMappingURL=wrapAbortSignalLikePolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14827,8 +14906,8 @@ function wrapAbortSignalLikePolicy_wrapAbortSignalLikePolicy() {
  * Create a new pipeline with a default set of customizable policies.
  * @param options - Options to configure a custom pipeline.
  */
-function esm_createPipelineFromOptions_createPipelineFromOptions(options) {
-    const pipeline = esm_pipeline_createEmptyPipeline();
+function createPipelineFromOptions_createPipelineFromOptions(options) {
+    const pipeline = pipeline_createEmptyPipeline();
     if (esm_isNodeLike) {
         if (options.agent) {
             pipeline.addPolicy(policies_agentPolicy_agentPolicy(options.agent));
@@ -14836,31 +14915,31 @@ function esm_createPipelineFromOptions_createPipelineFromOptions(options) {
         if (options.tlsOptions) {
             pipeline.addPolicy(policies_tlsPolicy_tlsPolicy(options.tlsOptions));
         }
-        pipeline.addPolicy(policies_proxyPolicy_proxyPolicy(options.proxyOptions));
+        pipeline.addPolicy(proxyPolicy_proxyPolicy(options.proxyOptions));
         pipeline.addPolicy(policies_decompressResponsePolicy_decompressResponsePolicy());
     }
-    pipeline.addPolicy(wrapAbortSignalLikePolicy_wrapAbortSignalLikePolicy());
-    pipeline.addPolicy(policies_formDataPolicy_formDataPolicy(), { beforePolicies: [policies_multipartPolicy_multipartPolicyName] });
-    pipeline.addPolicy(policies_userAgentPolicy_userAgentPolicy(options.userAgentOptions));
-    pipeline.addPolicy(setClientRequestIdPolicy_setClientRequestIdPolicy(options.telemetryOptions?.clientRequestIdHeaderName));
+    pipeline.addPolicy(wrapAbortSignalLikePolicy());
+    pipeline.addPolicy(formDataPolicy_formDataPolicy(), { beforePolicies: [multipartPolicy_multipartPolicyName] });
+    pipeline.addPolicy(userAgentPolicy_userAgentPolicy(options.userAgentOptions));
+    pipeline.addPolicy(setClientRequestIdPolicy(options.telemetryOptions?.clientRequestIdHeaderName));
     // The multipart policy is added after policies with no phase, so that
     // policies can be added between it and formDataPolicy to modify
     // properties (e.g., making the boundary constant in recorded tests).
-    pipeline.addPolicy(policies_multipartPolicy_multipartPolicy(), { afterPhase: "Deserialize" });
-    pipeline.addPolicy(policies_defaultRetryPolicy_defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
-    pipeline.addPolicy(tracingPolicy_tracingPolicy({ ...options.userAgentOptions, ...options.loggingOptions }), {
+    pipeline.addPolicy(multipartPolicy_multipartPolicy(), { afterPhase: "Deserialize" });
+    pipeline.addPolicy(defaultRetryPolicy_defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
+    pipeline.addPolicy(tracingPolicy({ ...options.userAgentOptions, ...options.loggingOptions }), {
         afterPhase: "Retry",
     });
     if (esm_isNodeLike) {
         // Both XHR and Fetch expect to handle redirects automatically,
         // so only include this policy when we're in Node.
-        pipeline.addPolicy(policies_redirectPolicy_redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
+        pipeline.addPolicy(redirectPolicy_redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
     }
-    pipeline.addPolicy(policies_logPolicy_logPolicy(options.loggingOptions), { afterPhase: "Sign" });
+    pipeline.addPolicy(logPolicy_logPolicy(options.loggingOptions), { afterPhase: "Sign" });
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14868,8 +14947,8 @@ function esm_createPipelineFromOptions_createPipelineFromOptions(options) {
 /**
  * Create the correct HttpClient for the current environment.
  */
-function esm_defaultHttpClient_createDefaultHttpClient() {
-    const client = defaultHttpClient_createDefaultHttpClient();
+function defaultHttpClient_createDefaultHttpClient() {
+    const client = createDefaultHttpClient();
     return {
         async sendRequest(request) {
             // we wrap any AbortSignalLike here since the TypeSpec runtime expects a native AbortSignal.
@@ -14888,7 +14967,7 @@ function esm_defaultHttpClient_createDefaultHttpClient() {
     };
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14896,11 +14975,11 @@ function esm_defaultHttpClient_createDefaultHttpClient() {
  * Creates an object that satisfies the `HttpHeaders` interface.
  * @param rawHeaders - A simple object representing initial headers
  */
-function esm_httpHeaders_createHttpHeaders(rawHeaders) {
-    return httpHeaders_createHttpHeaders(rawHeaders);
+function httpHeaders_createHttpHeaders(rawHeaders) {
+    return createHttpHeaders(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14909,14 +14988,16 @@ function esm_httpHeaders_createHttpHeaders(rawHeaders) {
  * This method is to allow for the easy setting of default values and not required.
  * @param options - The options to create the request with.
  */
-function esm_pipelineRequest_createPipelineRequest(options) {
+function pipelineRequest_createPipelineRequest(options) {
     // Cast required due to difference between ts-http-runtime requiring AbortSignal while core-rest-pipeline allows
     // the more generic AbortSignalLike. The wrapAbortSignalLike pipeline policy will take care of ensuring that any AbortSignalLike in the request
     // is converted into a true AbortSignal.
-    return pipelineRequest_createPipelineRequest(options);
+    return createPipelineRequest(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+/* unused harmony import specifier */ var tspExponentialRetryPolicyName;
+/* unused harmony import specifier */ var tspExponentialRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14932,7 +15013,9 @@ function exponentialRetryPolicy_exponentialRetryPolicy(options = {}) {
     return tspExponentialRetryPolicy(options);
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+/* unused harmony import specifier */ var tspSystemErrorRetryPolicyName;
+/* unused harmony import specifier */ var tspSystemErrorRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14950,7 +15033,9 @@ function systemErrorRetryPolicy_systemErrorRetryPolicy(options = {}) {
     return tspSystemErrorRetryPolicy(options);
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+/* unused harmony import specifier */ var tspThrottlingRetryPolicyName;
+/* unused harmony import specifier */ var tspThrottlingRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14972,7 +15057,9 @@ function throttlingRetryPolicy_throttlingRetryPolicy(options = {}) {
     return tspThrottlingRetryPolicy(options);
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+/* unused harmony import specifier */ var retryPolicy_DEFAULT_RETRY_POLICY_COUNT;
+/* unused harmony import specifier */ var tspRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -14982,7 +15069,7 @@ const retryPolicy_retryPolicyLogger = esm_createClientLogger("core-rest-pipeline
 /**
  * retryPolicy is a generic policy to enable retrying requests when certain conditions are met
  */
-function policies_retryPolicy_retryPolicy(strategies, options = { maxRetries: DEFAULT_RETRY_POLICY_COUNT }) {
+function retryPolicy_retryPolicy(strategies, options = { maxRetries: retryPolicy_DEFAULT_RETRY_POLICY_COUNT }) {
     // Cast is required since the TSP runtime retry strategy type is slightly different
     // very deep down (using real AbortSignal vs. AbortSignalLike in RestError).
     // In practice the difference doesn't actually matter.
@@ -14992,7 +15079,7 @@ function policies_retryPolicy_retryPolicy(strategies, options = { maxRetries: DE
     });
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15054,7 +15141,7 @@ async function beginRefresh(getAccessToken, retryIntervalInMs, refreshTimeout) {
  *
  * @returns - a function that reliably produces a valid access token
  */
-function tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
+function createTokenCycler(credential, tokenCyclerOptions) {
     let refreshWorker = null;
     let token = null;
     let tenantId;
@@ -15156,7 +15243,7 @@ function tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
     };
 }
 //# sourceMappingURL=tokenCycler.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15180,7 +15267,7 @@ async function trySendRequest(request, next) {
         return [await next(request), undefined];
     }
     catch (e) {
-        if (esm_restError_isRestError(e) && e.response) {
+        if (restError_isRestError(e) && e.response) {
             return [e.response, e];
         }
         else {
@@ -15244,7 +15331,7 @@ function bearerTokenAuthenticationPolicy(options) {
     // Remember to extend `BearerTokenAuthenticationPolicyOptions` with `TokenCyclerOptions`
     // in order to pass through the `options` object.
     const getAccessToken = credential
-        ? tokenCycler_createTokenCycler(credential /* , options */)
+        ? createTokenCycler(credential /* , options */)
         : () => Promise.resolve(null);
     return {
         name: bearerTokenAuthenticationPolicyName,
@@ -15392,7 +15479,9 @@ function getCaeChallengeClaims(challenges) {
     return parsedChallenges.find((x) => x.scheme === "Bearer" && x.params.claims && x.params.error === "insufficient_claims")?.params.claims;
 }
 //# sourceMappingURL=bearerTokenAuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+/* unused harmony import specifier */ var auxiliaryAuthenticationHeaderPolicy_createTokenCycler;
+/* unused harmony import specifier */ var coreLogger;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15434,7 +15523,7 @@ function auxiliaryAuthenticationHeaderPolicy(options) {
             for (const credential of credentials) {
                 let getAccessToken = tokenCyclerMap.get(credential);
                 if (!getAccessToken) {
-                    getAccessToken = createTokenCycler(credential);
+                    getAccessToken = auxiliaryAuthenticationHeaderPolicy_createTokenCycler(credential);
                     tokenCyclerMap.set(credential, getAccessToken);
                 }
                 tokenPromises.push(sendAuthorizeRequest({
@@ -15455,7 +15544,7 @@ function auxiliaryAuthenticationHeaderPolicy(options) {
     };
 }
 //# sourceMappingURL=auxiliaryAuthenticationHeaderPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-rest-pipeline/dist/esm/index.js
+;// ./node_modules/@azure/core-rest-pipeline/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15485,7 +15574,8 @@ function auxiliaryAuthenticationHeaderPolicy(options) {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-auth/dist/esm/keyCredential.js
+;// ./node_modules/@azure/core-auth/dist/esm/keyCredential.js
+/* unused harmony import specifier */ var isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15498,7 +15588,8 @@ function isKeyCredential(credential) {
     return isObjectWithProperties(credential, ["key"]) && typeof credential.key === "string";
 }
 //# sourceMappingURL=keyCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-auth/dist/esm/azureNamedKeyCredential.js
+;// ./node_modules/@azure/core-auth/dist/esm/azureNamedKeyCredential.js
+/* unused harmony import specifier */ var azureNamedKeyCredential_isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15558,12 +15649,13 @@ class AzureNamedKeyCredential {
  * @param credential - The assumed NamedKeyCredential to be tested.
  */
 function isNamedKeyCredential(credential) {
-    return (isObjectWithProperties(credential, ["name", "key"]) &&
+    return (azureNamedKeyCredential_isObjectWithProperties(credential, ["name", "key"]) &&
         typeof credential.key === "string" &&
         typeof credential.name === "string");
 }
 //# sourceMappingURL=azureNamedKeyCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-auth/dist/esm/azureSASCredential.js
+;// ./node_modules/@azure/core-auth/dist/esm/azureSASCredential.js
+/* unused harmony import specifier */ var azureSASCredential_isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15612,10 +15704,10 @@ class AzureSASCredential {
  * @param credential - The assumed SASCredential to be tested.
  */
 function isSASCredential(credential) {
-    return (isObjectWithProperties(credential, ["signature"]) && typeof credential.signature === "string");
+    return (azureSASCredential_isObjectWithProperties(credential, ["signature"]) && typeof credential.signature === "string");
 }
 //# sourceMappingURL=azureSASCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-auth/dist/esm/tokenCredential.js
+;// ./node_modules/@azure/core-auth/dist/esm/tokenCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -15635,14 +15727,14 @@ function isTokenCredential(credential) {
         (castCredential.signRequest === undefined || castCredential.getToken.length > 0));
 }
 //# sourceMappingURL=tokenCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-auth/dist/esm/index.js
+;// ./node_modules/@azure/core-auth/dist/esm/index.js
 
 
 
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/policies/disableKeepAlivePolicy.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/policies/disableKeepAlivePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const disableKeepAlivePolicyName = "DisableKeepAlivePolicy";
@@ -15662,7 +15754,9 @@ function pipelineContainsDisableKeepAlivePolicy(pipeline) {
     return pipeline.getOrderedPolicies().some((policy) => policy.name === disableKeepAlivePolicyName);
 }
 //# sourceMappingURL=disableKeepAlivePolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/base64.js
+;// ./node_modules/@azure/core-client/dist/esm/base64.js
+/* unused harmony import specifier */ var base64_uint8ArrayToString;
+/* unused harmony import specifier */ var base64_stringToUint8Array;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -15672,7 +15766,7 @@ function pipelineContainsDisableKeepAlivePolicy(pipeline) {
  * @internal
  */
 function encodeString(value) {
-    return uint8ArrayToString(stringToUint8Array(value, "utf-8"), "base64");
+    return base64_uint8ArrayToString(base64_stringToUint8Array(value, "utf-8"), "base64");
 }
 /**
  * Encodes a byte array in base64 format.
@@ -15695,11 +15789,11 @@ function decodeString(value) {
  * @param value - the base64 string to decode
  * @internal
  */
-function base64_decodeStringToString(value) {
-    return uint8ArrayToString(stringToUint8Array(value, "base64"), "utf-8");
+function decodeStringToString(value) {
+    return base64_uint8ArrayToString(base64_stringToUint8Array(value, "base64"), "utf-8");
 }
 //# sourceMappingURL=base64.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/interfaces.js
+;// ./node_modules/@azure/core-client/dist/esm/interfaces.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -15711,7 +15805,7 @@ const XML_ATTRKEY = "$";
  */
 const XML_CHARKEY = "_";
 //# sourceMappingURL=interfaces.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/utils.js
+;// ./node_modules/@azure/core-client/dist/esm/utils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -15840,7 +15934,7 @@ function flattenResponse(fullResponse, responseSpec) {
     });
 }
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/serializer.js
+;// ./node_modules/@azure/core-client/dist/esm/serializer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -16785,7 +16879,7 @@ const MapperTypeNames = {
 //# sourceMappingURL=serializer.js.map
 // EXTERNAL MODULE: ./node_modules/@azure/core-client/dist/commonjs/state-cjs.js
 var commonjs_state_cjs = __webpack_require__(30);
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/state.js
+;// ./node_modules/@azure/core-client/dist/esm/state.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // @ts-expect-error The recommended approach to sharing module state between ESM and CJS.
@@ -16794,9 +16888,9 @@ var commonjs_state_cjs = __webpack_require__(30);
 /**
  * Defines the shared state between CJS and ESM by re-exporting the CJS state.
  */
-const esm_state_state = commonjs_state_cjs/* state */.w;
+const state_state = commonjs_state_cjs/* state */.w;
 //# sourceMappingURL=state.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/operationHelpers.js
+;// ./node_modules/@azure/core-client/dist/esm/operationHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -16887,15 +16981,15 @@ function getOperationRequestInfo(request) {
     if (hasOriginalRequest(request)) {
         return getOperationRequestInfo(request[originalRequestSymbol]);
     }
-    let info = esm_state_state.operationRequestMap.get(request);
+    let info = state_state.operationRequestMap.get(request);
     if (!info) {
         info = {};
-        esm_state_state.operationRequestMap.set(request, info);
+        state_state.operationRequestMap.set(request, info);
     }
     return info;
 }
 //# sourceMappingURL=operationHelpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/deserializationPolicy.js
+;// ./node_modules/@azure/core-client/dist/esm/deserializationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17126,7 +17220,7 @@ async function parse(jsonContentTypes, xmlContentTypes, operationResponse, opts,
     return operationResponse;
 }
 //# sourceMappingURL=deserializationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/interfaceHelpers.js
+;// ./node_modules/@azure/core-client/dist/esm/interfaceHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17165,7 +17259,7 @@ function getPathStringFromParameter(parameter) {
     return result;
 }
 //# sourceMappingURL=interfaceHelpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/serializationPolicy.js
+;// ./node_modules/@azure/core-client/dist/esm/serializationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17317,7 +17411,7 @@ function prepareXMLRootList(obj, elementName, xmlNamespaceKey, xmlNamespace) {
     return result;
 }
 //# sourceMappingURL=serializationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/pipeline.js
+;// ./node_modules/@azure/core-client/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17330,7 +17424,7 @@ function prepareXMLRootList(obj, elementName, xmlNamespaceKey, xmlNamespace) {
  * @param options - Options to customize the created pipeline.
  */
 function createClientPipeline(options = {}) {
-    const pipeline = esm_createPipelineFromOptions_createPipelineFromOptions(options ?? {});
+    const pipeline = createPipelineFromOptions_createPipelineFromOptions(options ?? {});
     if (options.credentialOptions) {
         pipeline.addPolicy(bearerTokenAuthenticationPolicy({
             credential: options.credentialOptions.credential,
@@ -17344,19 +17438,19 @@ function createClientPipeline(options = {}) {
     return pipeline;
 }
 //# sourceMappingURL=pipeline.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/httpClientCache.js
+;// ./node_modules/@azure/core-client/dist/esm/httpClientCache.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 let httpClientCache_cachedHttpClient;
 function getCachedDefaultHttpClient() {
     if (!httpClientCache_cachedHttpClient) {
-        httpClientCache_cachedHttpClient = esm_defaultHttpClient_createDefaultHttpClient();
+        httpClientCache_cachedHttpClient = defaultHttpClient_createDefaultHttpClient();
     }
     return httpClientCache_cachedHttpClient;
 }
 //# sourceMappingURL=httpClientCache.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/urlHelpers.js
+;// ./node_modules/@azure/core-client/dist/esm/urlHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17591,13 +17685,13 @@ function appendQueryParams(url, queryParams, sequenceParams, noOverwrite = false
     return parsedUrl.toString();
 }
 //# sourceMappingURL=urlHelpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/log.js
+;// ./node_modules/@azure/core-client/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const dist_esm_log_logger = esm_createClientLogger("core-client");
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/serviceClient.js
+;// ./node_modules/@azure/core-client/dist/esm/serviceClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17679,7 +17773,7 @@ class ServiceClient {
         // so we have to pass `this` below in order to search these properties if they're
         // not part of OperationArguments
         const url = getRequestUrl(endpoint, operationSpec, operationArguments, this);
-        const request = esm_pipelineRequest_createPipelineRequest({
+        const request = pipelineRequest_createPipelineRequest({
             url,
         });
         request.method = operationSpec.httpMethod;
@@ -17770,7 +17864,9 @@ function getCredentialScopes(options) {
     return undefined;
 }
 //# sourceMappingURL=serviceClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/authorizeRequestOnClaimChallenge.js
+;// ./node_modules/@azure/core-client/dist/esm/authorizeRequestOnClaimChallenge.js
+/* unused harmony import specifier */ var coreClientLogger;
+/* unused harmony import specifier */ var authorizeRequestOnClaimChallenge_decodeStringToString;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17834,7 +17930,7 @@ async function authorizeRequestOnClaimChallenge(onChallengeOptions) {
         return false;
     }
     const accessToken = await onChallengeOptions.getAccessToken(parsedChallenge.scope ? [parsedChallenge.scope] : scopes, {
-        claims: decodeStringToString(parsedChallenge.claims),
+        claims: authorizeRequestOnClaimChallenge_decodeStringToString(parsedChallenge.claims),
     });
     if (!accessToken) {
         return false;
@@ -17843,7 +17939,7 @@ async function authorizeRequestOnClaimChallenge(onChallengeOptions) {
     return true;
 }
 //# sourceMappingURL=authorizeRequestOnClaimChallenge.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/authorizeRequestOnTenantChallenge.js
+;// ./node_modules/@azure/core-client/dist/esm/authorizeRequestOnTenantChallenge.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -17959,7 +18055,7 @@ function requestToOptions(request) {
     };
 }
 //# sourceMappingURL=authorizeRequestOnTenantChallenge.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-client/dist/esm/index.js
+;// ./node_modules/@azure/core-client/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -17971,7 +18067,7 @@ function requestToOptions(request) {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/util.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/util.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -18002,13 +18098,13 @@ const passThroughProps = new Set([
 function toPipelineRequest(webResource, options = {}) {
     const compatWebResource = webResource;
     const request = compatWebResource[util_originalRequestSymbol];
-    const headers = esm_httpHeaders_createHttpHeaders(webResource.headers.toJson({ preserveCase: true }));
+    const headers = httpHeaders_createHttpHeaders(webResource.headers.toJson({ preserveCase: true }));
     if (request) {
         request.headers = headers;
         return request;
     }
     else {
-        const newRequest = esm_pipelineRequest_createPipelineRequest({
+        const newRequest = pipelineRequest_createPipelineRequest({
             url: webResource.url,
             method: webResource.method,
             headers,
@@ -18234,7 +18330,7 @@ class HttpHeaders {
     }
 }
 //# sourceMappingURL=util.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/response.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/response.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -18288,7 +18384,7 @@ function toCompatResponse(response, options) {
 function response_toPipelineResponse(compatResponse) {
     const extendedCompatResponse = compatResponse;
     const response = extendedCompatResponse[originalResponse];
-    const headers = esm_httpHeaders_createHttpHeaders(compatResponse.headers.toJson({ preserveCase: true }));
+    const headers = httpHeaders_createHttpHeaders(compatResponse.headers.toJson({ preserveCase: true }));
     if (response) {
         response.headers = headers;
         return response;
@@ -18302,7 +18398,7 @@ function response_toPipelineResponse(compatResponse) {
     }
 }
 //# sourceMappingURL=response.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/extendedClient.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/extendedClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -18355,7 +18451,7 @@ class ExtendedServiceClient extends ServiceClient {
     }
 }
 //# sourceMappingURL=extendedClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/policies/requestPolicyFactoryPolicy.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/policies/requestPolicyFactoryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -18407,7 +18503,7 @@ function createRequestPolicyFactoryPolicy(factories) {
     };
 }
 //# sourceMappingURL=requestPolicyFactoryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/httpClientAdapter.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/httpClientAdapter.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -18426,7 +18522,7 @@ function convertHttpClient(requestPolicyClient) {
     };
 }
 //# sourceMappingURL=httpClientAdapter.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-http-compat/dist/esm/index.js
+;// ./node_modules/@azure/core-http-compat/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -18441,7 +18537,7 @@ function convertHttpClient(requestPolicyClient) {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/path-expression-matcher/src/Expression.js
+;// ./node_modules/path-expression-matcher/src/Expression.js
 /**
  * Expression - Parses and stores a tag pattern expression
  * 
@@ -18674,7 +18770,7 @@ class Expression {
     return this.pattern;
   }
 }
-;// CONCATENATED MODULE: ./node_modules/path-expression-matcher/src/Matcher.js
+;// ./node_modules/path-expression-matcher/src/Matcher.js
 
 
 /**
@@ -19339,7 +19435,7 @@ class Matcher {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-builder/src/util.js
+;// ./node_modules/fast-xml-builder/src/util.js
 
 
 // String(val)/val.toString() drop the sign of -0 (e.g. String(-0) === '0'), silently
@@ -19363,7 +19459,38 @@ function safeCdata(val) {
 function escapeAttribute(val) {
   return valToStr(val).replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 }
-;// CONCATENATED MODULE: ./node_modules/xml-naming/src/index.js
+
+/**
+ * Resolve a tag or attribute name through sanitizeName if configured.
+ * Validation via xml-naming's qName is performed first; the sanitizeName
+ * callback is invoked only when the name is invalid. If sanitizeName is
+ * false (default), no validation occurs and the name is used as-is.
+ *
+ * @param {string}  name        - raw name from the JS object
+ * @param {boolean} isAttribute - true when resolving an attribute name
+ * @param {object}  options
+ * @param {Matcher} matcher     - current matcher state (readonly from callback perspective)
+ * @param {function} qNameValidator - function to validate tag names
+ */
+
+function resolveName(name, isAttribute, options, matcher, validator) {
+  if (!options.sanitizeName) return name;
+
+  // Processing-instruction names: validate the part after the leading "?"
+  const isPI = !isAttribute && name[0] === '?';
+  const bare = isPI ? name.slice(1) : name;
+
+  if (validator(bare)) return name;
+
+  const result = options.sanitizeName(bare, { isAttribute, matcher: matcher.readOnly() });
+
+  // Never trust the callback's output
+  if (typeof result !== 'string' || !validator(result)) {
+    throw new Error(`sanitizeName returned an invalid XML name for "${bare}"`);
+  }
+  return isPI ? '?' + result : result;
+}
+;// ./node_modules/xml-naming/src/index.js
 /**
  * xml-naming
  * Validates XML Name productions as defined in the XML 1.0 and 1.1 specifications.
@@ -19459,6 +19586,13 @@ const nameChar11 =
 //   supplementary code points rather than lone surrogates (which are illegal XML).
 // ---------------------------------------------------------------------------
 
+// XML whitespace production S ::= (#x20 | #x9 | #xD | #xA)+ (same in 1.0 and 1.1).
+// Deliberately NOT JS `\s`: `\s` also matches U+1680 and U+FEFF, which are valid
+// NameChars, so `[NameChar]+(?:\s+[NameChar]+)*` has overlapping quantifiers and
+// backtracks exponentially on a failing match (ReDoS). The separator class must
+// stay disjoint from the NameChar class.
+const XML_WS = '\\x20\\x09\\x0D\\x0A';
+
 const buildRegexes = (startChar, char, flags = '') => {
   const ncStart = startChar.replace(':', '');
   const ncChar = char.replace(':', '');
@@ -19469,7 +19603,7 @@ const buildRegexes = (startChar, char, flags = '') => {
     ncName: new RegExp(`^${ncNamePat}$`, flags),
     qName: new RegExp(`^${ncNamePat}(?::${ncNamePat})?$`, flags),
     nmToken: new RegExp(`^[${char}]+$`, flags),
-    nmTokens: new RegExp(`^[${char}]+(?:\\s+[${char}]+)*$`, flags),
+    nmTokens: new RegExp(`^[${char}]+(?:[${XML_WS}]+[${char}]+)*$`, flags),
   };
 };
 
@@ -19520,7 +19654,7 @@ const getRegexes = (xmlVersion = '1.0', asciiOnly = false) => {
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const src_name = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).name.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).name.test(str);
 
 /**
  * Returns true if the string is a valid NCName (Non-Colonized Name).
@@ -19531,7 +19665,7 @@ const src_name = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const ncName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).ncName.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).ncName.test(str);
 
 /**
  * Returns true if the string is a valid QName (Qualified Name).
@@ -19542,7 +19676,7 @@ const ncName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const qName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).qName.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).qName.test(str);
 
 /**
  * Returns true if the string is a valid NMToken.
@@ -19553,7 +19687,7 @@ const qName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const nmToken = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).nmToken.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).nmToken.test(str);
 
 /**
  * Returns true if the string is a valid NMTokens value.
@@ -19564,7 +19698,7 @@ const nmToken = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const nmTokens = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).nmTokens.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).nmTokens.test(str);
 
 // ---------------------------------------------------------------------------
 // Memoized validator factory
@@ -19592,6 +19726,9 @@ const nmTokens = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
 
 const PRODUCTIONS = ['name', 'ncName', 'qName', 'nmToken', 'nmTokens'];
 
+// Real tag/attribute vocabularies are short. validate but dont cache
+const MAX_CACHED_LENGTH = 256;
+
 /**
  * Returns a memoized boolean validator function for a single production,
  * with opts fixed at creation time.
@@ -19614,11 +19751,13 @@ const createValidator = (production, { xmlVersion = '1.0', asciiOnly = false, ma
   let cache = new Map();
 
   const validator = (str) => {
+    if (typeof str !== 'string') return false; // never becomes a cache key
+
     const cached = cache.get(str);
     if (cached !== undefined) return cached;
 
     const result = regex.test(str);
-    if (cache.size < maxCacheSize) cache.set(str, result);
+    if (cache.size < maxCacheSize && str.length <= MAX_CACHED_LENGTH) cache.set(str, result);
     return result;
   };
 
@@ -19644,6 +19783,10 @@ const validate = (str, production, { xmlVersion = '1.0', asciiOnly = false } = {
     throw new TypeError(
       `Unknown production "${production}". Must be one of: ${PRODUCTIONS.join(', ')}`
     );
+  }
+
+  if (typeof str !== 'string') {
+    return { valid: false, production, input: str, reason: 'Input must be a string' };
   }
 
   const validators = { name: src_name, ncName, qName, nmToken, nmTokens };
@@ -19746,7 +19889,8 @@ const sanitize = (str, production = 'name', { replacement = '_', asciiOnly = fal
 
   return result || replacement;
 };
-;// CONCATENATED MODULE: ./node_modules/fast-xml-builder/src/orderedJs2Xml.js
+
+;// ./node_modules/fast-xml-builder/src/orderedJs2Xml.js
 
 
 
@@ -19773,24 +19917,6 @@ function detectXmlVersionFromArray(jArray, options) {
         }
     }
     return '1.0';
-}
-
-/**
- * Resolve a tag or attribute name through sanitizeName if configured.
- * Validation via xml-naming's qName is performed first; the sanitizeName
- * callback is invoked only when the name is invalid. If sanitizeName is
- * false (default), no validation occurs and the name is used as-is.
- *
- * @param {string}  name        - raw name from the JS object
- * @param {boolean} isAttribute - true when resolving an attribute name
- * @param {object}  options
- * @param {Matcher} matcher     - current matcher state (readonly from callback perspective)
- * @param {function} qNameValidator - function to validate tag names
- */
-function resolveTagName(name, isAttribute, options, matcher, qNameValidator) {
-    if (!options.sanitizeName) return name;
-    if (qNameValidator(name)) return name;
-    return options.sanitizeName(name, { isAttribute, matcher: matcher.readOnly() });
 }
 
 /**
@@ -19853,13 +19979,13 @@ function arrToStr(arr, options, indentation, matcher, stopNodeExpressions, qName
         // are not user-supplied XML element names.
         const isSpecialName = rawTagName === options.textNodeName
             || rawTagName === options.cdataPropName
-            || rawTagName === options.commentPropName
-            || rawTagName[0] === '?';
+            || rawTagName === options.commentPropName;
+        //|| rawTagName[0] === '?';
 
         // Resolve tag name (may transform it; may throw for invalid names)
         const tagName = isSpecialName
             ? rawTagName
-            : resolveTagName(rawTagName, false, options, matcher, qNameValidator);
+            : resolveName(rawTagName, false, options, matcher, qNameValidator);
 
         // Extract attributes from ":@" property
         const attrValues = extractAttributeValues(tagObj[":@"], options);
@@ -19924,7 +20050,7 @@ function arrToStr(arr, options, indentation, matcher, stopNodeExpressions, qName
         // If this is a stopNode, get raw content without processing
         let tagValue;
         if (isStopNode) {
-            tagValue = orderedJs2Xml_getRawContent(tagObj[rawTagName], options);
+            tagValue = orderedJs2Xml_getRawContent(tagObj[rawTagName], options, matcher.getDepth());
         } else {
             tagValue = arrToStr(tagObj[rawTagName], options, newIdentation, matcher, stopNodeExpressions, qNameValidator);
         }
@@ -19981,7 +20107,10 @@ function extractAttributeValues(attrMap, options) {
  * Extract raw content from a stopNode without any processing
  * This preserves the content exactly as-is, including special characters
  */
-function orderedJs2Xml_getRawContent(arr, options) {
+function orderedJs2Xml_getRawContent(arr, options, depth = 0) {
+    if (options.maxNestedTags && depth > options.maxNestedTags) {
+        throw new Error("Maximum nested tags exceeded");
+    }
     if (!Array.isArray(arr)) {
         // Non-array values return as-is
         if (arr !== undefined && arr !== null) {
@@ -20010,7 +20139,7 @@ function orderedJs2Xml_getRawContent(arr, options) {
         } else if (tagName) {
             // Nested tags within stopNode — no sanitizeName, content is raw
             const attStr = attr_to_str_raw(item[":@"], options);
-            const nestedContent = orderedJs2Xml_getRawContent(item[tagName], options);
+            const nestedContent = orderedJs2Xml_getRawContent(item[tagName], options, depth + 1);
 
             if (!nestedContent || nestedContent.length === 0) {
                 content += `<${tagName}${attStr}/>`;
@@ -20065,7 +20194,7 @@ function attr_to_str(attrMap, options, isStopNode, matcher, qNameValidator) {
             const cleanAttrName = attr.substr(options.attributeNamePrefix.length);
             const resolvedAttrName = isStopNode
                 ? cleanAttrName  // stopNodes are raw — skip sanitizeName for attr names too
-                : resolveTagName(cleanAttrName, true, options, matcher, qNameValidator);
+                : resolveName(cleanAttrName, true, options, matcher, qNameValidator);
 
             let attrVal;
             if (isStopNode) {
@@ -20107,7 +20236,7 @@ function replaceEntitiesValue(textValue, options) {
     }
     return textValue;
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-builder/src/ignoreAttributes.js
+;// ./node_modules/fast-xml-builder/src/ignoreAttributes.js
 function getIgnoreAttributesFn(ignoreAttributes) {
     if (typeof ignoreAttributes === 'function') {
         return ignoreAttributes
@@ -20126,7 +20255,7 @@ function getIgnoreAttributesFn(ignoreAttributes) {
     }
     return () => false
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-builder/src/fxb.js
+;// ./node_modules/fast-xml-builder/src/fxb.js
 
 //parse Empty Node as self closing node
 
@@ -20249,24 +20378,6 @@ function detectXmlVersionFromObj(jObj, options) {
   return '1.0';
 }
 
-/**
- * Resolve a tag or attribute name through sanitizeName if configured.
- * Validation via xml-naming's qName is performed first; the sanitizeName
- * callback is invoked only when the name is invalid. If sanitizeName is
- * false (default), no validation occurs and the name is used as-is.
- *
- * @param {string}  name        - raw name from the JS object
- * @param {boolean} isAttribute - true when resolving an attribute name
- * @param {object}  options
- * @param {Matcher} matcher     - current matcher state (readonly from callback perspective)
- * @param {function} qNameValidator - function to validate tag names
- */
-function fxb_resolveTagName(name, isAttribute, options, matcher, qNameValidator) {
-  if (!options.sanitizeName) return name;
-  if (qNameValidator(name)) return name;
-  return options.sanitizeName(name, { isAttribute, matcher: matcher.readOnly() });
-}
-
 Builder.prototype.build = function (jObj) {
   if (this.options.preserveOrder) {
     return toXml(jObj, this.options);
@@ -20307,12 +20418,12 @@ Builder.prototype.j2x = function (jObj, level, matcher, qNameValidator) {
       || key === this.options.cdataPropName
       || key === this.options.commentPropName
       || (this.options.attributesGroupName && key === this.options.attributesGroupName)
-      || this.isAttribute(key)
-      || key[0] === '?';
+      || this.isAttribute(key);
+    //|| key[0] === '?';
 
     const resolvedKey = isSpecialKey
       ? key
-      : fxb_resolveTagName(key, false, this.options, matcher, qNameValidator);
+      : resolveName(key, false, this.options, matcher, qNameValidator);
 
     if (typeof jObj[key] === 'undefined') {
       // supress undefined node only if it is not an attribute
@@ -20337,7 +20448,7 @@ Builder.prototype.j2x = function (jObj, level, matcher, qNameValidator) {
       const attr = this.isAttribute(key);
       if (attr && !this.ignoreAttributesFn(attr, jPath)) {
         // Resolve the attribute name through sanitizeName
-        const resolvedAttr = fxb_resolveTagName(attr, true, this.options, matcher, qNameValidator);
+        const resolvedAttr = resolveName(attr, true, this.options, matcher, qNameValidator);
         attrStr += this.buildAttrPairStr(resolvedAttr, valToStr(jObj[key]), isCurrentStopNode);
       } else if (!attr) {
         //tag value
@@ -20427,7 +20538,7 @@ Builder.prototype.j2x = function (jObj, level, matcher, qNameValidator) {
         const L = Ks.length;
         for (let j = 0; j < L; j++) {
           // Resolve attribute names inside attributesGroupName
-          const resolvedAttr = fxb_resolveTagName(Ks[j], true, this.options, matcher, qNameValidator);
+          const resolvedAttr = resolveName(Ks[j], true, this.options, matcher, qNameValidator);
           attrStr += this.buildAttrPairStr(resolvedAttr, valToStr(jObj[key][Ks[j]]), isCurrentStopNode);
         }
       } else {
@@ -20460,7 +20571,7 @@ function processTextOrObjNode(object, key, level, matcher, qNameValidator) {
 
   if (isStopNode) {
     // For stopNodes, build raw content without entity encoding
-    const rawContent = this.buildRawContent(object);
+    const rawContent = this.buildRawContent(object, matcher.getDepth());
     const attrStr = this.buildAttributesForStopNode(object);
     matcher.pop();
     return this.buildObjectNode(rawContent, key, attrStr, level);
@@ -20516,7 +20627,10 @@ Builder.prototype.extractAttributes = function (obj) {
 };
 
 // Build raw content for stopNode without entity encoding
-Builder.prototype.buildRawContent = function (obj) {
+Builder.prototype.buildRawContent = function (obj, depth = 0) {
+  if (this.options.maxNestedTags && depth >= this.options.maxNestedTags) {
+    throw new Error("Maximum nested tags exceeded");
+  }
   if (typeof obj === 'string') {
     return obj; // Already a string, return as-is
   }
@@ -20550,7 +20664,7 @@ Builder.prototype.buildRawContent = function (obj) {
         if (typeof item === 'string' || typeof item === 'number') {
           content += `<${key}>${item}</${key}>`;
         } else if (typeof item === 'object' && item !== null) {
-          const nestedContent = this.buildRawContent(item);
+          const nestedContent = this.buildRawContent(item, depth + 1);
           const nestedAttrs = this.buildAttributesForStopNode(item);
           if (nestedContent === '') {
             content += `<${key}${nestedAttrs}/>`;
@@ -20561,7 +20675,7 @@ Builder.prototype.buildRawContent = function (obj) {
       }
     } else if (typeof value === 'object' && value !== null) {
       // Nested object
-      const nestedContent = this.buildRawContent(value);
+      const nestedContent = this.buildRawContent(value, depth + 1);
       const nestedAttrs = this.buildAttributesForStopNode(value);
       if (nestedContent === '') {
         content += `<${key}${nestedAttrs}/>`;
@@ -20736,14 +20850,14 @@ function isAttribute(name /*, options*/) {
     return false;
   }
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+;// ./node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
 // Re-export from fast-xml-builder for backward compatibility
 
 /* harmony default export */ const json2xml = (Builder);
 
 // If there are any named exports you also want to re-export:
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/util.js
+;// ./node_modules/fast-xml-parser/src/util.js
 
 
 const nameStartChar = ':A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD';
@@ -20805,7 +20919,7 @@ const DANGEROUS_PROPERTY_NAMES = [
 ];
 
 const criticalProperties = ["__proto__", "constructor", "prototype"];
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/validator.js
+;// ./node_modules/fast-xml-parser/src/validator.js
 
 
 
@@ -21129,9 +21243,9 @@ function readAttributeStr(xmlData, i) {
  * and moving to the next starting position — one full backtrack per
  * position, which is quadratic in the length of the run.
  *
- * A single forward-only scan can never backtrack, so it can't be made slow
- * this way no matter how much whitespace the input contains — it's always
- * proportional to the length of the string, once.
+ * The scan is forward-only: the cursor never moves backwards, so each
+ * character is visited a constant number of times and the cost is linear
+ * in the length of the string.
  *
  * Each returned token mirrors the shape the old regex match array had, so
  * the validation logic below (which reads token[1]..token[6]) didn't need
@@ -21163,8 +21277,7 @@ function scanAttributeTokens(attrStr) {
 
     if (attrStr[i] === '=') {
       // No name before this '=' — not a valid attribute start. Move past
-      // just this one character and try again from the next position.
-      i = tokenStart + 1;
+      i++;
       continue;
     }
 
@@ -21324,7 +21437,7 @@ function getLineNumberForPosition(xmlData, index) {
 function getPositionFromMatch(match) {
   return match.startIndex + match[1].length;
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/fxp.js
+;// ./node_modules/fast-xml-parser/src/fxp.js
 
 
 
@@ -21335,7 +21448,7 @@ const XMLValidator = {
   validate: validator_validate
 }
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 
 
 
@@ -21500,7 +21613,7 @@ const buildOptions = function (options) {
   //console.debug(built.processEntities)
   return built;
 };
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 
 
 let METADATA_SYMBOL;
@@ -21556,7 +21669,7 @@ class XmlNode {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 
 
 class DocTypeReader {
@@ -21983,7 +22096,7 @@ function validateEntityName(name, xmlVersion) {
     else
         throw new Error(`Invalid entity name ${name}`);
 }
-;// CONCATENATED MODULE: ./node_modules/anynum/digitTable.js
+;// ./node_modules/anynum/digitTable.js
 /**
  * Flat lookup table: maps Unicode code point → ASCII digit (0-9).
  * Only decimal digit characters (Unicode category Nd) are included.
@@ -22101,7 +22214,7 @@ for (const zero of SCRIPT_ZEROS) {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/anynum/anynum.js
+;// ./node_modules/anynum/anynum.js
 
 
 
@@ -22237,7 +22350,7 @@ function anynum(str) {
 
 
 /* harmony default export */ const anynum_anynum = (anynum);
-;// CONCATENATED MODULE: ./node_modules/strnum/strnum.js
+;// ./node_modules/strnum/strnum.js
 const hexRegex = /^[-+]?0x[a-fA-F0-9]+$/;
 const binRegex = /^0b[01]+$/;
 const octRegex = /^0o[0-7]+$/;
@@ -22415,7 +22528,7 @@ function handleInfinity(str, num, options) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/ignoreAttributes.js
+;// ./node_modules/fast-xml-parser/src/ignoreAttributes.js
 function ignoreAttributes_getIgnoreAttributesFn(ignoreAttributes) {
     if (typeof ignoreAttributes === 'function') {
         return ignoreAttributes
@@ -22434,7 +22547,7 @@ function ignoreAttributes_getIgnoreAttributesFn(ignoreAttributes) {
     }
     return () => false
 }
-;// CONCATENATED MODULE: ./node_modules/path-expression-matcher/src/ExpressionSet.js
+;// ./node_modules/path-expression-matcher/src/ExpressionSet.js
 /**
  * ExpressionSet - An indexed collection of Expressions for efficient bulk matching
  *
@@ -22661,7 +22774,7 @@ class ExpressionSet {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/@nodable/entities/src/entities.js
+;// ./node_modules/@nodable/entities/src/entities.js
 // ---------------------------------------------------------------------------
 // Complete HTML5 named entity reference
 // Organized by logical categories for easy maintenance and selective importing
@@ -22671,7 +22784,7 @@ class ExpressionSet {
  * Basic Latin & Special Characters
  * @type {Record<string, string>}
  */
-const BASIC_LATIN = {
+const BASIC_LATIN = (/* unused pure expression or super */ null && ({
   amp: '&',
   AMP: '&',
   lt: '<',
@@ -22749,13 +22862,13 @@ const BASIC_LATIN = {
   times: '×',
   div: '÷',
   divide: '÷',
-};
+}));
 
 /**
  * Latin Extended & Accented Letters (A-Z)
  * @type {Record<string, string>}
  */
-const LATIN_ACCENTS = {
+const LATIN_ACCENTS = (/* unused pure expression or super */ null && ({
   Agrave: 'À',
   agrave: 'à',
   Aacute: 'Á',
@@ -22819,13 +22932,13 @@ const LATIN_ACCENTS = {
   szlig: 'ß',
   yuml: 'ÿ',
   Yuml: 'Ÿ',
-};
+}));
 
 /**
  * Latin Extended (Letters with diacritics)
  * @type {Record<string, string>}
  */
-const LATIN_EXTENDED = {
+const LATIN_EXTENDED = (/* unused pure expression or super */ null && ({
   Amacr: 'Ā',
   amacr: 'ā',
   Abreve: 'Ă',
@@ -22943,13 +23056,13 @@ const LATIN_EXTENDED = {
   zdot: 'ż',
   Zcaron: 'Ž',
   zcaron: 'ž',
-};
+}));
 
 /**
  * Greek Letters
  * @type {Record<string, string>}
  */
-const GREEK = {
+const GREEK = (/* unused pure expression or super */ null && ({
   Alpha: 'Α',
   alpha: 'α',
   Beta: 'Β',
@@ -23020,13 +23133,13 @@ const GREEK = {
   Gammad: 'Ϝ',
   gammad: 'ϝ',
   digamma: 'ϝ',
-};
+}));
 
 /**
  * Cyrillic Letters
  * @type {Record<string, string>}
  */
-const CYRILLIC = {
+const CYRILLIC = (/* unused pure expression or super */ null && ({
   Afr: '𝔄',
   afr: '𝔞',
   Acy: 'А',
@@ -23121,13 +23234,13 @@ const CYRILLIC = {
   ubrcy: 'ў',
   DZcy: 'Џ',
   dzcy: 'џ',
-};
+}));
 
 /**
  * Mathematical Operators & Relations
  * @type {Record<string, string>}
  */
-const MATH = {
+const MATH = (/* unused pure expression or super */ null && ({
   plus: '+',
   pm: '±',
   times: '×',
@@ -23209,13 +23322,13 @@ const MATH = {
   lesseqqgtr: '⪋',
   greater: '>',
   less: '<',
-};
+}));
 
 /**
  * Mathematical Operators (Advanced)
  * @type {Record<string, string>}
  */
-const MATH_ADVANCED = {
+const MATH_ADVANCED = (/* unused pure expression or super */ null && ({
   alefsym: 'ℵ',
   aleph: 'ℵ',
   beth: 'ℶ',
@@ -23336,13 +23449,13 @@ const MATH_ADVANCED = {
   npr: '⊀',
   nsucc: '⊁',
   nsc: '⊁',
-};
+}));
 
 /**
  * Arrows
  * @type {Record<string, string>}
  */
-const ARROWS = {
+const ARROWS = (/* unused pure expression or super */ null && ({
   larr: '←',
   leftarrow: '←',
   LeftArrow: '←',
@@ -23493,13 +23606,13 @@ const ARROWS = {
   LeftArrowBar: '⇤',
   rarrb: '⇥',
   RightArrowBar: '⇥',
-};
+}));
 
 /**
  * Geometric Shapes
  * @type {Record<string, string>}
  */
-const SHAPES = {
+const SHAPES = (/* unused pure expression or super */ null && ({
   square: '□',
   Square: '□',
   squ: '□',
@@ -23592,13 +23705,13 @@ const SHAPES = {
   boxvH: '╪',
   boxVh: '╫',
   boxVH: '╬',
-};
+}));
 
 /**
  * Punctuation & Diacritics
  * @type {Record<string, string>}
  */
-const PUNCTUATION = {
+const PUNCTUATION = (/* unused pure expression or super */ null && ({
   excl: '!',
   iexcl: '¡',
   brvbar: '¦',
@@ -23649,7 +23762,7 @@ const PUNCTUATION = {
   DiacriticalDot: '˙',
   DiacriticalDoubleAcute: '˝',
   grave: '`',
-};
+}));
 
 /**
  * Currency Symbols
@@ -23677,7 +23790,7 @@ const CURRENCY = {
  * Fractions
  * @type {Record<string, string>}
  */
-const FRACTIONS = {
+const FRACTIONS = (/* unused pure expression or super */ null && ({
   frac12: '½',
   half: '½',
   frac13: '⅓',
@@ -23695,13 +23808,13 @@ const FRACTIONS = {
   frac58: '⅝',
   frac78: '⅞',
   frasl: '⁄',
-};
+}));
 
 /**
  * Miscellaneous Symbols
  * @type {Record<string, string>}
  */
-const MISC_SYMBOLS = {
+const MISC_SYMBOLS = (/* unused pure expression or super */ null && ({
   trade: '™',
   TRADE: '™',
   telrec: '⌕',
@@ -23766,7 +23879,7 @@ const MISC_SYMBOLS = {
   nvDash: '⊭',
   nVdash: '⊮',
   nVDash: '⊯',
-};
+}));
 
 const XML = {
   amp: "&",
@@ -23801,7 +23914,7 @@ const COMMON_HTML = {
 // Note: NUMERIC_ENTITIES (&#NNN; / &#xHH;) are handled by the scanner directly
 // via String.fromCodePoint() without any map lookup.
 // ---------------------------------------------------------------------------
-;// CONCATENATED MODULE: ./node_modules/@nodable/entities/src/EntityDecoder.js
+;// ./node_modules/@nodable/entities/src/EntityDecoder.js
 // ---------------------------------------------------------------------------
 // Built-in named entity map  (name → replacement string)
 // No regex, no {regex,val} objects — just flat key/value pairs.
@@ -24446,7 +24559,7 @@ class EntityDecoder {
     return this._applyNCRAction(effective, token, cp);
   }
 }
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/sql.js
+;// ./node_modules/is-unsafe/src/contexts/sql.js
 /**
  * SQL context patterns — high-precision rules only.
  *
@@ -24543,7 +24656,7 @@ const SQL_PATTERNS = [
 
 /* harmony default export */ const sql = (SQL_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/sql-strict.js
+;// ./node_modules/is-unsafe/src/contexts/sql-strict.js
 /**
  * SQL-STRICT context patterns.
  *
@@ -24592,7 +24705,57 @@ const SQL_STRICT_PATTERNS = [...sql, ...SQL_STRICT_EXTRA];
 
 /* harmony default export */ const sql_strict = (SQL_STRICT_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/html.js
+;// ./node_modules/is-unsafe/src/util/decode-entities.js
+/**
+ * Decode the HTML character references that matter for markup-context
+ * detection.
+ *
+ * Browsers decode character references in attribute values before they
+ * interpret a URL, so `javascript&#58;alert(1)` in an href is the
+ * `javascript:` scheme. The HTML/XML/SVG rules match literal characters, so
+ * without this step such payloads slip through.
+ *
+ * Deliberately NOT a full entity decoder. It decodes only:
+ *   - decimal refs  &#58;  &#058;  &#00000058;  &#58   (any leading zeros,
+ *                   trailing ; optional — browsers accept both)
+ *   - hex refs      &#x3a; &#X3A; &#x0000003a; &#x3a   (same)
+ *   - named refs    &colon;  &Tab;  &NewLine;
+ *       Named refs are CASE-SENSITIVE and REQUIRE the trailing ';', exactly
+ *       like a browser (so `&COLON;` and `&colon` are not decoded).
+ *       &Tab; / &NewLine; matter because the URL parser strips tab/newline,
+ *       so `java&Tab;script:` is still a javascript: URL.
+ *
+ * It does NOT decode &amp; (single pass only), so double-encoded text such as
+ * "&amp;lt;script&amp;gt;" stays literal — a browser renders that as text.
+ *
+ * All quantifiers are bounded; no ReDoS risk.
+ *
+ * @param {string} input
+ * @returns {string}
+ */
+const NAMED = Object.freeze({
+  colon: ':',
+  Tab: '\t',
+  NewLine: '\n',
+});
+
+const ENTITY_RE =
+  /&(?:#[xX]0*([0-9a-fA-F]{1,6});?|#0*([0-9]{1,7});?|([a-zA-Z][a-zA-Z0-9]{1,15});)/g;
+
+function decodeEntities(input) {
+  if (input.indexOf('&') === -1) return input;
+
+  return input.replace(ENTITY_RE, (match, hex, dec, name) => {
+    if (name !== undefined) {
+      return Object.prototype.hasOwnProperty.call(NAMED, name) ? NAMED[name] : match;
+    }
+    const cp = hex !== undefined ? parseInt(hex, 16) : parseInt(dec, 10);
+    if (!Number.isFinite(cp) || cp > 0x10ffff) return match;
+    return String.fromCodePoint(cp);
+  });
+}
+
+;// ./node_modules/is-unsafe/src/contexts/html.js
 /**
  * HTML context patterns.
  *
@@ -24696,7 +24859,7 @@ const HTML_PATTERNS = [
 
 /* harmony default export */ const html = (HTML_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/xml.js
+;// ./node_modules/is-unsafe/src/contexts/xml.js
 /**
  * XML context patterns.
  *
@@ -24777,7 +24940,7 @@ const XML_PATTERNS = [
 
 /* harmony default export */ const xml = (XML_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/svg.js
+;// ./node_modules/is-unsafe/src/contexts/svg.js
 /**
  * SVG context patterns.
  *
@@ -24860,7 +25023,7 @@ const SVG_PATTERNS = [
 
 /* harmony default export */ const svg = (SVG_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/shell.js
+;// ./node_modules/is-unsafe/src/contexts/shell.js
 /**
  * SHELL context patterns.
  *
@@ -24967,7 +25130,7 @@ const SHELL_PATTERNS = [
 
 /* harmony default export */ const shell = (SHELL_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/redos.js
+;// ./node_modules/is-unsafe/src/contexts/redos.js
 /**
  * REDOS context patterns.
  *
@@ -25029,7 +25192,7 @@ const REDOS_PATTERNS = [
 
 /* harmony default export */ const redos = (REDOS_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/nosql.js
+;// ./node_modules/is-unsafe/src/contexts/nosql.js
 /**
  * NOSQL context patterns.
  *
@@ -25145,7 +25308,7 @@ const NOSQL_PATTERNS = [
 
 /* harmony default export */ const nosql = (NOSQL_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/contexts/log.js
+;// ./node_modules/is-unsafe/src/contexts/log.js
 /**
  * LOG context patterns.
  *
@@ -25245,7 +25408,7 @@ const LOG_PATTERNS = [
 
 /* harmony default export */ const contexts_log = (LOG_PATTERNS);
 
-;// CONCATENATED MODULE: ./node_modules/is-unsafe/src/index.js
+;// ./node_modules/is-unsafe/src/index.js
 /**
  * is-unsafe v2
  *
@@ -25275,6 +25438,11 @@ const LOG_PATTERNS = [
 
 
 
+// Markup contexts are also matched against an entity-decoded copy of the input,
+// because browsers decode HTML character references before interpreting a URL
+// scheme (e.g. javascript&#58;… is a javascript: URL).
+
+
 // ─── VALID_CONTEXTS convenience re-export ─────────────────────────────────
 // Importing this pulls in ALL contexts. Use it only when you need all of them
 // (e.g. for validation UI, tooling, or exhaustive audits).
@@ -25297,6 +25465,12 @@ const LOG_PATTERNS = [
 html.label       = 'HTML';
 xml.label        = 'XML';
 svg.label        = 'SVG';
+
+// Markup contexts: also test an entity-decoded copy (see util/decode-entities.js).
+// Non-markup contexts (SQL, SHELL, LOG, …) are matched byte-for-byte as supplied.
+html.decodeEntities = true;
+xml.decodeEntities  = true;
+svg.decodeEntities  = true;
 sql.label        = 'SQL';
 sql_strict.label = 'SQL-STRICT';
 shell.label      = 'SHELL';
@@ -25392,6 +25566,20 @@ function normalise(context) {
 }
 
 /**
+ * For markup contexts, return an entity-decoded copy of `value` to test
+ * alongside the raw input, or null when there is nothing extra to test.
+ *
+ * @param {string} value
+ * @param {Rule[]} list
+ * @returns {string|null}
+ */
+function decodedCopy(value, list) {
+  if (!list.decodeEntities) return null;
+  const decoded = decodeEntities(value);
+  return decoded === value ? null : decoded;
+}
+
+/**
  * Test value against a single PatternList. Returns the first MatchResult or null.
  *
  * @param {string} value
@@ -25400,8 +25588,9 @@ function normalise(context) {
  */
 function matchList(value, list) {
   const label = list.label ?? 'CUSTOM';
+  const decoded = decodedCopy(value, list);
   for (const rule of list) {
-    if (rule.pattern.test(value)) {
+    if (rule.pattern.test(value) || (decoded !== null && rule.pattern.test(decoded))) {
       return { context: label, id: rule.id, description: rule.description, pattern: rule.pattern };
     }
   }
@@ -25499,8 +25688,9 @@ function allUnsafe(value, context) {
 
   for (const list of lists) {
     const label = list.label ?? 'CUSTOM';
+    const decoded = decodedCopy(value, list);
     for (const rule of list) {
-      if (rule.pattern.test(value)) {
+      if (rule.pattern.test(value) || (decoded !== null && rule.pattern.test(decoded))) {
         results.push({ context: label, id: rule.id, description: rule.description, pattern: rule.pattern });
       }
     }
@@ -25512,7 +25702,7 @@ function allUnsafe(value, context) {
 
 /* harmony default export */ const src = ((/* unused pure expression or super */ null && (isUnsafe)));
 
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 
 ///@ts-check
 
@@ -25711,7 +25901,14 @@ function resolveNameSpace(tagname) {
 
 //TODO: change regex to capture NS
 //const attrsRegx = new RegExp("([\\w\\-\\.\\:]+)\\s*=\\s*(['\"])((.|\n)*?)\\2","gm");
-const attrsRegx = new RegExp('([^\\s=]+)\\s*(=\\s*([\'"])([\\s\\S]*?)\\3)?', 'gm');
+// The value is matched with a negated class per quote type rather than a lazy `[\s\S]*?` up to a
+// backreference, which is much slower on long values (SVG paths, data URIs)
+const attrsRegx = /([^\s=]+)\s*(=\s*(?:"([^"]*)"|'([^']*)'))?/gm;
+
+// value inside double quotes, or inside single quotes, or undefined when there is no value
+function attrValue(match) {
+  return match[3] !== undefined ? match[3] : match[4];
+}
 
 function buildAttributesMap(attrStr, jPath, tagName, force = false) {
   const options = this.options;
@@ -25731,7 +25928,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
 
     for (let i = 0; i < len; i++) {
       const attrName = this.resolveNameSpace(matches[i][1]);
-      const oldVal = matches[i][4];
+      const oldVal = attrValue(matches[i]);
 
       if (attrName.length && oldVal !== undefined) {
         let val = oldVal;
@@ -25767,7 +25964,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
         }
         aName = sanitizeName(aName, options);
 
-        if (matches[i][4] !== undefined) {
+        if (attrValue(matches[i]) !== undefined) {
           // Reuse already-processed value — no double entity replacement
           const oldVal = processedVals[i];
 
@@ -25798,7 +25995,15 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
   }
 }
 const parseXml = function (xmlData) {
-  xmlData = xmlData.replace(/\r\n?/g, "\n"); //TODO: remove this line
+  const options = this.options;
+  const crlfPositions = options.captureMetaData ? [] : undefined;
+  xmlData = xmlData.replace(/\r\n?/g, options.captureMetaData ? (newline, index) => {
+    if (newline.length === 2) {
+      // Store the position after earlier CRLF pairs have been normalized.
+      crlfPositions.push(index - crlfPositions.length);
+    }
+    return "\n";
+  } : "\n");
   const xmlObj = new XmlNode('!xml');
   let currentNode = xmlObj;
   let textData = "";
@@ -25811,7 +26016,6 @@ const parseXml = function (xmlData) {
   this.entityExpansionCount = 0;
   this.currentExpandedLength = 0;
   this.doctypefound = false;
-  const options = this.options;
   const docTypeReader = new DocTypeReader(options.processEntities);
   const xmlLen = xmlData.length;
   for (let i = 0; i < xmlLen; i++) {//for each char in XML data
@@ -25855,7 +26059,7 @@ const parseXml = function (xmlData) {
         currentNode = this.tagsNodeStack.pop() || xmlObj;//avoid recursion, set the parent tag scope
 
         if (options.captureMetaData && currentNode) {
-          currentNode.addEndIndex(closeIndex + 1);
+          currentNode.addEndIndex(getOriginalIndex(closeIndex + 1, crlfPositions));
         }
         textData = "";
         i = closeIndex;
@@ -25881,11 +26085,12 @@ const parseXml = function (xmlData) {
           if (tagData.tagName !== tagData.tagExp && tagData.attrExpPresent && options.ignoreAttributes !== true) {
             childNode[":@"] = attsMap
           }
-          this.addChild(currentNode, childNode, this.readonlyMatcher, i);
+          const startIndex = options.captureMetaData ? getOriginalIndex(i, crlfPositions) : i;
+          this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
 
           if (options.captureMetaData) {
             // closeIndex points at '?' of the closing '?>'
-            currentNode.addEndIndex(tagData.closeIndex + 2);
+            currentNode.addEndIndex(getOriginalIndex(tagData.closeIndex + 2, crlfPositions));
           }
         }
 
@@ -26017,7 +26222,7 @@ const parseXml = function (xmlData) {
           this.isCurrentNodeStopNode = this.isItStopNode();
         }
 
-        const startIndex = i;
+        const startIndex = options.captureMetaData ? getOriginalIndex(i, crlfPositions) : i;
         if (this.isCurrentNodeStopNode) {
           let tagContent = "";
 
@@ -26053,7 +26258,7 @@ const parseXml = function (xmlData) {
           this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
 
           if (options.captureMetaData) {
-            currentNode.addEndIndex(i + 1);
+            currentNode.addEndIndex(getOriginalIndex(i + 1, crlfPositions));
           }
         } else {
           //selfClosing tag
@@ -26067,7 +26272,7 @@ const parseXml = function (xmlData) {
             this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
 
             if (options.captureMetaData) {
-              currentNode.addEndIndex(closeIndex + 1);
+              currentNode.addEndIndex(getOriginalIndex(closeIndex + 1, crlfPositions));
             }
             this.matcher.pop(); // Pop self-closing tag
             this.isCurrentNodeStopNode = false; // Reset flag
@@ -26080,7 +26285,7 @@ const parseXml = function (xmlData) {
             this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
 
             if (options.captureMetaData) {
-              currentNode.addEndIndex(result.closeIndex + 1);
+              currentNode.addEndIndex(getOriginalIndex(result.closeIndex + 1, crlfPositions));
             }
             this.matcher.pop(); // Pop unpaired tag
             this.isCurrentNodeStopNode = false; // Reset flag
@@ -26111,6 +26316,17 @@ const parseXml = function (xmlData) {
     }
   }
   return xmlObj.child;
+}
+
+function getOriginalIndex(index, crlfPositions) {
+  let low = 0;
+  let high = crlfPositions.length;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (crlfPositions[middle] < index) low = middle + 1;
+    else high = middle;
+  }
+  return index + low;
 }
 
 function addChild(currentNode, childNode, matcher, startIndex) {
@@ -26203,7 +26419,6 @@ function isItStopNode() {
 function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
   //TODO: ignore boolean attributes in tag expression
   //TODO: if ignore attributes, dont read full attribute expression but the end. But read for xml declaration
-  let attrBoundary = 0;
   const len = xmlData.length;
   const closeCode0 = closingChar.charCodeAt(0);
   const closeCode1 = closingChar.length > 1 ? closingChar.charCodeAt(1) : -1;
@@ -26214,10 +26429,10 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
   for (let index = i; index < len; index++) {
     const code = xmlData.charCodeAt(index);
 
-    if (attrBoundary) {
-      if (code === attrBoundary) attrBoundary = 0;
-    } else if (code === 34 || code === 39) { // " or '
-      attrBoundary = code;
+    if (code === 34 || code === 39) { // " or '
+      // Skip the quoted value in one step: nothing inside it can close the tag
+      index = xmlData.indexOf(xmlData[index], index + 1);
+      if (index === -1) return;
     } else if (code === closeCode0) {
       if (closeCode1 !== -1) {
         if (xmlData.charCodeAt(index + 1) === closeCode1) {
@@ -26228,7 +26443,7 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
         result += xmlData.substring(segmentStart, index);
         return { data: result, index };
       }
-    } else if (code === 9 && !attrBoundary) { // \t - only replace with space outside attribute values
+    } else if (code === 9) { // \t - only replace with space outside attribute values
       // Flush accumulated segment, add space, start new segment
       result += xmlData.substring(segmentStart, index) + ' ';
       segmentStart = index + 1;
@@ -26291,6 +26506,8 @@ function readStopNodeData(xmlData, tagName, i) {
   const startIndex = i;
   // Starting at 1 since we already have an open tag
   let openTagCount = 1;
+  let lenient = false; // set once a quote-aware tag scan fails
+  let nextGt = -1; // cached index of the next '>'
 
   const xmllen = xmlData.length;
   for (; i < xmllen; i++) {
@@ -26322,14 +26539,29 @@ function readStopNodeData(xmlData, tagName, i) {
         const closeIndex = findClosingIndex(xmlData, "]]>", i, "StopNode is not closed.") - 2;
         i = closeIndex;
       } else {
-        const tagData = readTagExp(xmlData, i, false)
+        const tagData = lenient ? undefined : readTagExp(xmlData, i, false);
 
         if (tagData) {
-          const openTagName = tagData && tagData.tagName;
+          const openTagName = tagData.tagName;
           if (openTagName === tagName && tagData.tagExp[tagData.tagExp.length - 1] !== "/") {
             openTagCount++;
           }
           i = tagData.closeIndex;
+        } else {
+          // no closing '>'. use lenient approach to find '<' instead of readTagExp, to avoid repeated rescans.
+          lenient = true;
+          if (nextGt < i) {
+            nextGt = xmlData.indexOf(">", i);
+            if (nextGt === -1) return; // no '>' left, so no closing tag can follow
+          }
+          const nextLt = xmlData.indexOf("<", i + 1);
+          if (nextLt === -1 || nextLt > nextGt) { // looks like a real tag
+            const exp = xmlData.substring(i + 1, nextGt);
+            const sep = exp.search(/\s/);
+            const name = sep === -1 ? exp : exp.substring(0, sep);
+            if (name === tagName && exp[exp.length - 1] !== "/") openTagCount++;
+            i = nextGt;
+          } // else: treat this '<' as plain text
         }
       }
     }
@@ -26384,7 +26616,7 @@ function sanitizeName(name, options) {
   }
   return name;
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/node2json.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/node2json.js
 
 
 
@@ -26562,7 +26794,7 @@ function isLeafTag(obj, options) {
 
   return false;
 }
-;// CONCATENATED MODULE: ./node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+;// ./node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 /* global Uint8Array */
 
 
@@ -26640,7 +26872,7 @@ class XMLParser {
         return XmlNode.getMetaDataSymbol();
     }
 }
-;// CONCATENATED MODULE: ./node_modules/@azure/core-xml/dist/esm/xml.common.js
+;// ./node_modules/@azure/core-xml/dist/esm/xml.common.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -26652,7 +26884,7 @@ const xml_common_XML_ATTRKEY = "$";
  */
 const xml_common_XML_CHARKEY = "_";
 //# sourceMappingURL=xml.common.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-xml/dist/esm/xml.js
+;// ./node_modules/@azure/core-xml/dist/esm/xml.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -26731,7 +26963,7 @@ async function parseXML(str, opts = {}) {
     return parsedXml;
 }
 //# sourceMappingURL=xml.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/log.js
+;// ./node_modules/@azure/storage-blob/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -26741,8 +26973,8 @@ async function parseXML(str, opts = {}) {
 const storage_blob_dist_esm_log_logger = esm_createClientLogger("storage-blob");
 //# sourceMappingURL=log.js.map
 // EXTERNAL MODULE: external "events"
-var external_events_ = __webpack_require__(4434);
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/BuffersStream.js
+var external_events_ = __webpack_require__(8551);
+;// ./node_modules/@azure/storage-common/dist/esm/BuffersStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -26841,8 +27073,8 @@ class BuffersStream extends external_node_stream_.Readable {
 }
 //# sourceMappingURL=BuffersStream.js.map
 // EXTERNAL MODULE: external "node:buffer"
-var external_node_buffer_ = __webpack_require__(4573);
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/PooledBuffer.js
+var external_node_buffer_ = __webpack_require__(1786);
+;// ./node_modules/@azure/storage-common/dist/esm/PooledBuffer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -26850,7 +27082,7 @@ var external_node_buffer_ = __webpack_require__(4573);
 /**
  * maxBufferLength is max size of each buffer in the pooled buffers.
  */
-const maxBufferLength = external_node_buffer_.constants.MAX_LENGTH;
+const maxBufferLength = external_node_buffer_["default"].constants.MAX_LENGTH;
 /**
  * This class provides a buffer container which conceptually has no hard size limit.
  * It accepts a capacity, an array of input buffers and the total length of input data.
@@ -26938,7 +27170,7 @@ class PooledBuffer {
     }
 }
 //# sourceMappingURL=PooledBuffer.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/BufferScheduler.js
+;// ./node_modules/@azure/storage-common/dist/esm/BufferScheduler.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -27217,7 +27449,7 @@ class BufferScheduler {
     }
 }
 //# sourceMappingURL=BufferScheduler.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/crc64.js
+;// ./node_modules/@azure/storage-common/dist/esm/crc64.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30025,7 +30257,7 @@ Crc64Hash.prototype['OnFinal'] = Crc64Hash.prototype.OnFinal = /** @suppress {un
 /* harmony default export */ const crc64 = (NativeCRC64);
 // ESM-EXPORT-END
 
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StorageCRC64Calculator.js
+;// ./node_modules/@azure/storage-common/dist/esm/StorageCRC64Calculator.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // @ts-expect-error the crc64 js file is auto generated
@@ -30082,7 +30314,7 @@ class StorageCRC64Calculator {
     }
 }
 //# sourceMappingURL=StorageCRC64Calculator.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/streamHelpers.js
+;// ./node_modules/@azure/storage-common/dist/esm/streamHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -30094,7 +30326,7 @@ function signalStreamEnd(pushData) {
     pushData(null);
 }
 //# sourceMappingURL=streamHelpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StructuredMessageEncoding.js
+;// ./node_modules/@azure/storage-common/dist/esm/StructuredMessageEncoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30113,7 +30345,7 @@ var SMRegion;
     SMRegion[SMRegion["SegmentContent"] = 4] = "SegmentContent";
     SMRegion[SMRegion["Completed"] = 5] = "Completed";
 })(SMRegion || (SMRegion = {}));
-class StructuredMessageEncoding_StructuredMessageEncoding {
+class StructuredMessageEncoding {
     pushData;
     contentLength;
     messageLength;
@@ -30235,7 +30467,10 @@ class StructuredMessageEncoding_StructuredMessageEncoding {
     }
 }
 //# sourceMappingURL=StructuredMessageEncoding.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StructuredMessageEncodingStream.js
+;// ./node_modules/@azure/storage-common/dist/esm/StructuredMessageEncodingStream.js
+/* unused harmony import specifier */ var Stream;
+/* unused harmony import specifier */ var StructuredMessageEncodingStream_Readable;
+/* unused harmony import specifier */ var StructuredMessageEncodingStream_StructuredMessageEncoding;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30284,7 +30519,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (typeof source === "string") {
-        const s = new Readable();
+        const s = new StructuredMessageEncodingStream_Readable();
         s._read = () => { };
         s.push(source);
         s.push(null);
@@ -30296,7 +30531,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (source instanceof ArrayBuffer) {
-        const stream = Readable.from(Buffer.from(source));
+        const stream = StructuredMessageEncodingStream_Readable.from(Buffer.from(source));
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -30304,7 +30539,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (source instanceof Buffer) {
-        const stream = Readable.from(source);
+        const stream = StructuredMessageEncodingStream_Readable.from(source);
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -30312,7 +30547,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (ArrayBuffer.isView(source)) {
-        const stream = Readable.from(Buffer.from(source.buffer, source.byteOffset, source.byteLength));
+        const stream = StructuredMessageEncodingStream_Readable.from(Buffer.from(source.buffer, source.byteOffset, source.byteLength));
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -30337,7 +30572,7 @@ async function BrowserStream(source, contentLength) {
     let encodingStream = undefined;
     const stream = new ReadableStream({
         start(controller) {
-            encodingStream = new StructuredMessageEncoding((data) => {
+            encodingStream = new StructuredMessageEncodingStream_StructuredMessageEncoding((data) => {
                 controller.enqueue(data);
             }, contentLength);
         },
@@ -30363,7 +30598,7 @@ class StructuredMessageEncodingStream extends external_node_stream_.Readable {
     constructor(source, contentLength, options) {
         super({ highWaterMark: options.highWaterMark });
         this.source = source;
-        this.encodingMethods = new StructuredMessageEncoding_StructuredMessageEncoding((dataToHandle) => {
+        this.encodingMethods = new StructuredMessageEncoding((dataToHandle) => {
             if (!this.push(dataToHandle)) {
                 source.pause();
             }
@@ -30416,7 +30651,7 @@ class StructuredMessageEncodingStream extends external_node_stream_.Readable {
     }
 }
 //# sourceMappingURL=StructuredMessageEncodingStream.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StructuredMessageDecoding.js
+;// ./node_modules/@azure/storage-common/dist/esm/StructuredMessageDecoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30599,7 +30834,7 @@ class StructuredMessageDecoding {
     }
 }
 //# sourceMappingURL=StructuredMessageDecoding.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StructuredMessageDecodingStream.js
+;// ./node_modules/@azure/storage-common/dist/esm/StructuredMessageDecodingStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30679,7 +30914,8 @@ class StructuredMessageDecodingStream extends external_node_stream_.Readable {
     }
 }
 //# sourceMappingURL=StructuredMessageDecodingStream.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
+/* unused harmony import specifier */ var tspCreateEmptyPipeline;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30687,17 +30923,20 @@ class StructuredMessageDecodingStream extends external_node_stream_.Readable {
  * Creates a totally empty pipeline.
  * Useful for testing or creating a custom one.
  */
-function dist_esm_pipeline_createEmptyPipeline() {
+function esm_pipeline_createEmptyPipeline() {
     return tspCreateEmptyPipeline();
 }
 //# sourceMappingURL=pipeline.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const core_rest_pipeline_dist_esm_log_logger = esm_createClientLogger("core-rest-pipeline");
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+/* unused harmony import specifier */ var logPolicy_coreLogger;
+/* unused harmony import specifier */ var logPolicy_tspLogPolicyName;
+/* unused harmony import specifier */ var tspLogPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30705,19 +30944,21 @@ const core_rest_pipeline_dist_esm_log_logger = esm_createClientLogger("core-rest
 /**
  * The programmatic identifier of the logPolicy.
  */
-const policies_logPolicy_logPolicyName = (/* unused pure expression or super */ null && (tspLogPolicyName));
+const policies_logPolicy_logPolicyName = (/* unused pure expression or super */ null && (logPolicy_tspLogPolicyName));
 /**
  * A policy that logs all requests and responses.
  * @param options - Options to configure logPolicy.
  */
-function esm_policies_logPolicy_logPolicy(options = {}) {
+function policies_logPolicy_logPolicy(options = {}) {
     return tspLogPolicy({
-        logger: coreLogger.info,
+        logger: logPolicy_coreLogger.info,
         ...options,
     });
 }
 //# sourceMappingURL=logPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
+/* unused harmony import specifier */ var tspRedirectPolicyName;
+/* unused harmony import specifier */ var tspRedirectPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30731,11 +30972,13 @@ const policies_redirectPolicy_redirectPolicyName = (/* unused pure expression or
  * In the browser, this policy is not used.
  * @param options - Options to control policy behavior.
  */
-function esm_policies_redirectPolicy_redirectPolicy(options = {}) {
+function policies_redirectPolicy_redirectPolicy(options = {}) {
     return tspRedirectPolicy(options);
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
+/* unused harmony import specifier */ var userAgentPlatform_os;
+/* unused harmony import specifier */ var util_userAgentPlatform_process;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30749,22 +30992,24 @@ function util_userAgentPlatform_getHeaderName() {
 /**
  * @internal
  */
-async function esm_util_userAgentPlatform_setPlatformSpecificData(map) {
-    if (process && process.versions) {
-        const osInfo = `${os.type()} ${os.release()}; ${os.arch()}`;
-        if (process.versions.bun) {
-            map.set("Bun", `${process.versions.bun} (${osInfo})`);
+async function util_userAgentPlatform_setPlatformSpecificData(map) {
+    if (util_userAgentPlatform_process && util_userAgentPlatform_process.versions) {
+        const osInfo = `${userAgentPlatform_os.type()} ${userAgentPlatform_os.release()}; ${userAgentPlatform_os.arch()}`;
+        if (util_userAgentPlatform_process.versions.bun) {
+            map.set("Bun", `${util_userAgentPlatform_process.versions.bun} (${osInfo})`);
         }
-        else if (process.versions.deno) {
-            map.set("Deno", `${process.versions.deno} (${osInfo})`);
+        else if (util_userAgentPlatform_process.versions.deno) {
+            map.set("Deno", `${util_userAgentPlatform_process.versions.deno} (${osInfo})`);
         }
-        else if (process.versions.node) {
-            map.set("Node", `${process.versions.node} (${osInfo})`);
+        else if (util_userAgentPlatform_process.versions.node) {
+            map.set("Node", `${util_userAgentPlatform_process.versions.node} (${osInfo})`);
         }
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
+/* unused harmony import specifier */ var util_userAgent_setPlatformSpecificData;
+/* unused harmony import specifier */ var userAgent_SDK_VERSION;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30786,16 +31031,17 @@ function util_userAgent_getUserAgentHeaderName() {
 /**
  * @internal
  */
-async function esm_util_userAgent_getUserAgentValue(prefix) {
+async function util_userAgent_getUserAgentValue(prefix) {
     const runtimeInfo = new Map();
-    runtimeInfo.set("core-rest-pipeline", SDK_VERSION);
-    await setPlatformSpecificData(runtimeInfo);
+    runtimeInfo.set("core-rest-pipeline", userAgent_SDK_VERSION);
+    await util_userAgent_setPlatformSpecificData(runtimeInfo);
     const defaultAgent = util_userAgent_getUserAgentString(runtimeInfo);
     const userAgentValue = prefix ? `${prefix} ${defaultAgent}` : defaultAgent;
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
+/* unused harmony import specifier */ var policies_userAgentPolicy_getUserAgentValue;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30809,8 +31055,8 @@ const policies_userAgentPolicy_userAgentPolicyName = "userAgentPolicy";
  * the library version.
  * @param options - Options to customize the user agent value.
  */
-function esm_policies_userAgentPolicy_userAgentPolicy(options = {}) {
-    const userAgentValue = getUserAgentValue(options.userAgentPrefix);
+function policies_userAgentPolicy_userAgentPolicy(options = {}) {
+    const userAgentValue = policies_userAgentPolicy_getUserAgentValue(options.userAgentPrefix);
     return {
         name: policies_userAgentPolicy_userAgentPolicyName,
         async sendRequest(request, next) {
@@ -30822,7 +31068,8 @@ function esm_policies_userAgentPolicy_userAgentPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=userAgentPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/createFile.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/createFile.js
+/* unused harmony import specifier */ var createRawFile;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30842,13 +31089,13 @@ function createFile_createFile(content, name, options = {}) {
     return createRawFile(content, name, options);
 }
 //# sourceMappingURL=createFile.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function util_file_isNodeReadableStream(x) {
     return typeof x === "object" && x !== null && "pipe" in x && typeof x.pipe === "function";
 }
-const file_unimplementedMethods = {
+const file_unimplementedMethods = (/* unused pure expression or super */ null && ({
     arrayBuffer: () => {
         throw new Error("Not implemented");
     },
@@ -30861,7 +31108,7 @@ const file_unimplementedMethods = {
     text: () => {
         throw new Error("Not implemented");
     },
-};
+}));
 /**
  * Private symbol used as key on objects created using createFile containing the
  * original source of the file object.
@@ -30880,7 +31127,7 @@ const file_rawContent = Symbol("rawContent");
 /**
  * Type guard to check if a given object is a blob-like object with a raw content property.
  */
-function util_file_hasRawContent(x) {
+function file_hasRawContent(x) {
     return typeof x[file_rawContent] === "function";
 }
 /**
@@ -30890,8 +31137,8 @@ function util_file_hasRawContent(x) {
  *
  * @internal
  */
-function util_file_getRawContent(blob) {
-    if (util_file_hasRawContent(blob)) {
+function file_getRawContent(blob) {
+    if (file_hasRawContent(blob)) {
         return blob[file_rawContent]();
     }
     else {
@@ -30968,7 +31215,11 @@ function file_toArrayBuffer(source) {
     return source.map((x) => x);
 }
 //# sourceMappingURL=file.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
+/* unused harmony import specifier */ var tspMultipartPolicyName;
+/* unused harmony import specifier */ var tspMultipartPolicy;
+/* unused harmony import specifier */ var multipartPolicy_hasRawContent;
+/* unused harmony import specifier */ var multipartPolicy_getRawContent;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -30976,19 +31227,19 @@ function file_toArrayBuffer(source) {
 /**
  * Name of multipart policy
  */
-const esm_policies_multipartPolicy_multipartPolicyName = (/* unused pure expression or super */ null && (tspMultipartPolicyName));
+const policies_multipartPolicy_multipartPolicyName = (/* unused pure expression or super */ null && (tspMultipartPolicyName));
 /**
  * Pipeline policy for multipart requests
  */
-function esm_policies_multipartPolicy_multipartPolicy() {
+function policies_multipartPolicy_multipartPolicy() {
     const tspPolicy = tspMultipartPolicy();
     return {
-        name: esm_policies_multipartPolicy_multipartPolicyName,
+        name: policies_multipartPolicy_multipartPolicyName,
         sendRequest: async (request, next) => {
             if (request.multipartBody) {
                 for (const part of request.multipartBody.parts) {
-                    if (hasRawContent(part.body)) {
-                        part.body = getRawContent(part.body);
+                    if (multipartPolicy_hasRawContent(part.body)) {
+                        part.body = multipartPolicy_getRawContent(part.body);
                     }
                 }
             }
@@ -30997,7 +31248,9 @@ function esm_policies_multipartPolicy_multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
+/* unused harmony import specifier */ var tspDecompressResponsePolicyName;
+/* unused harmony import specifier */ var tspDecompressResponsePolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31013,47 +31266,54 @@ function esm_policies_decompressResponsePolicy_decompressResponsePolicy() {
     return tspDecompressResponsePolicy();
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+/* unused harmony import specifier */ var defaultRetryPolicy_tspDefaultRetryPolicyName;
+/* unused harmony import specifier */ var tspDefaultRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Name of the {@link defaultRetryPolicy}
  */
-const policies_defaultRetryPolicy_defaultRetryPolicyName = (/* unused pure expression or super */ null && (tspDefaultRetryPolicyName));
+const policies_defaultRetryPolicy_defaultRetryPolicyName = (/* unused pure expression or super */ null && (defaultRetryPolicy_tspDefaultRetryPolicyName));
 /**
  * A policy that retries according to three strategies:
  * - When the server sends a 429 response with a Retry-After header.
  * - When there are errors in the underlying transport layer (e.g. DNS lookup failures).
  * - Or otherwise if the outgoing request fails, it will retry with an exponentially increasing delay.
  */
-function esm_policies_defaultRetryPolicy_defaultRetryPolicy(options = {}) {
+function policies_defaultRetryPolicy_defaultRetryPolicy(options = {}) {
     return tspDefaultRetryPolicy(options);
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+/* unused harmony import specifier */ var formDataPolicy_tspFormDataPolicyName;
+/* unused harmony import specifier */ var tspFormDataPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * The programmatic identifier of the formDataPolicy.
  */
-const policies_formDataPolicy_formDataPolicyName = (/* unused pure expression or super */ null && (tspFormDataPolicyName));
+const policies_formDataPolicy_formDataPolicyName = (/* unused pure expression or super */ null && (formDataPolicy_tspFormDataPolicyName));
 /**
  * A policy that encodes FormData on the request into the body.
  */
-function esm_policies_formDataPolicy_formDataPolicy() {
+function policies_formDataPolicy_formDataPolicy() {
     return tspFormDataPolicy();
 }
 //# sourceMappingURL=formDataPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+/* unused harmony import specifier */ var proxyPolicy_tspProxyPolicyName;
+/* unused harmony import specifier */ var tspGetDefaultProxySettings;
+/* unused harmony import specifier */ var tspProxyPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * The programmatic identifier of the proxyPolicy.
  */
-const policies_proxyPolicy_proxyPolicyName = (/* unused pure expression or super */ null && (tspProxyPolicyName));
+const policies_proxyPolicy_proxyPolicyName = (/* unused pure expression or super */ null && (proxyPolicy_tspProxyPolicyName));
 /**
  * This method converts a proxy url into `ProxySettings` for use with ProxyPolicy.
  * If no argument is given, it attempts to parse a proxy URL from the environment
@@ -31071,18 +31331,20 @@ function policies_proxyPolicy_getDefaultProxySettings(proxyUrl) {
  * @param proxySettings - ProxySettings to use on each request.
  * @param options - additional settings, for example, custom NO_PROXY patterns
  */
-function esm_policies_proxyPolicy_proxyPolicy(proxySettings, options) {
+function policies_proxyPolicy_proxyPolicy(proxySettings, options) {
     return tspProxyPolicy(proxySettings, options);
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+/* unused harmony import specifier */ var agentPolicy_tspAgentPolicyName;
+/* unused harmony import specifier */ var tspAgentPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Name of the Agent Policy
  */
-const policies_agentPolicy_agentPolicyName = (/* unused pure expression or super */ null && (tspAgentPolicyName));
+const policies_agentPolicy_agentPolicyName = (/* unused pure expression or super */ null && (agentPolicy_tspAgentPolicyName));
 /**
  * Gets a pipeline policy that sets http.agent
  */
@@ -31090,14 +31352,16 @@ function esm_policies_agentPolicy_agentPolicy(agent) {
     return tspAgentPolicy(agent);
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+/* unused harmony import specifier */ var tlsPolicy_tspTlsPolicyName;
+/* unused harmony import specifier */ var tspTlsPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Name of the TLS Policy
  */
-const policies_tlsPolicy_tlsPolicyName = (/* unused pure expression or super */ null && (tspTlsPolicyName));
+const policies_tlsPolicy_tlsPolicyName = (/* unused pure expression or super */ null && (tlsPolicy_tspTlsPolicyName));
 /**
  * Gets a pipeline policy that adds the client certificate to the HttpClient agent for authentication.
  */
@@ -31105,7 +31369,7 @@ function esm_policies_tlsPolicy_tlsPolicy(tlsSettings) {
     return tspTlsPolicy(tlsSettings);
 }
 //# sourceMappingURL=tlsPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31113,16 +31377,24 @@ function esm_policies_tlsPolicy_tlsPolicy(tlsSettings) {
  * A custom error type for failed pipeline requests.
  */
 // eslint-disable-next-line @typescript-eslint/no-redeclare
-const dist_esm_restError_RestError = restError_RestError;
+const dist_esm_restError_RestError = RestError;
 /**
  * Typeguard for RestError
  * @param e - Something caught by a catch clause.
  */
-function dist_esm_restError_isRestError(e) {
-    return restError_isRestError(e);
+function esm_restError_isRestError(e) {
+    return isRestError(e);
 }
 //# sourceMappingURL=restError.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
+/* unused harmony import specifier */ var tracingPolicy_createTracingClient;
+/* unused harmony import specifier */ var tracingPolicy_SDK_VERSION;
+/* unused harmony import specifier */ var tracingPolicy_getUserAgentValue;
+/* unused harmony import specifier */ var tracingPolicy_logger;
+/* unused harmony import specifier */ var tracingPolicy_getErrorMessage;
+/* unused harmony import specifier */ var tracingPolicy_isError;
+/* unused harmony import specifier */ var tracingPolicy_isRestError;
+/* unused harmony import specifier */ var tracingPolicy_Sanitizer;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31142,9 +31414,9 @@ const tracingPolicy_tracingPolicyName = "tracingPolicy";
  * Requests made without a parent Span will not be recorded.
  * @param options - Options to configure the telemetry logged by the tracing policy.
  */
-function policies_tracingPolicy_tracingPolicy(options = {}) {
-    const userAgentPromise = getUserAgentValue(options.userAgentPrefix);
-    const sanitizer = new Sanitizer({
+function tracingPolicy_tracingPolicy(options = {}) {
+    const userAgentPromise = tracingPolicy_getUserAgentValue(options.userAgentPrefix);
+    const sanitizer = new tracingPolicy_Sanitizer({
         additionalAllowedQueryParameters: options.additionalAllowedQueryParameters,
     });
     const tracingClient = tracingPolicy_tryCreateTracingClient();
@@ -31182,14 +31454,14 @@ function policies_tracingPolicy_tracingPolicy(options = {}) {
 }
 function tracingPolicy_tryCreateTracingClient() {
     try {
-        return createTracingClient({
+        return tracingPolicy_createTracingClient({
             namespace: "",
             packageName: "@azure/core-rest-pipeline",
-            packageVersion: SDK_VERSION,
+            packageVersion: tracingPolicy_SDK_VERSION,
         });
     }
     catch (e) {
-        logger.warning(`Error when creating the TracingClient: ${getErrorMessage(e)}`);
+        tracingPolicy_logger.warning(`Error when creating the TracingClient: ${tracingPolicy_getErrorMessage(e)}`);
         return undefined;
     }
 }
@@ -31213,7 +31485,7 @@ function tracingPolicy_tryCreateSpan(tracingClient, request, spanAttributes) {
         return { span, tracingContext: updatedOptions.tracingOptions.tracingContext };
     }
     catch (e) {
-        logger.warning(`Skipping creating a tracing span due to an error: ${getErrorMessage(e)}`);
+        tracingPolicy_logger.warning(`Skipping creating a tracing span due to an error: ${tracingPolicy_getErrorMessage(e)}`);
         return undefined;
     }
 }
@@ -31221,15 +31493,15 @@ function tracingPolicy_tryProcessError(span, error) {
     try {
         span.setStatus({
             status: "error",
-            error: isError(error) ? error : undefined,
+            error: tracingPolicy_isError(error) ? error : undefined,
         });
-        if (isRestError(error) && error.statusCode) {
+        if (tracingPolicy_isRestError(error) && error.statusCode) {
             span.setAttribute("http.status_code", error.statusCode);
         }
         span.end();
     }
     catch (e) {
-        logger.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
+        tracingPolicy_logger.warning(`Skipping tracing span processing due to an error: ${tracingPolicy_getErrorMessage(e)}`);
     }
 }
 function tracingPolicy_tryProcessResponse(span, response) {
@@ -31250,11 +31522,27 @@ function tracingPolicy_tryProcessResponse(span, response) {
         span.end();
     }
     catch (e) {
-        logger.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
+        tracingPolicy_logger.warning(`Skipping tracing span processing due to an error: ${tracingPolicy_getErrorMessage(e)}`);
     }
 }
 //# sourceMappingURL=tracingPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_logPolicy;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_createEmptyPipeline;
+/* unused harmony import specifier */ var createPipelineFromOptions_redirectPolicy;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_userAgentPolicy;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_multipartPolicyName;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_multipartPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_decompressResponsePolicy;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_defaultRetryPolicy;
+/* unused harmony import specifier */ var esm_createPipelineFromOptions_formDataPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_isNodeLike;
+/* unused harmony import specifier */ var createPipelineFromOptions_proxyPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_setClientRequestIdPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_agentPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_tlsPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_tracingPolicy;
+/* unused harmony import specifier */ var createPipelineFromOptions_wrapAbortSignalLikePolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31276,40 +31564,40 @@ function tracingPolicy_tryProcessResponse(span, response) {
  * Create a new pipeline with a default set of customizable policies.
  * @param options - Options to configure a custom pipeline.
  */
-function dist_esm_createPipelineFromOptions_createPipelineFromOptions(options) {
-    const pipeline = createEmptyPipeline();
-    if (isNodeLike) {
+function esm_createPipelineFromOptions_createPipelineFromOptions(options) {
+    const pipeline = esm_createPipelineFromOptions_createEmptyPipeline();
+    if (createPipelineFromOptions_isNodeLike) {
         if (options.agent) {
-            pipeline.addPolicy(agentPolicy(options.agent));
+            pipeline.addPolicy(createPipelineFromOptions_agentPolicy(options.agent));
         }
         if (options.tlsOptions) {
-            pipeline.addPolicy(tlsPolicy(options.tlsOptions));
+            pipeline.addPolicy(createPipelineFromOptions_tlsPolicy(options.tlsOptions));
         }
-        pipeline.addPolicy(proxyPolicy(options.proxyOptions));
-        pipeline.addPolicy(decompressResponsePolicy());
+        pipeline.addPolicy(createPipelineFromOptions_proxyPolicy(options.proxyOptions));
+        pipeline.addPolicy(createPipelineFromOptions_decompressResponsePolicy());
     }
-    pipeline.addPolicy(wrapAbortSignalLikePolicy());
-    pipeline.addPolicy(formDataPolicy(), { beforePolicies: [multipartPolicyName] });
-    pipeline.addPolicy(userAgentPolicy(options.userAgentOptions));
-    pipeline.addPolicy(setClientRequestIdPolicy(options.telemetryOptions?.clientRequestIdHeaderName));
+    pipeline.addPolicy(createPipelineFromOptions_wrapAbortSignalLikePolicy());
+    pipeline.addPolicy(esm_createPipelineFromOptions_formDataPolicy(), { beforePolicies: [esm_createPipelineFromOptions_multipartPolicyName] });
+    pipeline.addPolicy(esm_createPipelineFromOptions_userAgentPolicy(options.userAgentOptions));
+    pipeline.addPolicy(createPipelineFromOptions_setClientRequestIdPolicy(options.telemetryOptions?.clientRequestIdHeaderName));
     // The multipart policy is added after policies with no phase, so that
     // policies can be added between it and formDataPolicy to modify
     // properties (e.g., making the boundary constant in recorded tests).
-    pipeline.addPolicy(multipartPolicy(), { afterPhase: "Deserialize" });
-    pipeline.addPolicy(defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
-    pipeline.addPolicy(tracingPolicy({ ...options.userAgentOptions, ...options.loggingOptions }), {
+    pipeline.addPolicy(esm_createPipelineFromOptions_multipartPolicy(), { afterPhase: "Deserialize" });
+    pipeline.addPolicy(esm_createPipelineFromOptions_defaultRetryPolicy(options.retryOptions), { phase: "Retry" });
+    pipeline.addPolicy(createPipelineFromOptions_tracingPolicy({ ...options.userAgentOptions, ...options.loggingOptions }), {
         afterPhase: "Retry",
     });
-    if (isNodeLike) {
+    if (createPipelineFromOptions_isNodeLike) {
         // Both XHR and Fetch expect to handle redirects automatically,
         // so only include this policy when we're in Node.
-        pipeline.addPolicy(redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
+        pipeline.addPolicy(createPipelineFromOptions_redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
     }
-    pipeline.addPolicy(logPolicy(options.loggingOptions), { afterPhase: "Sign" });
+    pipeline.addPolicy(esm_createPipelineFromOptions_logPolicy(options.loggingOptions), { afterPhase: "Sign" });
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -31343,7 +31631,7 @@ function wrapAbortSignal_wrapAbortSignalLike(abortSignalLike) {
     return { abortSignal: controller.signal, cleanup };
 }
 //# sourceMappingURL=wrapAbortSignal.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31351,8 +31639,8 @@ function wrapAbortSignal_wrapAbortSignalLike(abortSignalLike) {
 /**
  * Create the correct HttpClient for the current environment.
  */
-function dist_esm_defaultHttpClient_createDefaultHttpClient() {
-    const client = defaultHttpClient_createDefaultHttpClient();
+function esm_defaultHttpClient_createDefaultHttpClient() {
+    const client = createDefaultHttpClient();
     return {
         async sendRequest(request) {
             // we wrap any AbortSignalLike here since the TypeSpec runtime expects a native AbortSignal.
@@ -31371,7 +31659,8 @@ function dist_esm_defaultHttpClient_createDefaultHttpClient() {
     };
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
+/* unused harmony import specifier */ var tspCreateHttpHeaders;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31379,11 +31668,12 @@ function dist_esm_defaultHttpClient_createDefaultHttpClient() {
  * Creates an object that satisfies the `HttpHeaders` interface.
  * @param rawHeaders - A simple object representing initial headers
  */
-function dist_esm_httpHeaders_createHttpHeaders(rawHeaders) {
+function esm_httpHeaders_createHttpHeaders(rawHeaders) {
     return tspCreateHttpHeaders(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
+/* unused harmony import specifier */ var tspCreatePipelineRequest;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31392,37 +31682,41 @@ function dist_esm_httpHeaders_createHttpHeaders(rawHeaders) {
  * This method is to allow for the easy setting of default values and not required.
  * @param options - The options to create the request with.
  */
-function dist_esm_pipelineRequest_createPipelineRequest(options) {
+function esm_pipelineRequest_createPipelineRequest(options) {
     // Cast required due to difference between ts-http-runtime requiring AbortSignal while core-rest-pipeline allows
     // the more generic AbortSignalLike. The wrapAbortSignalLike pipeline policy will take care of ensuring that any AbortSignalLike in the request
     // is converted into a true AbortSignal.
     return tspCreatePipelineRequest(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+/* unused harmony import specifier */ var exponentialRetryPolicy_tspExponentialRetryPolicyName;
+/* unused harmony import specifier */ var exponentialRetryPolicy_tspExponentialRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * The programmatic identifier of the exponentialRetryPolicy.
  */
-const policies_exponentialRetryPolicy_exponentialRetryPolicyName = (/* unused pure expression or super */ null && (tspExponentialRetryPolicyName));
+const policies_exponentialRetryPolicy_exponentialRetryPolicyName = (/* unused pure expression or super */ null && (exponentialRetryPolicy_tspExponentialRetryPolicyName));
 /**
  * A policy that attempts to retry requests while introducing an exponentially increasing delay.
  * @param options - Options that configure retry logic.
  */
 function policies_exponentialRetryPolicy_exponentialRetryPolicy(options = {}) {
-    return tspExponentialRetryPolicy(options);
+    return exponentialRetryPolicy_tspExponentialRetryPolicy(options);
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+/* unused harmony import specifier */ var systemErrorRetryPolicy_tspSystemErrorRetryPolicyName;
+/* unused harmony import specifier */ var systemErrorRetryPolicy_tspSystemErrorRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Name of the {@link systemErrorRetryPolicy}
  */
-const policies_systemErrorRetryPolicy_systemErrorRetryPolicyName = (/* unused pure expression or super */ null && (tspSystemErrorRetryPolicyName));
+const policies_systemErrorRetryPolicy_systemErrorRetryPolicyName = (/* unused pure expression or super */ null && (systemErrorRetryPolicy_tspSystemErrorRetryPolicyName));
 /**
  * A retry policy that specifically seeks to handle errors in the
  * underlying transport layer (e.g. DNS lookup failures) rather than
@@ -31430,17 +31724,19 @@ const policies_systemErrorRetryPolicy_systemErrorRetryPolicyName = (/* unused pu
  * @param options - Options that customize the policy.
  */
 function policies_systemErrorRetryPolicy_systemErrorRetryPolicy(options = {}) {
-    return tspSystemErrorRetryPolicy(options);
+    return systemErrorRetryPolicy_tspSystemErrorRetryPolicy(options);
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+/* unused harmony import specifier */ var throttlingRetryPolicy_tspThrottlingRetryPolicyName;
+/* unused harmony import specifier */ var throttlingRetryPolicy_tspThrottlingRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 /**
  * Name of the {@link throttlingRetryPolicy}
  */
-const policies_throttlingRetryPolicy_throttlingRetryPolicyName = (/* unused pure expression or super */ null && (tspThrottlingRetryPolicyName));
+const policies_throttlingRetryPolicy_throttlingRetryPolicyName = (/* unused pure expression or super */ null && (throttlingRetryPolicy_tspThrottlingRetryPolicyName));
 /**
  * A policy that retries when the server sends a 429 response with a Retry-After header.
  *
@@ -31452,10 +31748,12 @@ const policies_throttlingRetryPolicy_throttlingRetryPolicyName = (/* unused pure
  * @param options - Options that configure retry logic.
  */
 function policies_throttlingRetryPolicy_throttlingRetryPolicy(options = {}) {
-    return tspThrottlingRetryPolicy(options);
+    return throttlingRetryPolicy_tspThrottlingRetryPolicy(options);
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+/* unused harmony import specifier */ var policies_retryPolicy_DEFAULT_RETRY_POLICY_COUNT;
+/* unused harmony import specifier */ var retryPolicy_tspRetryPolicy;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31465,26 +31763,27 @@ const policies_retryPolicy_retryPolicyLogger = esm_createClientLogger("core-rest
 /**
  * retryPolicy is a generic policy to enable retrying requests when certain conditions are met
  */
-function esm_policies_retryPolicy_retryPolicy(strategies, options = { maxRetries: DEFAULT_RETRY_POLICY_COUNT }) {
+function policies_retryPolicy_retryPolicy(strategies, options = { maxRetries: policies_retryPolicy_DEFAULT_RETRY_POLICY_COUNT }) {
     // Cast is required since the TSP runtime retry strategy type is slightly different
     // very deep down (using real AbortSignal vs. AbortSignalLike in RestError).
     // In practice the difference doesn't actually matter.
-    return tspRetryPolicy(strategies, {
+    return retryPolicy_tspRetryPolicy(strategies, {
         logger: policies_retryPolicy_retryPolicyLogger,
         ...options,
     });
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
+/* unused harmony import specifier */ var tokenCycler_delay;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 // Default options for the cycler if none are provided
-const tokenCycler_DEFAULT_CYCLER_OPTIONS = {
+const tokenCycler_DEFAULT_CYCLER_OPTIONS = (/* unused pure expression or super */ null && ({
     forcedRefreshWindowInMs: 1000, // Force waiting for a refresh 1s before the token expires
     retryIntervalInMs: 3000, // Allow refresh attempts every 3s
     refreshWindowInMs: 1000 * 60 * 2, // Start refreshing 2m before expiry
-};
+}));
 /**
  * Converts an an unreliable access token getter (which may resolve with null)
  * into an AccessTokenGetter by retrying the unreliable getter in a regular
@@ -31518,7 +31817,7 @@ async function tokenCycler_beginRefresh(getAccessToken, retryIntervalInMs, refre
     }
     let token = await tryGetAccessToken();
     while (token === null) {
-        await delay(retryIntervalInMs);
+        await tokenCycler_delay(retryIntervalInMs);
         token = await tryGetAccessToken();
     }
     return token;
@@ -31537,7 +31836,7 @@ async function tokenCycler_beginRefresh(getAccessToken, retryIntervalInMs, refre
  *
  * @returns - a function that reliably produces a valid access token
  */
-function util_tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
+function tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
     let refreshWorker = null;
     let token = null;
     let tenantId;
@@ -31642,7 +31941,10 @@ function util_tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
     };
 }
 //# sourceMappingURL=tokenCycler.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
+/* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_createTokenCycler;
+/* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_coreLogger;
+/* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_isRestError;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31666,7 +31968,7 @@ async function bearerTokenAuthenticationPolicy_trySendRequest(request, next) {
         return [await next(request), undefined];
     }
     catch (e) {
-        if (isRestError(e) && e.response) {
+        if (bearerTokenAuthenticationPolicy_isRestError(e) && e.response) {
             return [e.response, e];
         }
         else {
@@ -31720,7 +32022,7 @@ async function bearerTokenAuthenticationPolicy_authorizeRequestOnCaeChallenge(on
  */
 function bearerTokenAuthenticationPolicy_bearerTokenAuthenticationPolicy(options) {
     const { credential, scopes, challengeCallbacks } = options;
-    const logger = options.logger || coreLogger;
+    const logger = options.logger || bearerTokenAuthenticationPolicy_coreLogger;
     const callbacks = {
         authorizeRequest: challengeCallbacks?.authorizeRequest?.bind(challengeCallbacks) ?? bearerTokenAuthenticationPolicy_defaultAuthorizeRequest,
         authorizeRequestOnChallenge: challengeCallbacks?.authorizeRequestOnChallenge?.bind(challengeCallbacks),
@@ -31730,7 +32032,7 @@ function bearerTokenAuthenticationPolicy_bearerTokenAuthenticationPolicy(options
     // Remember to extend `BearerTokenAuthenticationPolicyOptions` with `TokenCyclerOptions`
     // in order to pass through the `options` object.
     const getAccessToken = credential
-        ? createTokenCycler(credential /* , options */)
+        ? bearerTokenAuthenticationPolicy_createTokenCycler(credential /* , options */)
         : () => Promise.resolve(null);
     return {
         name: bearerTokenAuthenticationPolicy_bearerTokenAuthenticationPolicyName,
@@ -31878,7 +32180,9 @@ function bearerTokenAuthenticationPolicy_getCaeChallengeClaims(challenges) {
     return parsedChallenges.find((x) => x.scheme === "Bearer" && x.params.claims && x.params.error === "insufficient_claims")?.params.claims;
 }
 //# sourceMappingURL=bearerTokenAuthenticationPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+/* unused harmony import specifier */ var policies_auxiliaryAuthenticationHeaderPolicy_createTokenCycler;
+/* unused harmony import specifier */ var auxiliaryAuthenticationHeaderPolicy_coreLogger;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31904,7 +32208,7 @@ async function auxiliaryAuthenticationHeaderPolicy_sendAuthorizeRequest(options)
  */
 function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy(options) {
     const { credentials, scopes } = options;
-    const logger = options.logger || coreLogger;
+    const logger = options.logger || auxiliaryAuthenticationHeaderPolicy_coreLogger;
     const tokenCyclerMap = new WeakMap();
     return {
         name: auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicyName,
@@ -31920,7 +32224,7 @@ function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy
             for (const credential of credentials) {
                 let getAccessToken = tokenCyclerMap.get(credential);
                 if (!getAccessToken) {
-                    getAccessToken = createTokenCycler(credential);
+                    getAccessToken = policies_auxiliaryAuthenticationHeaderPolicy_createTokenCycler(credential);
                     tokenCyclerMap.set(credential, getAccessToken);
                 }
                 tokenPromises.push(auxiliaryAuthenticationHeaderPolicy_sendAuthorizeRequest({
@@ -31941,7 +32245,7 @@ function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy
     };
 }
 //# sourceMappingURL=auxiliaryAuthenticationHeaderPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
+;// ./node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -31971,40 +32275,19 @@ function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/cache.js
+;// ./node_modules/@azure/storage-common/dist/esm/cache.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 let _defaultHttpClient;
 function cache_getCachedDefaultHttpClient() {
     if (!_defaultHttpClient) {
-        _defaultHttpClient = dist_esm_defaultHttpClient_createDefaultHttpClient();
+        _defaultHttpClient = esm_defaultHttpClient_createDefaultHttpClient();
     }
     return _defaultHttpClient;
 }
 //# sourceMappingURL=cache.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StorageResponseFormat.js
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-/**
- * Specifies the format the service should use to return list results.
- */
-const StorageResponseFormat = {
-    /**
-     * Default. Currently maps to {@link StorageResponseFormat.Xml}, but may be updated in future releases.
-     */
-    Auto: "Auto",
-    /**
-     * Use XML to return list results.
-     */
-    Xml: "Xml",
-    /**
-     * Use Apache Arrow to return list results.
-     */
-    Arrow: "Arrow",
-};
-//# sourceMappingURL=StorageResponseFormat.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/RequestPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/RequestPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -32047,7 +32330,7 @@ class BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=RequestPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32085,7 +32368,7 @@ class StorageBrowserPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=StorageBrowserPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StorageBrowserPolicyFactory.js
+;// ./node_modules/@azure/storage-common/dist/esm/StorageBrowserPolicyFactory.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32105,7 +32388,7 @@ class StorageBrowserPolicyFactory {
     }
 }
 //# sourceMappingURL=StorageBrowserPolicyFactory.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/CredentialPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/CredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32135,7 +32418,7 @@ class CredentialPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=CredentialPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/AnonymousCredentialPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/AnonymousCredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32156,7 +32439,7 @@ class AnonymousCredentialPolicy extends CredentialPolicy {
     }
 }
 //# sourceMappingURL=AnonymousCredentialPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/credentials/Credential.js
+;// ./node_modules/@azure/storage-common/dist/esm/credentials/Credential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -32175,7 +32458,7 @@ class Credential {
     }
 }
 //# sourceMappingURL=Credential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/credentials/AnonymousCredential.js
+;// ./node_modules/@azure/storage-common/dist/esm/credentials/AnonymousCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32198,11 +32481,11 @@ class AnonymousCredential extends Credential {
     }
 }
 //# sourceMappingURL=AnonymousCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/utils/constants.js
+;// ./node_modules/@azure/storage-common/dist/esm/utils/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const utils_constants_SDK_VERSION = "12.5.0";
-const constants_URLConstants = {
+const URLConstants = {
     Parameters: {
         FORCE_BROWSER_NO_CACHE: "_",
         SIGNATURE: "sig",
@@ -32211,7 +32494,7 @@ const constants_URLConstants = {
         TIMEOUT: "timeout",
     },
 };
-const constants_HeaderConstants = {
+const HeaderConstants = {
     AUTHORIZATION: "Authorization",
     AUTHORIZATION_SCHEME: "Bearer",
     CONTENT_ENCODING: "Content-Encoding",
@@ -32237,10 +32520,10 @@ const constants_HeaderConstants = {
     X_MS_VERSION: "x-ms-version",
     X_MS_CopySourceErrorCode: "x-ms-copy-source-error-code",
 };
-const constants_DevelopmentConnectionString = (/* unused pure expression or super */ null && (`DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;`));
+const DevelopmentConnectionString = (/* unused pure expression or super */ null && (`DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;`));
 /// List of ports used for path style addressing.
 /// Path style addressing means that storage account is put in URI's Path segment in instead of in host.
-const constants_PathStylePorts = (/* unused pure expression or super */ null && ([
+const PathStylePorts = (/* unused pure expression or super */ null && ([
     "10000",
     "10001",
     "10002",
@@ -32263,7 +32546,14 @@ const constants_PathStylePorts = (/* unused pure expression or super */ null && 
     "11104",
 ]));
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/utils/utils.common.js
+;// ./node_modules/@azure/storage-common/dist/esm/utils/utils.common.js
+/* unused harmony import specifier */ var utils_common_createHttpHeaders;
+/* unused harmony import specifier */ var utils_common_stringToUint8Array;
+/* unused harmony import specifier */ var utils_common_uint8ArrayToString;
+/* unused harmony import specifier */ var utils_common_DevelopmentConnectionString;
+/* unused harmony import specifier */ var utils_common_URLConstants;
+/* unused harmony import specifier */ var utils_common_HeaderConstants;
+/* unused harmony import specifier */ var utils_common_PathStylePorts;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32364,7 +32654,7 @@ function extractConnectionStringParts(connectionString) {
     if (connectionString.startsWith("UseDevelopmentStorage=true")) {
         // Development connection string
         proxyUri = getProxyUriFromDevConnString(connectionString);
-        connectionString = DevelopmentConnectionString;
+        connectionString = utils_common_DevelopmentConnectionString;
     }
     // Matching BlobEndpoint in the Account connection string
     let blobEndpoint = getValueInConnString(connectionString, "BlobEndpoint");
@@ -32376,11 +32666,11 @@ function extractConnectionStringParts(connectionString) {
         // Account connection string
         let defaultEndpointsProtocol = "";
         let accountName = "";
-        let accountKey = stringToUint8Array("accountKey", "base64");
+        let accountKey = utils_common_stringToUint8Array("accountKey", "base64");
         let endpointSuffix = "";
         // Get account name and key
         accountName = getValueInConnString(connectionString, "AccountName");
-        accountKey = stringToUint8Array(getValueInConnString(connectionString, "AccountKey"), "base64");
+        accountKey = utils_common_stringToUint8Array(getValueInConnString(connectionString, "AccountKey"), "base64");
         if (!blobEndpoint) {
             // BlobEndpoint is not present in the Account connection string
             // Can be obtained from `${defaultEndpointsProtocol}://${accountName}.blob.${endpointSuffix}`
@@ -32632,7 +32922,7 @@ function generateBlockID(blockIDPrefix, blockIndex) {
     }
     const res = blockIDPrefix +
         padStart(blockIndex.toString(), maxSourceStringLength - blockIDPrefix.length, "0");
-    return uint8ArrayToString(stringToUint8Array(res, "utf-8"), "base64");
+    return utils_common_uint8ArrayToString(utils_common_stringToUint8Array(res, "utf-8"), "base64");
 }
 /**
  * Delay specified time interval.
@@ -32689,18 +32979,18 @@ function padStart(currentString, targetLength, padString = " ") {
 }
 function sanitizeURL(url) {
     let safeURL = url;
-    if (getURLParameter(safeURL, URLConstants.Parameters.SIGNATURE)) {
-        safeURL = setURLParameter(safeURL, URLConstants.Parameters.SIGNATURE, "*****");
+    if (getURLParameter(safeURL, utils_common_URLConstants.Parameters.SIGNATURE)) {
+        safeURL = setURLParameter(safeURL, utils_common_URLConstants.Parameters.SIGNATURE, "*****");
     }
     return safeURL;
 }
 function sanitizeHeaders(originalHeader) {
-    const headers = createHttpHeaders();
+    const headers = utils_common_createHttpHeaders();
     for (const [name, value] of originalHeader) {
-        if (name.toLowerCase() === HeaderConstants.AUTHORIZATION.toLowerCase()) {
+        if (name.toLowerCase() === utils_common_HeaderConstants.AUTHORIZATION.toLowerCase()) {
             headers.set(name, "*****");
         }
-        else if (name.toLowerCase() === HeaderConstants.X_MS_COPY_SOURCE) {
+        else if (name.toLowerCase() === utils_common_HeaderConstants.X_MS_COPY_SOURCE) {
             headers.set(name, sanitizeURL(value));
         }
         else {
@@ -32754,7 +33044,7 @@ function isIpEndpointStyle(parsedUrl) {
     // Case 3: Ipv4, use broad regex which just check if host contains Ipv4.
     // For valid host please refer to https://man7.org/linux/man-pages/man7/hostname.7.html.
     return (/^.*:.*:.*$|^(localhost|host.docker.internal)(:[0-9]+)?$|^(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])(\.(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])){3}(:[0-9]+)?$/.test(host) ||
-        (Boolean(parsedUrl.port) && PathStylePorts.includes(parsedUrl.port)));
+        (Boolean(parsedUrl.port) && utils_common_PathStylePorts.includes(parsedUrl.port)));
 }
 /**
  * Attach a TokenCredential to an object.
@@ -32792,7 +33082,7 @@ function assertResponse(response) {
     throw new TypeError(`Unexpected response object ${response}`);
 }
 //# sourceMappingURL=utils.common.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/utils/SharedKeyComparator.js
+;// ./node_modules/@azure/storage-common/dist/esm/utils/SharedKeyComparator.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /*
@@ -32866,7 +33156,7 @@ function isLessThan(lhs, rhs) {
     return false;
 }
 //# sourceMappingURL=SharedKeyComparator.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -32897,31 +33187,31 @@ class StorageSharedKeyCredentialPolicy extends CredentialPolicy {
      * @param request -
      */
     signRequest(request) {
-        request.headers.set(constants_HeaderConstants.X_MS_DATE, new Date().toUTCString());
+        request.headers.set(HeaderConstants.X_MS_DATE, new Date().toUTCString());
         if (request.body &&
             (typeof request.body === "string" || request.body !== undefined) &&
             request.body.length > 0) {
-            request.headers.set(constants_HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
+            request.headers.set(HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
         }
         const stringToSign = [
             request.method.toUpperCase(),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_LANGUAGE),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_ENCODING),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_LENGTH),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_MD5),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_TYPE),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.DATE),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.IF_MODIFIED_SINCE),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.IF_MATCH),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.IF_NONE_MATCH),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.IF_UNMODIFIED_SINCE),
-            this.getHeaderValueToSign(request, constants_HeaderConstants.RANGE),
+            this.getHeaderValueToSign(request, HeaderConstants.CONTENT_LANGUAGE),
+            this.getHeaderValueToSign(request, HeaderConstants.CONTENT_ENCODING),
+            this.getHeaderValueToSign(request, HeaderConstants.CONTENT_LENGTH),
+            this.getHeaderValueToSign(request, HeaderConstants.CONTENT_MD5),
+            this.getHeaderValueToSign(request, HeaderConstants.CONTENT_TYPE),
+            this.getHeaderValueToSign(request, HeaderConstants.DATE),
+            this.getHeaderValueToSign(request, HeaderConstants.IF_MODIFIED_SINCE),
+            this.getHeaderValueToSign(request, HeaderConstants.IF_MATCH),
+            this.getHeaderValueToSign(request, HeaderConstants.IF_NONE_MATCH),
+            this.getHeaderValueToSign(request, HeaderConstants.IF_UNMODIFIED_SINCE),
+            this.getHeaderValueToSign(request, HeaderConstants.RANGE),
         ].join("\n") +
             "\n" +
             this.getCanonicalizedHeadersString(request) +
             this.getCanonicalizedResourceString(request);
         const signature = this.factory.computeHMACSHA256(stringToSign);
-        request.headers.set(constants_HeaderConstants.AUTHORIZATION, `SharedKey ${this.factory.accountName}:${signature}`);
+        request.headers.set(HeaderConstants.AUTHORIZATION, `SharedKey ${this.factory.accountName}:${signature}`);
         // console.log(`[URL]:${request.url}`);
         // console.log(`[HEADERS]:${request.headers.toString()}`);
         // console.log(`[STRING TO SIGN]:${JSON.stringify(stringToSign)}`);
@@ -32943,7 +33233,7 @@ class StorageSharedKeyCredentialPolicy extends CredentialPolicy {
         // When using version 2015-02-21 or later, if Content-Length is zero, then
         // set the Content-Length part of the StringToSign to an empty string.
         // https://learn.microsoft.com/rest/api/storageservices/authenticate-with-shared-key
-        if (headerName === constants_HeaderConstants.CONTENT_LENGTH && value === "0") {
+        if (headerName === HeaderConstants.CONTENT_LENGTH && value === "0") {
             return "";
         }
         return value;
@@ -32963,7 +33253,7 @@ class StorageSharedKeyCredentialPolicy extends CredentialPolicy {
      */
     getCanonicalizedHeadersString(request) {
         let headersArray = request.headers.headersArray().filter((value) => {
-            return value.name.toLowerCase().startsWith(constants_HeaderConstants.PREFIX_FOR_STORAGE);
+            return value.name.toLowerCase().startsWith(HeaderConstants.PREFIX_FOR_STORAGE);
         });
         headersArray.sort((a, b) => {
             return compareHeader(a.name.toLowerCase(), b.name.toLowerCase());
@@ -33012,7 +33302,7 @@ class StorageSharedKeyCredentialPolicy extends CredentialPolicy {
     }
 }
 //# sourceMappingURL=StorageSharedKeyCredentialPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/credentials/StorageSharedKeyCredential.js
+;// ./node_modules/@azure/storage-common/dist/esm/credentials/StorageSharedKeyCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33061,7 +33351,7 @@ class StorageSharedKeyCredential extends Credential {
     }
 }
 //# sourceMappingURL=StorageSharedKeyCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/log.js
+;// ./node_modules/@azure/storage-common/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33070,7 +33360,7 @@ class StorageSharedKeyCredential extends Credential {
  */
 const storage_common_dist_esm_log_logger = esm_createClientLogger("storage-common");
 //# sourceMappingURL=log.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyType.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyType.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -33088,7 +33378,7 @@ var StorageRetryPolicyType;
     StorageRetryPolicyType[StorageRetryPolicyType["FIXED"] = 1] = "FIXED";
 })(StorageRetryPolicyType || (StorageRetryPolicyType = {}));
 //# sourceMappingURL=StorageRetryPolicyType.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33189,7 +33479,7 @@ class StorageRetryPolicy extends BaseRequestPolicy {
         }
         // Set the server-side timeout query parameter "timeout=[seconds]"
         if (this.retryOptions.tryTimeoutInMs) {
-            newRequest.url = setURLParameter(newRequest.url, constants_URLConstants.Parameters.TIMEOUT, Math.floor(this.retryOptions.tryTimeoutInMs / 1000).toString());
+            newRequest.url = setURLParameter(newRequest.url, URLConstants.Parameters.TIMEOUT, Math.floor(this.retryOptions.tryTimeoutInMs / 1000).toString());
         }
         let response;
         try {
@@ -33263,7 +33553,7 @@ class StorageRetryPolicy extends BaseRequestPolicy {
         if (response) {
             // Retry select Copy Source Error Codes.
             if (response?.status >= 400) {
-                const copySourceError = response.headers.get(constants_HeaderConstants.X_MS_CopySourceErrorCode);
+                const copySourceError = response.headers.get(HeaderConstants.X_MS_CopySourceErrorCode);
                 if (copySourceError !== undefined) {
                     switch (copySourceError) {
                         case "InternalError":
@@ -33307,7 +33597,7 @@ class StorageRetryPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=StorageRetryPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/StorageRetryPolicyFactory.js
+;// ./node_modules/@azure/storage-common/dist/esm/StorageRetryPolicyFactory.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33336,7 +33626,7 @@ class StorageRetryPolicyFactory {
     }
 }
 //# sourceMappingURL=StorageRetryPolicyFactory.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicyV2.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -33358,7 +33648,7 @@ function storageBrowserPolicy() {
     };
 }
 //# sourceMappingURL=StorageBrowserPolicyV2.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageCorrectContentLengthPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageCorrectContentLengthPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33374,7 +33664,7 @@ function storageCorrectContentLengthPolicy() {
         if (request.body &&
             (typeof request.body === "string" || Buffer.isBuffer(request.body)) &&
             request.body.length > 0) {
-            request.headers.set(constants_HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
+            request.headers.set(HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
         }
     }
     return {
@@ -33386,7 +33676,7 @@ function storageCorrectContentLengthPolicy() {
     };
 }
 //# sourceMappingURL=StorageCorrectContentLengthPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyV2.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33469,7 +33759,7 @@ function storageRetryPolicy(options = {}) {
         if (response) {
             // Retry select Copy Source Error Codes.
             if (response?.status >= 400) {
-                const copySourceError = response.headers.get(constants_HeaderConstants.X_MS_CopySourceErrorCode);
+                const copySourceError = response.headers.get(HeaderConstants.X_MS_CopySourceErrorCode);
                 if (copySourceError !== undefined) {
                     switch (copySourceError) {
                         case "InternalError":
@@ -33505,7 +33795,7 @@ function storageRetryPolicy(options = {}) {
         async sendRequest(request, next) {
             // Set the server-side timeout query parameter "timeout=[seconds]"
             if (tryTimeoutInMs) {
-                request.url = setURLParameter(request.url, constants_URLConstants.Parameters.TIMEOUT, String(Math.floor(tryTimeoutInMs / 1000)));
+                request.url = setURLParameter(request.url, URLConstants.Parameters.TIMEOUT, String(Math.floor(tryTimeoutInMs / 1000)));
             }
             const primaryUrl = request.url;
             const secondaryUrl = secondaryHost ? setURLHost(request.url, secondaryHost) : undefined;
@@ -33528,12 +33818,12 @@ function storageRetryPolicy(options = {}) {
                     secondaryHas404 = secondaryHas404 || (!isPrimaryRetry && response.status === 404);
                 }
                 catch (e) {
-                    if (dist_esm_restError_isRestError(e)) {
+                    if (esm_restError_isRestError(e)) {
                         storage_common_dist_esm_log_logger.error(`RetryPolicy: Caught error, message: ${e.message}, code: ${e.code}`);
                         error = e;
                     }
                     else {
-                        storage_common_dist_esm_log_logger.error(`RetryPolicy: Caught error, message: ${error_getErrorMessage(e)}`);
+                        storage_common_dist_esm_log_logger.error(`RetryPolicy: Caught error, message: ${getErrorMessage(e)}`);
                         throw e;
                     }
                 }
@@ -33551,7 +33841,7 @@ function storageRetryPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=StorageRetryPolicyV2.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicyV2.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33567,25 +33857,25 @@ const storageSharedKeyCredentialPolicyName = "storageSharedKeyCredentialPolicy";
  */
 function storageSharedKeyCredentialPolicy(options) {
     function signRequest(request) {
-        request.headers.set(constants_HeaderConstants.X_MS_DATE, new Date().toUTCString());
+        request.headers.set(HeaderConstants.X_MS_DATE, new Date().toUTCString());
         if (request.body &&
             (typeof request.body === "string" || Buffer.isBuffer(request.body)) &&
             request.body.length > 0) {
-            request.headers.set(constants_HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
+            request.headers.set(HeaderConstants.CONTENT_LENGTH, Buffer.byteLength(request.body));
         }
         const stringToSign = [
             request.method.toUpperCase(),
-            getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_LANGUAGE),
-            getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_ENCODING),
-            getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_LENGTH),
-            getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_MD5),
-            getHeaderValueToSign(request, constants_HeaderConstants.CONTENT_TYPE),
-            getHeaderValueToSign(request, constants_HeaderConstants.DATE),
-            getHeaderValueToSign(request, constants_HeaderConstants.IF_MODIFIED_SINCE),
-            getHeaderValueToSign(request, constants_HeaderConstants.IF_MATCH),
-            getHeaderValueToSign(request, constants_HeaderConstants.IF_NONE_MATCH),
-            getHeaderValueToSign(request, constants_HeaderConstants.IF_UNMODIFIED_SINCE),
-            getHeaderValueToSign(request, constants_HeaderConstants.RANGE),
+            getHeaderValueToSign(request, HeaderConstants.CONTENT_LANGUAGE),
+            getHeaderValueToSign(request, HeaderConstants.CONTENT_ENCODING),
+            getHeaderValueToSign(request, HeaderConstants.CONTENT_LENGTH),
+            getHeaderValueToSign(request, HeaderConstants.CONTENT_MD5),
+            getHeaderValueToSign(request, HeaderConstants.CONTENT_TYPE),
+            getHeaderValueToSign(request, HeaderConstants.DATE),
+            getHeaderValueToSign(request, HeaderConstants.IF_MODIFIED_SINCE),
+            getHeaderValueToSign(request, HeaderConstants.IF_MATCH),
+            getHeaderValueToSign(request, HeaderConstants.IF_NONE_MATCH),
+            getHeaderValueToSign(request, HeaderConstants.IF_UNMODIFIED_SINCE),
+            getHeaderValueToSign(request, HeaderConstants.RANGE),
         ].join("\n") +
             "\n" +
             getCanonicalizedHeadersString(request) +
@@ -33593,7 +33883,7 @@ function storageSharedKeyCredentialPolicy(options) {
         const signature = (0,external_node_crypto_.createHmac)("sha256", options.accountKey)
             .update(stringToSign, "utf8")
             .digest("base64");
-        request.headers.set(constants_HeaderConstants.AUTHORIZATION, `SharedKey ${options.accountName}:${signature}`);
+        request.headers.set(HeaderConstants.AUTHORIZATION, `SharedKey ${options.accountName}:${signature}`);
         // console.log(`[URL]:${request.url}`);
         // console.log(`[HEADERS]:${request.headers.toString()}`);
         // console.log(`[STRING TO SIGN]:${JSON.stringify(stringToSign)}`);
@@ -33611,7 +33901,7 @@ function storageSharedKeyCredentialPolicy(options) {
         // When using version 2015-02-21 or later, if Content-Length is zero, then
         // set the Content-Length part of the StringToSign to an empty string.
         // https://learn.microsoft.com/rest/api/storageservices/authenticate-with-shared-key
-        if (headerName === constants_HeaderConstants.CONTENT_LENGTH && value === "0") {
+        if (headerName === HeaderConstants.CONTENT_LENGTH && value === "0") {
             return "";
         }
         return value;
@@ -33631,7 +33921,7 @@ function storageSharedKeyCredentialPolicy(options) {
     function getCanonicalizedHeadersString(request) {
         let headersArray = [];
         for (const [name, value] of request.headers) {
-            if (name.toLowerCase().startsWith(constants_HeaderConstants.PREFIX_FOR_STORAGE)) {
+            if (name.toLowerCase().startsWith(HeaderConstants.PREFIX_FOR_STORAGE)) {
                 headersArray.push({ name, value });
             }
         }
@@ -33684,7 +33974,7 @@ function storageSharedKeyCredentialPolicy(options) {
     };
 }
 //# sourceMappingURL=StorageSharedKeyCredentialPolicyV2.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/policies/StorageRequestFailureDetailsParserPolicy.js
+;// ./node_modules/@azure/storage-common/dist/esm/policies/StorageRequestFailureDetailsParserPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -33731,7 +34021,7 @@ function storageRequestFailureDetailsParserPolicy() {
     };
 }
 //# sourceMappingURL=StorageRequestFailureDetailsParserPolicy.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/credentials/UserDelegationKeyCredential.js
+;// ./node_modules/@azure/storage-common/dist/esm/credentials/UserDelegationKeyCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33774,7 +34064,7 @@ class UserDelegationKeyCredential {
     }
 }
 //# sourceMappingURL=UserDelegationKeyCredential.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/indexPlatform.js
+;// ./node_modules/@azure/storage-common/dist/esm/indexPlatform.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -33802,12 +34092,12 @@ class UserDelegationKeyCredential {
 
 
 //# sourceMappingURL=indexPlatform.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-common/dist/esm/index.js
+;// ./node_modules/@azure/storage-common/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/constants.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const esm_utils_constants_SDK_VERSION = "12.31.0";
@@ -33823,7 +34113,7 @@ const REQUEST_TIMEOUT = 100 * 1000; // In ms
  * The OAuth scope to use with Azure Storage.
  */
 const StorageOAuthScopes = "https://storage.azure.com/.default";
-const utils_constants_URLConstants = {
+const constants_URLConstants = {
     Parameters: {
         FORCE_BROWSER_NO_CACHE: "_",
         SIGNATURE: "sig",
@@ -33839,7 +34129,7 @@ const HTTPURLConnection = {
     HTTP_PRECON_FAILED: 412,
     HTTP_RANGE_NOT_SATISFIABLE: 416,
 };
-const utils_constants_HeaderConstants = {
+const constants_HeaderConstants = {
     AUTHORIZATION: "Authorization",
     AUTHORIZATION_SCHEME: "Bearer",
     CONTENT_ENCODING: "Content-Encoding",
@@ -33873,7 +34163,7 @@ const BATCH_MAX_PAYLOAD_IN_BYTES = 4 * SIZE_1_MB;
 const HTTP_LINE_ENDING = "\r\n";
 const HTTP_VERSION_1_1 = "HTTP/1.1";
 const EncryptionAlgorithmAES25 = "AES256";
-const utils_constants_DevelopmentConnectionString = `DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;`;
+const constants_DevelopmentConnectionString = `DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;`;
 const StorageBlobLoggingAllowedHeaderNames = [
     "Access-Control-Allow-Origin",
     "Cache-Control",
@@ -34011,7 +34301,7 @@ const BlobUsesCustomerSpecifiedEncryptionMsg = "BlobUsesCustomerSpecifiedEncrypt
 const BlobDoesNotUseCustomerSpecifiedEncryption = "BlobDoesNotUseCustomerSpecifiedEncryption";
 /// List of ports used for path style addressing.
 /// Path style addressing means that storage account is put in URI's Path segment in instead of in host.
-const utils_constants_PathStylePorts = [
+const constants_PathStylePorts = [
     "10000",
     "10001",
     "10002",
@@ -34034,7 +34324,7 @@ const utils_constants_PathStylePorts = [
     "11104",
 ];
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/Pipeline.js
+;// ./node_modules/@azure/storage-blob/dist/esm/Pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -34306,7 +34596,7 @@ function isCoreHttpPolicyFactory(factory) {
     });
 }
 //# sourceMappingURL=Pipeline.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/index.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -34571,7 +34861,7 @@ var KnownStorageErrorCode;
     KnownStorageErrorCode["BlobAccessTierNotSupportedForAccountType"] = "BlobAccessTierNotSupportedForAccountType";
 })(KnownStorageErrorCode || (KnownStorageErrorCode = {}));
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -42902,7 +43192,7 @@ const BlockBlobGetBlockListExceptionHeaders = {
     },
 };
 //# sourceMappingURL=mappers.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/parameters.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/models/parameters.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -44577,7 +44867,7 @@ const listType = {
     },
 };
 //# sourceMappingURL=parameters.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/service.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/service.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -44902,7 +45192,7 @@ const filterBlobsOperationSpec = {
     serializer: xmlSerializer,
 };
 //# sourceMappingURL=service.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/container.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/container.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -45619,7 +45909,7 @@ const container_getAccountInfoOperationSpec = {
     serializer: container_xmlSerializer,
 };
 //# sourceMappingURL=container.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blob.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -46650,7 +46940,7 @@ const setTagsOperationSpec = {
     serializer: blob_xmlSerializer,
 };
 //# sourceMappingURL=blob.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/pageBlob.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/pageBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47109,7 +47399,7 @@ const copyIncrementalOperationSpec = {
     serializer: pageBlob_xmlSerializer,
 };
 //# sourceMappingURL=pageBlob.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/appendBlob.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/appendBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47333,7 +47623,7 @@ const sealOperationSpec = {
     serializer: appendBlob_xmlSerializer,
 };
 //# sourceMappingURL=appendBlob.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blockBlob.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blockBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47702,7 +47992,7 @@ const getBlockListOperationSpec = {
     serializer: blockBlob_xmlSerializer,
 };
 //# sourceMappingURL=blockBlob.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/index.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/operations/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47717,7 +48007,7 @@ const getBlockListOperationSpec = {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/storageClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/storageClient.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47779,7 +48069,7 @@ class StorageClient extends ExtendedServiceClient {
     blockBlob;
 }
 //# sourceMappingURL=storageClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generated/src/index.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generated/src/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -47791,7 +48081,7 @@ class StorageClient extends ExtendedServiceClient {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/StorageContextClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/StorageContextClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47809,7 +48099,11 @@ class StorageContextClient extends StorageClient {
     }
 }
 //# sourceMappingURL=StorageContextClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
+/* unused harmony import specifier */ var utils_utils_common_createHttpHeaders;
+/* unused harmony import specifier */ var utils_common_isNodeLike;
+/* unused harmony import specifier */ var utils_utils_common_URLConstants;
+/* unused harmony import specifier */ var utils_utils_common_HeaderConstants;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47910,7 +48204,7 @@ function utils_common_extractConnectionStringParts(connectionString) {
     if (connectionString.startsWith("UseDevelopmentStorage=true")) {
         // Development connection string
         proxyUri = utils_common_getProxyUriFromDevConnString(connectionString);
-        connectionString = utils_constants_DevelopmentConnectionString;
+        connectionString = constants_DevelopmentConnectionString;
     }
     // Matching BlobEndpoint in the Account connection string
     let blobEndpoint = utils_common_getValueInConnString(connectionString, "BlobEndpoint");
@@ -48176,7 +48470,7 @@ function base64encode(content) {
  * @param encodedString -
  */
 function base64decode(encodedString) {
-    return !isNodeLike ? atob(encodedString) : Buffer.from(encodedString, "base64").toString();
+    return !utils_common_isNodeLike ? atob(encodedString) : Buffer.from(encodedString, "base64").toString();
 }
 /**
  * Generate a 64 bytes base64 block ID string.
@@ -48251,18 +48545,18 @@ function utils_common_padStart(currentString, targetLength, padString = " ") {
 }
 function utils_common_sanitizeURL(url) {
     let safeURL = url;
-    if (utils_common_getURLParameter(safeURL, URLConstants.Parameters.SIGNATURE)) {
-        safeURL = utils_common_setURLParameter(safeURL, URLConstants.Parameters.SIGNATURE, "*****");
+    if (utils_common_getURLParameter(safeURL, utils_utils_common_URLConstants.Parameters.SIGNATURE)) {
+        safeURL = utils_common_setURLParameter(safeURL, utils_utils_common_URLConstants.Parameters.SIGNATURE, "*****");
     }
     return safeURL;
 }
 function utils_common_sanitizeHeaders(originalHeader) {
-    const headers = createHttpHeaders();
+    const headers = utils_utils_common_createHttpHeaders();
     for (const [name, value] of originalHeader) {
-        if (name.toLowerCase() === HeaderConstants.AUTHORIZATION.toLowerCase()) {
+        if (name.toLowerCase() === utils_utils_common_HeaderConstants.AUTHORIZATION.toLowerCase()) {
             headers.set(name, "*****");
         }
-        else if (name.toLowerCase() === HeaderConstants.X_MS_COPY_SOURCE) {
+        else if (name.toLowerCase() === utils_utils_common_HeaderConstants.X_MS_COPY_SOURCE) {
             headers.set(name, utils_common_sanitizeURL(value));
         }
         else {
@@ -48316,7 +48610,7 @@ function utils_common_isIpEndpointStyle(parsedUrl) {
     // Case 3: Ipv4, use broad regex which just check if host contains Ipv4.
     // For valid host please refer to https://man7.org/linux/man-pages/man7/hostname.7.html.
     return (/^.*:.*:.*$|^(localhost|host.docker.internal)(:[0-9]+)?$|^(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])(\.(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])){3}(:[0-9]+)?$/.test(host) ||
-        (Boolean(parsedUrl.port) && utils_constants_PathStylePorts.includes(parsedUrl.port)));
+        (Boolean(parsedUrl.port) && constants_PathStylePorts.includes(parsedUrl.port)));
 }
 /**
  * Convert Tags to encoded string.
@@ -48579,7 +48873,7 @@ function utils_common_assertResponse(response) {
     throw new TypeError(`Unexpected response object ${response}`);
 }
 //# sourceMappingURL=utils.common.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/StorageClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/StorageClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48632,7 +48926,7 @@ class StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=StorageClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/tracing.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/tracing.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48641,13 +48935,13 @@ class StorageClient_StorageClient {
  * Creates a span using the global tracer.
  * @internal
  */
-const tracingClient = tracingClient_createTracingClient({
+const tracingClient = createTracingClient({
     packageName: "@azure/storage-blob",
     packageVersion: esm_utils_constants_SDK_VERSION,
     namespace: "Microsoft.Storage",
 });
 //# sourceMappingURL=tracing.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/BlobSASPermissions.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/BlobSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -48841,7 +49135,7 @@ class BlobSASPermissions {
     }
 }
 //# sourceMappingURL=BlobSASPermissions.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/ContainerSASPermissions.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/ContainerSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -49061,7 +49355,7 @@ class ContainerSASPermissions {
     }
 }
 //# sourceMappingURL=ContainerSASPermissions.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/SasIPRange.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/SasIPRange.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -49075,7 +49369,7 @@ function ipRangeToString(ipRange) {
     return ipRange.end ? `${ipRange.start}-${ipRange.end}` : ipRange.start;
 }
 //# sourceMappingURL=SasIPRange.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/SASQueryParameters.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/SASQueryParameters.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49439,7 +49733,7 @@ class SASQueryParameters {
     }
 }
 //# sourceMappingURL=SASQueryParameters.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/BlobSASSignatureValues.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/BlobSASSignatureValues.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50106,7 +50400,7 @@ function SASSignatureValuesSanityCheckAndAutofill(blobSASSignatureValues) {
     return blobSASSignatureValues;
 }
 //# sourceMappingURL=BlobSASSignatureValues.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobLeaseClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobLeaseClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50308,7 +50602,7 @@ class BlobLeaseClient {
     }
 }
 //# sourceMappingURL=BlobLeaseClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/RetriableReadableStream.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/RetriableReadableStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50436,7 +50730,7 @@ class RetriableReadableStream extends external_node_stream_.Readable {
     }
 }
 //# sourceMappingURL=RetriableReadableStream.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobDownloadResponse.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobDownloadResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50902,7 +51196,7 @@ class BlobDownloadResponse {
     }
 }
 //# sourceMappingURL=BlobDownloadResponse.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroConstants.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroConstants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const AVRO_SYNC_MARKER_SIZE = 16;
@@ -50910,7 +51204,7 @@ const AVRO_INIT_BYTES = new Uint8Array([79, 98, 106, 1]);
 const AVRO_CODEC_KEY = "avro.codec";
 const AVRO_SCHEMA_KEY = "avro.schema";
 //# sourceMappingURL=AvroConstants.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroParser.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroParser.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 class AvroParser {
@@ -51234,7 +51528,7 @@ class AvroRecordType extends AvroType {
     }
 }
 //# sourceMappingURL=AvroParser.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/utils/utils.common.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/utils/utils.common.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function arraysEqual(a, b) {
@@ -51251,7 +51545,7 @@ function arraysEqual(a, b) {
     return true;
 }
 //# sourceMappingURL=utils.common.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReader.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReader.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // TODO: Do a review of non-interfaces
@@ -51368,15 +51662,15 @@ class AvroReader {
     }
 }
 //# sourceMappingURL=AvroReader.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadable.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadable.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 class AvroReadable {
 }
 //# sourceMappingURL=AvroReadable.js.map
 // EXTERNAL MODULE: external "buffer"
-var external_buffer_ = __webpack_require__(181);
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadableFromStream.js
+var external_buffer_ = __webpack_require__(604);
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadableFromStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51463,14 +51757,14 @@ class AvroReadableFromStream extends AvroReadable {
     }
 }
 //# sourceMappingURL=AvroReadableFromStream.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/internal-avro/index.js
+;// ./node_modules/@azure/storage-blob/dist/esm/internal-avro/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/BlobQuickQueryStream.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/BlobQuickQueryStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51587,7 +51881,7 @@ class BlobQuickQueryStream extends external_node_stream_.Readable {
     }
 }
 //# sourceMappingURL=BlobQuickQueryStream.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobQueryResponse.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobQueryResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51957,7 +52251,7 @@ class BlobQueryResponse {
     }
 }
 //# sourceMappingURL=BlobQueryResponse.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/models.js
+;// ./node_modules/@azure/storage-blob/dist/esm/models.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -52073,7 +52367,7 @@ function getBlobServiceAccountAudience(storageAccountName) {
     return `https://${storageAccountName}.blob.core.windows.net/.default`;
 }
 //# sourceMappingURL=models.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/PageBlobRangeResponse.js
+;// ./node_modules/@azure/storage-blob/dist/esm/PageBlobRangeResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -52105,7 +52399,7 @@ function rangeResponseFromModel(response) {
     };
 }
 //# sourceMappingURL=PageBlobRangeResponse.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/logger.js
+;// ./node_modules/@azure/core-lro/dist/esm/logger.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52115,19 +52409,19 @@ function rangeResponseFromModel(response) {
  */
 const logger_logger = esm_createClientLogger("core-lro");
 //# sourceMappingURL=logger.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/poller/constants.js
+;// ./node_modules/@azure/core-lro/dist/esm/poller/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 /**
  * The default time interval to wait before sending the next polling request.
  */
-const constants_POLL_INTERVAL_IN_MS = 2000;
+const POLL_INTERVAL_IN_MS = 2000;
 /**
  * The closed set of terminal states.
  */
 const terminalStates = ["succeeded", "canceled", "failed"];
 //# sourceMappingURL=constants.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/poller/operation.js
+;// ./node_modules/@azure/core-lro/dist/esm/poller/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52135,7 +52429,7 @@ const terminalStates = ["succeeded", "canceled", "failed"];
 /**
  * Deserializes the state
  */
-function operation_deserializeState(serializedState) {
+function deserializeState(serializedState) {
     try {
         return JSON.parse(serializedState).state;
     }
@@ -52216,7 +52510,7 @@ function buildResult(inputs) {
 /**
  * Initiates the long-running operation.
  */
-async function operation_initOperation(inputs) {
+async function initOperation(inputs) {
     const { init, stateProxy, processResult, getOperationStatus, withOperationLocation, setErrorAsResult, } = inputs;
     const { operationLocation, resourceLocation, metadata, response } = await init();
     if (operationLocation)
@@ -52253,7 +52547,7 @@ async function pollOperationHelper(inputs) {
     return { response, status };
 }
 /** Polls the long-running operation. */
-async function operation_pollOperation(inputs) {
+async function pollOperation(inputs) {
     const { poll, state, stateProxy, options, getOperationStatus, getResourceLocation, getOperationLocation, isOperationError, withOperationLocation, getPollingInterval, processResult, getError, updateState, setDelay, isDone, setErrorAsResult, } = inputs;
     const { operationLocation } = state.config;
     if (operationLocation !== undefined) {
@@ -52294,7 +52588,7 @@ async function operation_pollOperation(inputs) {
     }
 }
 //# sourceMappingURL=operation.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/http/operation.js
+;// ./node_modules/@azure/core-lro/dist/esm/http/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52344,7 +52638,7 @@ function findResourceLocation(inputs) {
         }
     }
 }
-function operation_inferLroMode(inputs) {
+function inferLroMode(inputs) {
     const { rawResponse, requestMethod, requestPath, resourceLocationConfig } = inputs;
     const operationLocation = getOperationLocationHeader(rawResponse);
     const azureAsyncOperation = getAzureAsyncOperationHeader(rawResponse);
@@ -52428,7 +52722,7 @@ function toOperationStatus(statusCode) {
         return "failed";
     }
 }
-function operation_parseRetryAfter({ rawResponse }) {
+function parseRetryAfter({ rawResponse }) {
     const retryAfter = rawResponse.headers["retry-after"];
     if (retryAfter !== undefined) {
         // Retry-After header value is either in HTTP date format, or in seconds
@@ -52439,7 +52733,7 @@ function operation_parseRetryAfter({ rawResponse }) {
     }
     return undefined;
 }
-function operation_getErrorFromResponse(response) {
+function getErrorFromResponse(response) {
     const error = accessBodyProperty(response, "error");
     if (!error) {
         logger_logger.warning(`The long-running operation failed but there is no error property in the response's body`);
@@ -52459,7 +52753,7 @@ function calculatePollingIntervalFromDate(retryAfterDate) {
     }
     return undefined;
 }
-function operation_getStatusFromInitialResponse(inputs) {
+function getStatusFromInitialResponse(inputs) {
     const { response, state, operationLocation } = inputs;
     function helper() {
         var _a;
@@ -52468,7 +52762,7 @@ function operation_getStatusFromInitialResponse(inputs) {
             case undefined:
                 return toOperationStatus(response.rawResponse.statusCode);
             case "Body":
-                return operation_getOperationStatus(response, state);
+                return getOperationStatus(response, state);
             default:
                 return "running";
         }
@@ -52481,10 +52775,10 @@ function operation_getStatusFromInitialResponse(inputs) {
  */
 async function initHttpOperation(inputs) {
     const { stateProxy, resourceLocationConfig, processResult, lro, setErrorAsResult } = inputs;
-    return operation_initOperation({
+    return initOperation({
         init: async () => {
             const response = await lro.sendInitialRequest();
-            const config = operation_inferLroMode({
+            const config = inferLroMode({
                 rawResponse: response.rawResponse,
                 requestPath: lro.requestPath,
                 requestMethod: lro.requestMethod,
@@ -52496,11 +52790,11 @@ async function initHttpOperation(inputs) {
         processResult: processResult
             ? ({ flatResponse }, state) => processResult(flatResponse, state)
             : ({ flatResponse }) => flatResponse,
-        getOperationStatus: operation_getStatusFromInitialResponse,
+        getOperationStatus: getStatusFromInitialResponse,
         setErrorAsResult,
     });
 }
-function operation_getOperationLocation({ rawResponse }, state) {
+function getOperationLocation({ rawResponse }, state) {
     var _a;
     const mode = (_a = state.config.metadata) === null || _a === void 0 ? void 0 : _a["mode"];
     switch (mode) {
@@ -52519,7 +52813,7 @@ function operation_getOperationLocation({ rawResponse }, state) {
         }
     }
 }
-function operation_getOperationStatus({ rawResponse }, state) {
+function getOperationStatus({ rawResponse }, state) {
     var _a;
     const mode = (_a = state.config.metadata) === null || _a === void 0 ? void 0 : _a["mode"];
     switch (mode) {
@@ -52540,33 +52834,33 @@ function accessBodyProperty({ flatResponse, rawResponse }, prop) {
     var _a, _b;
     return (_a = flatResponse === null || flatResponse === void 0 ? void 0 : flatResponse[prop]) !== null && _a !== void 0 ? _a : (_b = rawResponse.body) === null || _b === void 0 ? void 0 : _b[prop];
 }
-function operation_getResourceLocation(res, state) {
+function getResourceLocation(res, state) {
     const loc = accessBodyProperty(res, "resourceLocation");
     if (loc && typeof loc === "string") {
         state.config.resourceLocation = loc;
     }
     return state.config.resourceLocation;
 }
-function operation_isOperationError(e) {
+function isOperationError(e) {
     return e.name === "RestError";
 }
 /** Polls the long-running operation. */
 async function pollHttpOperation(inputs) {
     const { lro, stateProxy, options, processResult, updateState, setDelay, state, setErrorAsResult, } = inputs;
-    return operation_pollOperation({
+    return pollOperation({
         state,
         stateProxy,
         setDelay,
         processResult: processResult
             ? ({ flatResponse }, inputState) => processResult(flatResponse, inputState)
             : ({ flatResponse }) => flatResponse,
-        getError: operation_getErrorFromResponse,
+        getError: getErrorFromResponse,
         updateState,
-        getPollingInterval: operation_parseRetryAfter,
-        getOperationLocation: operation_getOperationLocation,
-        getOperationStatus: operation_getOperationStatus,
-        isOperationError: operation_isOperationError,
-        getResourceLocation: operation_getResourceLocation,
+        getPollingInterval: parseRetryAfter,
+        getOperationLocation,
+        getOperationStatus,
+        isOperationError,
+        getResourceLocation,
         options,
         /**
          * The expansion here is intentional because `lro` could be an object that
@@ -52577,7 +52871,12 @@ async function pollHttpOperation(inputs) {
     });
 }
 //# sourceMappingURL=operation.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/poller/poller.js
+;// ./node_modules/@azure/core-lro/dist/esm/poller/poller.js
+/* unused harmony import specifier */ var poller_deserializeState;
+/* unused harmony import specifier */ var poller_initOperation;
+/* unused harmony import specifier */ var poller_pollOperation;
+/* unused harmony import specifier */ var poller_POLL_INTERVAL_IN_MS;
+/* unused harmony import specifier */ var poller_delay;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52606,10 +52905,10 @@ const createStateProxy = () => ({
 /**
  * Returns a poller factory.
  */
-function poller_buildCreatePoller(inputs) {
+function buildCreatePoller(inputs) {
     const { getOperationLocation, getStatusFromInitialResponse, getStatusFromPollResponse, isOperationError, getResourceLocation, getPollingInterval, getError, resolveOnUnsuccessful, } = inputs;
     return async ({ init, poll }, options) => {
-        const { processResult, updateState, withOperationLocation: withOperationLocationCallback, intervalInMs = POLL_INTERVAL_IN_MS, restoreFrom, } = options || {};
+        const { processResult, updateState, withOperationLocation: withOperationLocationCallback, intervalInMs = poller_POLL_INTERVAL_IN_MS, restoreFrom, } = options || {};
         const stateProxy = createStateProxy();
         const withOperationLocation = withOperationLocationCallback
             ? (() => {
@@ -52624,8 +52923,8 @@ function poller_buildCreatePoller(inputs) {
             })()
             : undefined;
         const state = restoreFrom
-            ? deserializeState(restoreFrom)
-            : await initOperation({
+            ? poller_deserializeState(restoreFrom)
+            : await poller_initOperation({
                 init,
                 stateProxy,
                 processResult,
@@ -52672,7 +52971,7 @@ function poller_buildCreatePoller(inputs) {
                     if (!poller.isDone()) {
                         await poller.poll({ abortSignal });
                         while (!poller.isDone()) {
-                            await delay(currentPollIntervalInMs, { abortSignal });
+                            await poller_delay(currentPollIntervalInMs, { abortSignal });
                             await poller.poll({ abortSignal });
                         }
                     }
@@ -52714,7 +53013,7 @@ function poller_buildCreatePoller(inputs) {
                             throw state.error;
                     }
                 }
-                await pollOperation({
+                await poller_pollOperation({
                     poll,
                     state,
                     stateProxy,
@@ -52748,7 +53047,16 @@ function poller_buildCreatePoller(inputs) {
     };
 }
 //# sourceMappingURL=poller.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/http/poller.js
+;// ./node_modules/@azure/core-lro/dist/esm/http/poller.js
+/* unused harmony import specifier */ var poller_getStatusFromInitialResponse;
+/* unused harmony import specifier */ var poller_getOperationStatus;
+/* unused harmony import specifier */ var poller_isOperationError;
+/* unused harmony import specifier */ var poller_getOperationLocation;
+/* unused harmony import specifier */ var poller_getResourceLocation;
+/* unused harmony import specifier */ var poller_parseRetryAfter;
+/* unused harmony import specifier */ var poller_getErrorFromResponse;
+/* unused harmony import specifier */ var poller_inferLroMode;
+/* unused harmony import specifier */ var poller_buildCreatePoller;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52761,19 +53069,19 @@ function poller_buildCreatePoller(inputs) {
  */
 async function createHttpPoller(lro, options) {
     const { resourceLocationConfig, intervalInMs, processResult, restoreFrom, updateState, withOperationLocation, resolveOnUnsuccessful = false, } = options || {};
-    return buildCreatePoller({
-        getStatusFromInitialResponse,
-        getStatusFromPollResponse: getOperationStatus,
-        isOperationError,
-        getOperationLocation,
-        getResourceLocation,
-        getPollingInterval: parseRetryAfter,
-        getError: getErrorFromResponse,
+    return poller_buildCreatePoller({
+        getStatusFromInitialResponse: poller_getStatusFromInitialResponse,
+        getStatusFromPollResponse: poller_getOperationStatus,
+        isOperationError: poller_isOperationError,
+        getOperationLocation: poller_getOperationLocation,
+        getResourceLocation: poller_getResourceLocation,
+        getPollingInterval: poller_parseRetryAfter,
+        getError: poller_getErrorFromResponse,
         resolveOnUnsuccessful,
     })({
         init: async () => {
             const response = await lro.sendInitialRequest();
-            const config = inferLroMode({
+            const config = poller_inferLroMode({
                 rawResponse: response.rawResponse,
                 requestPath: lro.requestPath,
                 requestMethod: lro.requestMethod,
@@ -52793,7 +53101,7 @@ async function createHttpPoller(lro, options) {
     });
 }
 //# sourceMappingURL=poller.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/operation.js
+;// ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -52878,7 +53186,7 @@ class GenericPollOperation {
     }
 }
 //# sourceMappingURL=operation.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/legacy/poller.js
+;// ./node_modules/@azure/core-lro/dist/esm/legacy/poller.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 /**
@@ -53276,7 +53584,7 @@ class Poller {
     }
 }
 //# sourceMappingURL=poller.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/lroEngine.js
+;// ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/lroEngine.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -53288,9 +53596,9 @@ class Poller {
  */
 class LroEngine extends Poller {
     constructor(lro, options) {
-        const { intervalInMs = constants_POLL_INTERVAL_IN_MS, resumeFrom, resolveOnUnsuccessful = false, isDone, lroResourceLocationConfig, processResult, updateState, } = options || {};
+        const { intervalInMs = POLL_INTERVAL_IN_MS, resumeFrom, resolveOnUnsuccessful = false, isDone, lroResourceLocationConfig, processResult, updateState, } = options || {};
         const state = resumeFrom
-            ? operation_deserializeState(resumeFrom)
+            ? deserializeState(resumeFrom)
             : {};
         const operation = new GenericPollOperation(state, lro, !resolveOnUnsuccessful, lroResourceLocationConfig, processResult, updateState, isDone);
         super(operation);
@@ -53306,12 +53614,12 @@ class LroEngine extends Poller {
     }
 }
 //# sourceMappingURL=lroEngine.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/index.js
+;// ./node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/core-lro/dist/esm/index.js
+;// ./node_modules/@azure/core-lro/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -53331,7 +53639,7 @@ class LroEngine extends Poller {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/pollers/BlobStartCopyFromUrlPoller.js
+;// ./node_modules/@azure/storage-blob/dist/esm/pollers/BlobStartCopyFromUrlPoller.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -53466,7 +53774,7 @@ function makeBlobBeginCopyFromURLPollOperation(state) {
     };
 }
 //# sourceMappingURL=BlobStartCopyFromUrlPoller.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/Range.js
+;// ./node_modules/@azure/storage-blob/dist/esm/Range.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -53488,7 +53796,7 @@ function rangeToString(iRange) {
         : `bytes=${iRange.offset}-`;
 }
 //# sourceMappingURL=Range.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/Batch.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/Batch.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // In browser, during webpack or browserify bundling, this module will be replaced by 'events'
@@ -53620,8 +53928,8 @@ class Batch {
 }
 //# sourceMappingURL=Batch.js.map
 // EXTERNAL MODULE: external "node:fs"
-var external_node_fs_ = __webpack_require__(3024);
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/utils.js
+var external_node_fs_ = __webpack_require__(9627);
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/utils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -53735,7 +54043,7 @@ async function streamToBuffer3(readableStream, encoding) {
  */
 async function readStreamToLocalFile(rs, file) {
     return new Promise((resolve, reject) => {
-        const ws = external_node_fs_.createWriteStream(file);
+        const ws = external_node_fs_["default"].createWriteStream(file);
         rs.on("error", (err) => {
             reject(err);
         });
@@ -53751,10 +54059,10 @@ async function readStreamToLocalFile(rs, file) {
  *
  * Promisified version of fs.stat().
  */
-const fsStat = external_node_util_.promisify(external_node_fs_.stat);
-const fsCreateReadStream = external_node_fs_.createReadStream;
+const fsStat = external_node_util_["default"].promisify(external_node_fs_["default"].stat);
+const fsCreateReadStream = external_node_fs_["default"].createReadStream;
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/Clients.js
+;// ./node_modules/@azure/storage-blob/dist/esm/Clients.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -53872,8 +54180,8 @@ class BlobClient extends StorageClient_StorageClient {
         ({ blobName: this._name, containerName: this._containerName } =
             this.getBlobAndContainerNamesFromUrl());
         this.blobContext = this.storageClientContext.blob;
-        this._snapshot = utils_common_getURLParameter(this.url, utils_constants_URLConstants.Parameters.SNAPSHOT);
-        this._versionId = utils_common_getURLParameter(this.url, utils_constants_URLConstants.Parameters.VERSIONID);
+        this._snapshot = utils_common_getURLParameter(this.url, constants_URLConstants.Parameters.SNAPSHOT);
+        this._versionId = utils_common_getURLParameter(this.url, constants_URLConstants.Parameters.VERSIONID);
     }
     /**
      * Creates a new BlobClient object identical to the source but with the specified snapshot timestamp.
@@ -53883,7 +54191,7 @@ class BlobClient extends StorageClient_StorageClient {
      * @returns A new BlobClient object identical to the source but with the specified snapshot timestamp
      */
     withSnapshot(snapshot) {
-        return new BlobClient(utils_common_setURLParameter(this.url, utils_constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
+        return new BlobClient(utils_common_setURLParameter(this.url, constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
     }
     /**
      * Creates a new BlobClient object pointing to a version of this blob.
@@ -53893,7 +54201,7 @@ class BlobClient extends StorageClient_StorageClient {
      * @returns A new BlobClient object pointing to the version of this blob.
      */
     withVersion(versionId) {
-        return new BlobClient(utils_common_setURLParameter(this.url, utils_constants_URLConstants.Parameters.VERSIONID, versionId.length === 0 ? undefined : versionId), this.pipeline);
+        return new BlobClient(utils_common_setURLParameter(this.url, constants_URLConstants.Parameters.VERSIONID, versionId.length === 0 ? undefined : versionId), this.pipeline);
     }
     /**
      * Creates a AppendBlobClient object.
@@ -54980,7 +55288,7 @@ class AppendBlobClient extends BlobClient {
      * @returns A new AppendBlobClient object identical to the source but with the specified snapshot timestamp.
      */
     withSnapshot(snapshot) {
-        return new AppendBlobClient(utils_common_setURLParameter(this.url, utils_constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
+        return new AppendBlobClient(utils_common_setURLParameter(this.url, constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
     }
     /**
      * Creates a 0-length append blob. Call AppendBlock to append data to an append blob.
@@ -55285,7 +55593,7 @@ class BlockBlobClient extends BlobClient {
      * @returns A new BlockBlobClient object identical to the source but with the specified snapshot timestamp.
      */
     withSnapshot(snapshot) {
-        return new BlockBlobClient(utils_common_setURLParameter(this.url, utils_constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
+        return new BlockBlobClient(utils_common_setURLParameter(this.url, constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
     }
     /**
      * ONLY AVAILABLE IN NODE.JS RUNTIME.
@@ -55923,7 +56231,7 @@ class PageBlobClient extends BlobClient {
      * @returns A new PageBlobClient object identical to the source but with the specified snapshot timestamp.
      */
     withSnapshot(snapshot) {
-        return new PageBlobClient(utils_common_setURLParameter(this.url, utils_constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
+        return new PageBlobClient(utils_common_setURLParameter(this.url, constants_URLConstants.Parameters.SNAPSHOT, snapshot.length === 0 ? undefined : snapshot), this.pipeline);
     }
     /**
      * Creates a page blob of the specified length. Call uploadPages to upload data
@@ -56600,7 +56908,7 @@ class PageBlobClient extends BlobClient {
     }
 }
 //# sourceMappingURL=Clients.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BatchUtils.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BatchUtils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -56616,7 +56924,7 @@ function utf8ByteLength(str) {
     return Buffer.byteLength(str);
 }
 //# sourceMappingURL=BatchUtils.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BatchResponseParser.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BatchResponseParser.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -56678,7 +56986,7 @@ class BatchResponseParser {
         for (let index = 0; index < subResponseCount; index++) {
             const subResponse = subResponses[index];
             const deserializedSubResponse = {};
-            deserializedSubResponse.headers = toHttpHeadersLike(esm_httpHeaders_createHttpHeaders());
+            deserializedSubResponse.headers = toHttpHeadersLike(httpHeaders_createHttpHeaders());
             const responseLines = subResponse.split(`${HTTP_LINE_ENDING}`);
             let subRespHeaderStartFound = false;
             let subRespHeaderEndFound = false;
@@ -56687,7 +56995,7 @@ class BatchResponseParser {
             for (const responseLine of responseLines) {
                 if (!subRespHeaderStartFound) {
                     // Convention line to indicate content ID
-                    if (responseLine.startsWith(utils_constants_HeaderConstants.CONTENT_ID)) {
+                    if (responseLine.startsWith(constants_HeaderConstants.CONTENT_ID)) {
                         contentId = parseInt(responseLine.split(HTTP_HEADER_DELIMITER)[1]);
                     }
                     // Http version line with status code indicates the start of sub request's response.
@@ -56716,7 +57024,7 @@ class BatchResponseParser {
                     // Parse headers of sub response.
                     const tokens = responseLine.split(HTTP_HEADER_DELIMITER);
                     deserializedSubResponse.headers.set(tokens[0], tokens[1]);
-                    if (tokens[0] === utils_constants_HeaderConstants.X_MS_ERROR_CODE) {
+                    if (tokens[0] === constants_HeaderConstants.X_MS_ERROR_CODE) {
                         deserializedSubResponse.errorCode = tokens[1];
                         subRespFailed = true;
                     }
@@ -56759,7 +57067,7 @@ class BatchResponseParser {
     }
 }
 //# sourceMappingURL=BatchResponseParser.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/utils/Mutex.js
+;// ./node_modules/@azure/storage-blob/dist/esm/utils/Mutex.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 var MutexLockStatus;
@@ -56825,7 +57133,7 @@ class Mutex {
     }
 }
 //# sourceMappingURL=Mutex.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobBatch.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobBatch.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -56982,7 +57290,7 @@ class InnerBatchRequest {
         // --batch_{batchid}
         // Content-Type: application/http
         // Content-Transfer-Encoding: binary
-        this.subRequestPrefix = `--${this.boundary}${HTTP_LINE_ENDING}${utils_constants_HeaderConstants.CONTENT_TYPE}: application/http${HTTP_LINE_ENDING}${utils_constants_HeaderConstants.CONTENT_TRANSFER_ENCODING}: binary`;
+        this.subRequestPrefix = `--${this.boundary}${HTTP_LINE_ENDING}${constants_HeaderConstants.CONTENT_TYPE}: application/http${HTTP_LINE_ENDING}${constants_HeaderConstants.CONTENT_TRANSFER_ENCODING}: binary`;
         // multipart/mixed; boundary=batch_{batchid}
         this.multipartContentType = `multipart/mixed; boundary=${this.boundary}`;
         // --batch_{batchid}--
@@ -56997,7 +57305,7 @@ class InnerBatchRequest {
      * @param credential -  Such as AnonymousCredential, StorageSharedKeyCredential or any credential from the `@azure/identity` package to authenticate requests to the service. You can also provide an object that implements the TokenCredential interface. If not specified, AnonymousCredential is used.
      */
     createPipeline(credential) {
-        const corePipeline = esm_pipeline_createEmptyPipeline();
+        const corePipeline = pipeline_createEmptyPipeline();
         corePipeline.addPolicy(serializationPolicy({
             stringifyXML: stringifyXML,
             serializerOptions: {
@@ -57033,7 +57341,7 @@ class InnerBatchRequest {
         // Start to assemble sub request
         this.body += [
             this.subRequestPrefix, // sub request constant prefix
-            `${utils_constants_HeaderConstants.CONTENT_ID}: ${this.operationCount}`, // sub request's content ID
+            `${constants_HeaderConstants.CONTENT_ID}: ${this.operationCount}`, // sub request's content ID
             "", // empty line after sub request's content ID
             `${request.method.toString()} ${utils_common_getURLPathAndQuery(request.url)} ${HTTP_VERSION_1_1}${HTTP_LINE_ENDING}`, // sub request start line with method
         ].join(HTTP_LINE_ENDING);
@@ -57077,7 +57385,7 @@ function batchRequestAssemblePolicy(batchRequest) {
             return {
                 request,
                 status: 200,
-                headers: esm_httpHeaders_createHttpHeaders(),
+                headers: httpHeaders_createHttpHeaders(),
             };
         },
     };
@@ -57088,7 +57396,7 @@ function batchHeaderFilterPolicy() {
         async sendRequest(request, next) {
             let xMsHeaderName = "";
             for (const [name] of request.headers) {
-                if (utils_common_iEqual(name, utils_constants_HeaderConstants.X_MS_VERSION)) {
+                if (utils_common_iEqual(name, constants_HeaderConstants.X_MS_VERSION)) {
                     xMsHeaderName = name;
                 }
             }
@@ -57100,7 +57408,7 @@ function batchHeaderFilterPolicy() {
     };
 }
 //# sourceMappingURL=BlobBatch.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobBatchClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobBatchClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -57273,7 +57581,7 @@ class BlobBatchClient {
     }
 }
 //# sourceMappingURL=BlobBatchClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/ContainerClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/ContainerClient.js
 
 
 
@@ -58567,7 +58875,7 @@ class ContainerClient extends StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=ContainerClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASPermissions.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -58793,7 +59101,7 @@ class AccountSASPermissions {
     }
 }
 //# sourceMappingURL=AccountSASPermissions.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASResourceTypes.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASResourceTypes.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -58864,7 +59172,7 @@ class AccountSASResourceTypes {
     }
 }
 //# sourceMappingURL=AccountSASResourceTypes.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASServices.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASServices.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -58943,7 +59251,7 @@ class AccountSASServices {
     }
 }
 //# sourceMappingURL=AccountSASServices.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASSignatureValues.js
+;// ./node_modules/@azure/storage-blob/dist/esm/sas/AccountSASSignatureValues.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -59044,7 +59352,7 @@ function generateAccountSASQueryParametersInternal(accountSASSignatureValues, sh
     };
 }
 //# sourceMappingURL=AccountSASSignatureValues.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/BlobServiceClient.js
+;// ./node_modules/@azure/storage-blob/dist/esm/BlobServiceClient.js
 
 
 
@@ -59747,7 +60055,7 @@ class BlobServiceClient extends StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=BlobServiceClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/generatedModels.js
+;// ./node_modules/@azure/storage-blob/dist/esm/generatedModels.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /** Known values of {@link EncryptionAlgorithmType} that the service accepts. */
@@ -59756,7 +60064,7 @@ var generatedModels_KnownEncryptionAlgorithmType;
     KnownEncryptionAlgorithmType["AES256"] = "AES256";
 })(generatedModels_KnownEncryptionAlgorithmType || (generatedModels_KnownEncryptionAlgorithmType = {}));
 //# sourceMappingURL=generatedModels.js.map
-;// CONCATENATED MODULE: ./node_modules/@azure/storage-blob/dist/esm/index.js
+;// ./node_modules/@azure/storage-blob/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -59782,7 +60090,7 @@ var generatedModels_KnownEncryptionAlgorithmType;
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/shared/errors.js
+;// ./node_modules/@actions/cache/lib/internal/shared/errors.js
 class FilesNotFoundError extends Error {
     constructor(files = []) {
         let message = 'No files were found to upload';
@@ -59850,7 +60158,7 @@ class RateLimitError extends Error {
     }
 }
 //# sourceMappingURL=errors.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/uploadUtils.js
+;// ./node_modules/@actions/cache/lib/internal/uploadUtils.js
 var uploadUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -59990,7 +60298,7 @@ function uploadCacheArchiveSDK(signedUploadURL, archivePath, options) {
     });
 }
 //# sourceMappingURL=uploadUtils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/requestUtils.js
+;// ./node_modules/@actions/cache/lib/internal/requestUtils.js
 var requestUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -60096,7 +60404,7 @@ function retryHttpClientResponse(name_1, method_1) {
     });
 }
 //# sourceMappingURL=requestUtils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/downloadUtils.js
+;// ./node_modules/@actions/cache/lib/internal/downloadUtils.js
 var downloadUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -60444,7 +60752,7 @@ const promiseWithTimeout = (timeoutMs, promise) => downloadUtils_awaiter(void 0,
     });
 });
 //# sourceMappingURL=downloadUtils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/options.js
+;// ./node_modules/@actions/cache/lib/options.js
 
 /**
  * Returns a copy of the upload options with defaults filled in.
@@ -60534,7 +60842,7 @@ function getDownloadOptions(copy) {
     return result;
 }
 //# sourceMappingURL=options.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/config.js
+;// ./node_modules/@actions/cache/lib/internal/config.js
 function isGhes() {
     const ghUrl = new URL(process.env['GITHUB_SERVER_URL'] || 'https://github.com');
     const hostname = ghUrl.hostname.trimEnd().toUpperCase();
@@ -60543,7 +60851,7 @@ function isGhes() {
     const isLocalHost = hostname.endsWith('.LOCALHOST');
     return !isGitHubHost && !isGheHost && !isLocalHost;
 }
-function config_getCacheServiceVersion() {
+function getCacheServiceVersion() {
     // Cache service v2 is not supported on GHES. We will default to
     // cache service v1 even if the feature flag was enabled by user.
     if (isGhes())
@@ -60569,7 +60877,7 @@ function isCacheWritable(mode) {
     return mode === 'write' || mode === 'write-only';
 }
 function getCacheServiceURL() {
-    const version = config_getCacheServiceVersion();
+    const version = getCacheServiceVersion();
     // Based on the version of the cache service, we will determine which
     // URL to use.
     switch (version) {
@@ -60586,7 +60894,7 @@ function getCacheServiceURL() {
 //# sourceMappingURL=config.js.map
 // EXTERNAL MODULE: ./node_modules/@actions/cache/lib/internal/shared/package-version.cjs
 var package_version = __webpack_require__(8658);
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/shared/user-agent.js
+;// ./node_modules/@actions/cache/lib/internal/shared/user-agent.js
 
 /**
  * Ensure that this User Agent String is used in all HTTP calls so that we can monitor telemetry between different versions of this package
@@ -60595,7 +60903,7 @@ function user_agent_getUserAgentString() {
     return `@actions/cache-${package_version.version}`;
 }
 //# sourceMappingURL=user-agent.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/cacheHttpClient.js
+;// ./node_modules/@actions/cache/lib/internal/cacheHttpClient.js
 var cacheHttpClient_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -60833,7 +61141,7 @@ function saveCache(cacheId, archivePath, signedUploadURL, options) {
 var commonjs = __webpack_require__(4420);
 // EXTERNAL MODULE: ./node_modules/@protobuf-ts/runtime/build/commonjs/index.js
 var build_commonjs = __webpack_require__(8886);
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/generated/results/entities/v1/cachescope.js
+;// ./node_modules/@actions/cache/lib/generated/results/entities/v1/cachescope.js
 
 
 
@@ -60894,7 +61202,7 @@ class CacheScope$Type extends build_commonjs.MessageType {
  */
 const CacheScope = new CacheScope$Type();
 //# sourceMappingURL=cachescope.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/generated/results/entities/v1/cachemetadata.js
+;// ./node_modules/@actions/cache/lib/generated/results/entities/v1/cachemetadata.js
 
 
 
@@ -60956,7 +61264,7 @@ class CacheMetadata$Type extends build_commonjs.MessageType {
  */
 const CacheMetadata = new CacheMetadata$Type();
 //# sourceMappingURL=cachemetadata.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/generated/results/api/v1/cache.js
+;// ./node_modules/@actions/cache/lib/generated/results/api/v1/cache.js
 // @generated by protobuf-ts 2.9.1 with parameter long_type_string,client_none,generate_dependencies
 // @generated from protobuf file "results/api/v1/cache.proto" (package "github.actions.results.api.v1", syntax proto3)
 // tslint:disable
@@ -61027,7 +61335,7 @@ class CreateCacheEntryRequest$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.CreateCacheEntryRequest
  */
-const cache_CreateCacheEntryRequest = new CreateCacheEntryRequest$Type();
+const CreateCacheEntryRequest = new CreateCacheEntryRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class CreateCacheEntryResponse$Type extends build_commonjs.MessageType {
     constructor() {
@@ -61088,7 +61396,7 @@ class CreateCacheEntryResponse$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.CreateCacheEntryResponse
  */
-const cache_CreateCacheEntryResponse = new CreateCacheEntryResponse$Type();
+const CreateCacheEntryResponse = new CreateCacheEntryResponse$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class FinalizeCacheEntryUploadRequest$Type extends build_commonjs.MessageType {
     constructor() {
@@ -61156,7 +61464,7 @@ class FinalizeCacheEntryUploadRequest$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.FinalizeCacheEntryUploadRequest
  */
-const cache_FinalizeCacheEntryUploadRequest = new FinalizeCacheEntryUploadRequest$Type();
+const FinalizeCacheEntryUploadRequest = new FinalizeCacheEntryUploadRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class FinalizeCacheEntryUploadResponse$Type extends build_commonjs.MessageType {
     constructor() {
@@ -61217,7 +61525,7 @@ class FinalizeCacheEntryUploadResponse$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.FinalizeCacheEntryUploadResponse
  */
-const cache_FinalizeCacheEntryUploadResponse = new FinalizeCacheEntryUploadResponse$Type();
+const FinalizeCacheEntryUploadResponse = new FinalizeCacheEntryUploadResponse$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class GetCacheEntryDownloadURLRequest$Type extends build_commonjs.MessageType {
     constructor() {
@@ -61285,7 +61593,7 @@ class GetCacheEntryDownloadURLRequest$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.GetCacheEntryDownloadURLRequest
  */
-const cache_GetCacheEntryDownloadURLRequest = new GetCacheEntryDownloadURLRequest$Type();
+const GetCacheEntryDownloadURLRequest = new GetCacheEntryDownloadURLRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class GetCacheEntryDownloadURLResponse$Type extends build_commonjs.MessageType {
     constructor() {
@@ -61346,17 +61654,23 @@ class GetCacheEntryDownloadURLResponse$Type extends build_commonjs.MessageType {
 /**
  * @generated MessageType for protobuf message github.actions.results.api.v1.GetCacheEntryDownloadURLResponse
  */
-const cache_GetCacheEntryDownloadURLResponse = new GetCacheEntryDownloadURLResponse$Type();
+const GetCacheEntryDownloadURLResponse = new GetCacheEntryDownloadURLResponse$Type();
 /**
  * @generated ServiceType for protobuf service github.actions.results.api.v1.CacheService
  */
 const CacheService = new commonjs/* ServiceType */.C0("github.actions.results.api.v1.CacheService", [
-    { name: "CreateCacheEntry", options: {}, I: cache_CreateCacheEntryRequest, O: cache_CreateCacheEntryResponse },
-    { name: "FinalizeCacheEntryUpload", options: {}, I: cache_FinalizeCacheEntryUploadRequest, O: cache_FinalizeCacheEntryUploadResponse },
-    { name: "GetCacheEntryDownloadURL", options: {}, I: cache_GetCacheEntryDownloadURLRequest, O: cache_GetCacheEntryDownloadURLResponse }
+    { name: "CreateCacheEntry", options: {}, I: CreateCacheEntryRequest, O: CreateCacheEntryResponse },
+    { name: "FinalizeCacheEntryUpload", options: {}, I: FinalizeCacheEntryUploadRequest, O: FinalizeCacheEntryUploadResponse },
+    { name: "GetCacheEntryDownloadURL", options: {}, I: GetCacheEntryDownloadURLRequest, O: GetCacheEntryDownloadURLResponse }
 ]);
 //# sourceMappingURL=cache.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/generated/results/api/v1/cache.twirp-client.js
+;// ./node_modules/@actions/cache/lib/generated/results/api/v1/cache.twirp-client.js
+/* unused harmony import specifier */ var cache_twirp_client_CreateCacheEntryRequest;
+/* unused harmony import specifier */ var cache_twirp_client_CreateCacheEntryResponse;
+/* unused harmony import specifier */ var cache_twirp_client_FinalizeCacheEntryUploadRequest;
+/* unused harmony import specifier */ var cache_twirp_client_FinalizeCacheEntryUploadResponse;
+/* unused harmony import specifier */ var cache_twirp_client_GetCacheEntryDownloadURLRequest;
+/* unused harmony import specifier */ var cache_twirp_client_GetCacheEntryDownloadURLResponse;
 
 class CacheServiceClientJSON {
     constructor(rpc) {
@@ -61366,32 +61680,32 @@ class CacheServiceClientJSON {
         this.GetCacheEntryDownloadURL.bind(this);
     }
     CreateCacheEntry(request) {
-        const data = cache_CreateCacheEntryRequest.toJson(request, {
+        const data = CreateCacheEntryRequest.toJson(request, {
             useProtoFieldName: true,
             emitDefaultValues: false,
         });
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "CreateCacheEntry", "application/json", data);
-        return promise.then((data) => cache_CreateCacheEntryResponse.fromJson(data, {
+        return promise.then((data) => CreateCacheEntryResponse.fromJson(data, {
             ignoreUnknownFields: true,
         }));
     }
     FinalizeCacheEntryUpload(request) {
-        const data = cache_FinalizeCacheEntryUploadRequest.toJson(request, {
+        const data = FinalizeCacheEntryUploadRequest.toJson(request, {
             useProtoFieldName: true,
             emitDefaultValues: false,
         });
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "FinalizeCacheEntryUpload", "application/json", data);
-        return promise.then((data) => cache_FinalizeCacheEntryUploadResponse.fromJson(data, {
+        return promise.then((data) => FinalizeCacheEntryUploadResponse.fromJson(data, {
             ignoreUnknownFields: true,
         }));
     }
     GetCacheEntryDownloadURL(request) {
-        const data = cache_GetCacheEntryDownloadURLRequest.toJson(request, {
+        const data = GetCacheEntryDownloadURLRequest.toJson(request, {
             useProtoFieldName: true,
             emitDefaultValues: false,
         });
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "GetCacheEntryDownloadURL", "application/json", data);
-        return promise.then((data) => cache_GetCacheEntryDownloadURLResponse.fromJson(data, {
+        return promise.then((data) => GetCacheEntryDownloadURLResponse.fromJson(data, {
             ignoreUnknownFields: true,
         }));
     }
@@ -61404,23 +61718,23 @@ class CacheServiceClientProtobuf {
         this.GetCacheEntryDownloadURL.bind(this);
     }
     CreateCacheEntry(request) {
-        const data = CreateCacheEntryRequest.toBinary(request);
+        const data = cache_twirp_client_CreateCacheEntryRequest.toBinary(request);
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "CreateCacheEntry", "application/protobuf", data);
-        return promise.then((data) => CreateCacheEntryResponse.fromBinary(data));
+        return promise.then((data) => cache_twirp_client_CreateCacheEntryResponse.fromBinary(data));
     }
     FinalizeCacheEntryUpload(request) {
-        const data = FinalizeCacheEntryUploadRequest.toBinary(request);
+        const data = cache_twirp_client_FinalizeCacheEntryUploadRequest.toBinary(request);
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "FinalizeCacheEntryUpload", "application/protobuf", data);
-        return promise.then((data) => FinalizeCacheEntryUploadResponse.fromBinary(data));
+        return promise.then((data) => cache_twirp_client_FinalizeCacheEntryUploadResponse.fromBinary(data));
     }
     GetCacheEntryDownloadURL(request) {
-        const data = GetCacheEntryDownloadURLRequest.toBinary(request);
+        const data = cache_twirp_client_GetCacheEntryDownloadURLRequest.toBinary(request);
         const promise = this.rpc.request("github.actions.results.api.v1.CacheService", "GetCacheEntryDownloadURL", "application/protobuf", data);
-        return promise.then((data) => GetCacheEntryDownloadURLResponse.fromBinary(data));
+        return promise.then((data) => cache_twirp_client_GetCacheEntryDownloadURLResponse.fromBinary(data));
     }
 }
 //# sourceMappingURL=cache.twirp-client.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/shared/util.js
+;// ./node_modules/@actions/cache/lib/internal/shared/util.js
 
 /**
  * Masks the `sig` parameter in a URL and sets it as a secret.
@@ -61490,7 +61804,7 @@ function maskSecretUrls(body) {
     }
 }
 //# sourceMappingURL=util.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
+;// ./node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
 var cacheTwirpClient_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -61663,7 +61977,7 @@ function internalCacheTwirpClient(options) {
     return new CacheServiceClientJSON(client);
 }
 //# sourceMappingURL=cacheTwirpClient.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/internal/tar.js
+;// ./node_modules/@actions/cache/lib/internal/tar.js
 var tar_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -61931,7 +62245,8 @@ function createTar(archiveFolder, sourceDirectories, compressionMethod) {
     });
 }
 //# sourceMappingURL=tar.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/cache/lib/cache.js
+;// ./node_modules/@actions/cache/lib/cache.js
+/* unused harmony import specifier */ var cache_getCacheServiceVersion;
 var cache_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -62034,7 +62349,7 @@ function checkKey(key) {
  * @returns boolean return true if Actions cache service feature is available, otherwise false
  */
 function isFeatureAvailable() {
-    const cacheServiceVersion = getCacheServiceVersion();
+    const cacheServiceVersion = cache_getCacheServiceVersion();
     // Check availability based on cache service version
     switch (cacheServiceVersion) {
         case 'v2':
@@ -62058,7 +62373,7 @@ function isFeatureAvailable() {
  */
 function restoreCache(paths_1, primaryKey_1, restoreKeys_1, options_1) {
     return cache_awaiter(this, arguments, void 0, function* (paths, primaryKey, restoreKeys, options, enableCrossOsArchive = false) {
-        const cacheServiceVersion = config_getCacheServiceVersion();
+        const cacheServiceVersion = getCacheServiceVersion();
         core/* debug */.Yz(`Cache service version: ${cacheServiceVersion}`);
         checkPaths(paths);
         const cacheMode = getCacheMode();
@@ -62296,7 +62611,7 @@ function restoreCacheV2(paths_1, primaryKey_1, restoreKeys_1, options_1) {
  */
 function cache_saveCache(paths_1, key_1, options_1) {
     return cache_awaiter(this, arguments, void 0, function* (paths, key, options, enableCrossOsArchive = false) {
-        const cacheServiceVersion = config_getCacheServiceVersion();
+        const cacheServiceVersion = getCacheServiceVersion();
         core/* debug */.Yz(`Cache service version: ${cacheServiceVersion}`);
         checkPaths(paths);
         checkKey(key);
@@ -62536,13 +62851,13 @@ function saveCacheV2(paths_1, key_1, options_1) {
 }
 //# sourceMappingURL=cache.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 4012:
-/***/ ((module) => {
+/***/ 4012
+(module) {
 
 module.exports = /*#__PURE__*/JSON.parse('{"name":"@actions/cache","version":"6.3.0","description":"Actions cache lib","keywords":["github","actions","cache"],"homepage":"https://github.com/actions/toolkit/tree/main/packages/cache","license":"MIT","type":"module","main":"lib/cache.js","types":"lib/cache.d.ts","exports":{".":{"types":"./lib/cache.d.ts","import":"./lib/cache.js"}},"directories":{"lib":"lib","test":"__tests__"},"files":["lib","!.DS_Store"],"publishConfig":{"access":"public"},"repository":{"type":"git","url":"git+https://github.com/actions/toolkit.git","directory":"packages/cache"},"scripts":{"audit-moderate":"npm install && npm audit --json --audit-level=moderate > audit.json","test":"echo \\"Error: run tests from root\\" && exit 1","tsc":"tsc && cp src/internal/shared/package-version.cjs lib/internal/shared/"},"bugs":{"url":"https://github.com/actions/toolkit/issues"},"dependencies":{"@actions/core":"^3.0.1","@actions/exec":"^3.0.0","@actions/glob":"^0.7.0","@actions/http-client":"^4.0.1","@actions/io":"^3.0.2","@azure/core-rest-pipeline":"~1.23.0","@azure/storage-blob":"~12.31.0","@protobuf-ts/runtime-rpc":"^2.11.1","semver":"^7.8.5"},"devDependencies":{"@protobuf-ts/plugin":"^2.11.1","@types/node":"^25.9.8","@types/semver":"^7.8.0","typescript":"^5.9.3"},"overrides":{"uri-js":"npm:uri-js-replace@^1.0.1","node-fetch":"^3.3.2"}}');
 
-/***/ })
+/***/ }
 
 };

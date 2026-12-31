@@ -7,9 +7,8 @@ updates:
     open-pull-requests-limit: 5
     ignore:
       # TypeScript 7 is a native compiler and has no JavaScript compiler API.
-      # ts-jest declares the peer range "typescript >=4.3 <7".
       # typescript-eslint declares the peer range "typescript >=4.8.4 <6.1.0".
-      # Remove this rule when both tools support TypeScript 7.
+      # Remove this rule when typescript-eslint supports TypeScript 7.
       - dependency-name: 'typescript'
         update-types:
           - 'version-update:semver-major'

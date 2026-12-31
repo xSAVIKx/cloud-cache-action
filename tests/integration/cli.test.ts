@@ -3,9 +3,13 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { jest } from '@jest/globals';
 import { DeleteObjectsCommand, HeadObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { createTestS3Client, getTestS3Config, prepareTestBucket } from '../support/s3Server';
 import { makeTempDir, removeDir, writeFiles } from '../support/tempTree';
+
+// Each test starts the CLI bundle several times.
+jest.setTimeout(60_000);
 
 const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -150,7 +154,8 @@ async function ensureBundle(): Promise<void> {
   }
 }
 
-// TEST_CLI is set by the `cli` CI job (Linux) and by the CLI steps of the `unit` job (macOS, Windows).
+// TEST_CLI is set by the rustfs entry of the `provider-compat` CI job (Linux) and by the `unit` job
+// (macOS, Windows).
 const describeCli = process.env.TEST_CLI === '1' ? describe : describe.skip;
 
 describeCli('cloud-cache CLI bundle against S3', () => {
